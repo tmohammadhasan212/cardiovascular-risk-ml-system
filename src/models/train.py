@@ -218,10 +218,11 @@ def train_and_compare_models(
     return best_pipeline, metadata
 
 
-def run_training_pipeline():
-    """Main execution function for CLI training."""
+def run_training_pipeline(output_dir: Path | None = None):
+    """Reproduce Cleveland training without overwriting active or original artifacts."""
     # Ensure target output directory exists
-    settings.MODELS_DIR.mkdir(parents=True, exist_ok=True)
+    output_dir = Path(output_dir) if output_dir is not None else settings.MODELS_DIR / "cleveland-retrained"
+    output_dir.mkdir(parents=True, exist_ok=True)
 
     df = load_raw_dataset()
     X_train, X_test, y_train, y_test = get_train_test_split(df)
@@ -231,13 +232,15 @@ def run_training_pipeline():
     )
 
     # Save pipeline
-    joblib.dump(best_pipeline, settings.MODEL_PATH)
-    print(f"\nSaved trained pipeline to: {settings.MODEL_PATH}")
+    model_path = output_dir / "best_model.joblib"
+    metadata_path = output_dir / "model_metadata.json"
+    joblib.dump(best_pipeline, model_path)
+    print(f"\nSaved trained pipeline to: {model_path}")
 
     # Save metadata JSON
-    with open(settings.METADATA_PATH, "w", encoding="utf-8") as f:
+    with open(metadata_path, "w", encoding="utf-8") as f:
         json.dump(metadata, f, indent=2)
-    print(f"Saved model evaluation metadata to: {settings.METADATA_PATH}")
+    print(f"Saved model evaluation metadata to: {metadata_path}")
 
     return best_pipeline, metadata
 

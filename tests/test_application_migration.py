@@ -119,3 +119,19 @@ def test_legacy_history_is_preserved_and_exports_encoding_version(client, payloa
     assert legacy["input_schema_version"] == "legacy-unverified"
     rows = list(csv.DictReader(io.StringIO(client.get("/api/v1/history/export/csv").text)))
     assert {r["input_schema_version"] for r in rows} == {"uci-heart-v1", "legacy-unverified"}
+
+
+def test_legacy_training_cannot_overwrite_active_release(tmp_path, monkeypatch):
+    from src.models import train
+    model_path, metadata_path = tmp_path / "active.joblib", tmp_path / "active.json"
+    model_path.write_bytes(b"protected model")
+    metadata_path.write_text("protected metadata")
+    monkeypatch.setattr(settings, "MODELS_DIR", tmp_path)
+    monkeypatch.setattr(settings, "MODEL_PATH", model_path)
+    monkeypatch.setattr(settings, "METADATA_PATH", metadata_path)
+    monkeypatch.setattr(train, "train_and_compare_models", lambda *args: ({"test": "pipeline"}, {"test": "metadata"}))
+    train.run_training_pipeline()
+    assert model_path.read_bytes() == b"protected model"
+    assert metadata_path.read_text() == "protected metadata"
+    assert (tmp_path / "cleveland-retrained/best_model.joblib").exists()
+    assert json.loads((tmp_path / "cleveland-retrained/model_metadata.json").read_text()) == {"test": "metadata"}
