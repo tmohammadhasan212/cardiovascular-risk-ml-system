@@ -76,7 +76,7 @@ def test_prediction_engine_patient_inference():
     low_risk_sample = {
         "age": 35,
         "sex": 0,
-        "cp": 0,
+        "cp": 1,
         "trestbps": 110,
         "chol": 170,
         "fbs": 0,
@@ -84,9 +84,9 @@ def test_prediction_engine_patient_inference():
         "thalach": 180,
         "exang": 0,
         "oldpeak": 0.0,
-        "slope": 0,
+        "slope": 1,
         "ca": 0,
-        "thal": 1,
+        "thal": 3,
     }
 
     result = engine.predict_patient(low_risk_sample)
@@ -100,7 +100,7 @@ def test_prediction_engine_patient_inference():
     high_risk_sample = {
         "age": 67,
         "sex": 1,
-        "cp": 3,
+        "cp": 4,
         "trestbps": 160,
         "chol": 286,
         "fbs": 1,
@@ -108,9 +108,9 @@ def test_prediction_engine_patient_inference():
         "thalach": 108,
         "exang": 1,
         "oldpeak": 3.5,
-        "slope": 2,
+        "slope": 3,
         "ca": 3,
-        "thal": 3,
+        "thal": 7,
     }
 
     result_high = engine.predict_patient(high_risk_sample)
@@ -122,7 +122,7 @@ def test_model_explainer_global_and_local():
     """Verify SHAP explainer runs on background data and computes attributions."""
     X_train, _, _, _ = get_train_test_split()
     engine = get_prediction_engine()
-    explainer = ModelExplainer(engine.pipeline, X_train.iloc[:30])
+    explainer = ModelExplainer(engine.pipeline, engine.background_raw.sample(30, random_state=42), probability_space=True)
 
     global_imp = explainer.get_global_importance(top_n=5)
     assert isinstance(global_imp, list)

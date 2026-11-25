@@ -18,10 +18,10 @@ router = APIRouter(prefix="/api/v1/predict", tags=["Prediction"])
     "",
     response_model=PredictionResponseSchema,
     status_code=status.HTTP_200_OK,
-    summary="Predict cardiovascular risk for a patient",
+    summary="Estimate disease presence using versioned UCI inputs",
     description=(
-        "Accepts 13 clinical patient parameters, runs the optimized machine-learning "
-        "pipeline to calculate disease probability and risk tier, generates local SHAP "
+        "Requires input_schema_version=uci-heart-v1 and 13 measured UCI-coded features. "
+        "Returns an uncalibrated disease-presence score and display band, local SHAP "
         "feature attributions, and persists the assessment record."
     ),
 )
@@ -47,7 +47,7 @@ def predict_patient(
     response_model=List[PredictionResponseSchema],
     status_code=status.HTTP_200_OK,
     summary="Batch cardiovascular risk prediction",
-    description="Evaluate multiple patient records concurrently.",
+    description="Evaluate an array of versioned UCI inputs sequentially; persist=false disables history writes.",
 )
 def predict_batch(
     patients: List[PatientInputSchema],

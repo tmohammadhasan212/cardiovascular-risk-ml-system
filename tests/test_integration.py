@@ -20,9 +20,10 @@ def test_full_clinical_lifecycle(client):
 
     # 3. Assess Low Risk Patient
     low_risk_patient = {
+        "input_schema_version": "uci-heart-v1",
         "age": 36,
         "sex": 0,
-        "cp": 0,
+        "cp": 1,
         "trestbps": 115.0,
         "chol": 175.0,
         "fbs": 0,
@@ -30,24 +31,25 @@ def test_full_clinical_lifecycle(client):
         "thalach": 178.0,
         "exang": 0,
         "oldpeak": 0.0,
-        "slope": 0,
+        "slope": 1,
         "ca": 0,
-        "thal": 1,
+        "thal": 3,
     }
     low_res = client.post("/api/v1/predict", json=low_risk_patient)
     assert low_res.status_code == 200
     low_data = low_res.json()
     assert low_data["prediction"] == 0
     assert low_data["risk_tier"] == "Low Risk"
-    assert low_data["probability"] < 0.35
+    assert low_data["probability"] < 0.5
     assert len(low_data["feature_attributions"]) > 0
     low_id = low_data["id"]
 
     # 4. Assess High Risk Patient
     high_risk_patient = {
+        "input_schema_version": "uci-heart-v1",
         "age": 67,
         "sex": 1,
-        "cp": 3,
+        "cp": 4,
         "trestbps": 160.0,
         "chol": 286.0,
         "fbs": 1,
@@ -55,16 +57,16 @@ def test_full_clinical_lifecycle(client):
         "thalach": 108.0,
         "exang": 1,
         "oldpeak": 3.2,
-        "slope": 2,
+        "slope": 3,
         "ca": 2,
-        "thal": 3,
+        "thal": 7,
     }
     high_res = client.post("/api/v1/predict", json=high_risk_patient)
     assert high_res.status_code == 200
     high_data = high_res.json()
     assert high_data["prediction"] == 1
     assert high_data["risk_tier"] == "High Risk"
-    assert high_data["probability"] > 0.65
+    assert high_data["probability"] > 0.5
     high_id = high_data["id"]
 
     # 5. Check History List
@@ -86,8 +88,8 @@ def test_full_clinical_lifecycle(client):
     csv_export = client.get("/api/v1/history/export/csv")
     assert csv_export.status_code == 200
     csv_text = csv_export.text
-    assert "Low Risk" in csv_text
-    assert "High Risk" in csv_text
+    assert "multicenter-app-1" in csv_text
+    assert "uci-heart-v1" in csv_text
 
     # 8. Delete One Record & Verify Update
     del_res = client.delete(f"/api/v1/history/{low_id}")

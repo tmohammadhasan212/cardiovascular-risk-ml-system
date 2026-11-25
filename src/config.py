@@ -12,12 +12,13 @@ class Settings(BaseSettings):
     RAW_DATA_PATH: Path = DATA_DIR / "raw" / "heart_disease.csv"
     PROCESSED_DATA_DIR: Path = DATA_DIR / "processed"
     MODELS_DIR: Path = BASE_DIR / "models"
-    MODEL_PATH: Path = MODELS_DIR / "best_model.joblib"
-    METADATA_PATH: Path = MODELS_DIR / "model_metadata.json"
+    ACTIVE_MODEL_DIR: Path = MODELS_DIR / "deployed" / "multicenter-app-1"
+    MODEL_PATH: Path = ACTIVE_MODEL_DIR / "model.joblib"
+    METADATA_PATH: Path = ACTIVE_MODEL_DIR / "metadata.json"
 
     # Application settings
     APP_NAME: str = "Cardiovascular Risk ML System"
-    APP_VERSION: str = "1.0.0"
+    APP_VERSION: str = "2.0.0"
     APP_ENV: str = "development"
     DEBUG: bool = True
     PORT: int = 8000

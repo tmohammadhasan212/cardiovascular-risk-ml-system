@@ -114,6 +114,7 @@ def export_predictions_csv(db: Session = Depends(get_db)):
         "probability",
         "risk_tier",
         "model_version",
+        "input_schema_version",
     ]
     writer.writerow(headers)
 
@@ -139,6 +140,7 @@ def export_predictions_csv(db: Session = Depends(get_db)):
                 r.probability,
                 r.risk_tier,
                 r.model_version,
+                r.input_schema_version,
             ]
         )
 

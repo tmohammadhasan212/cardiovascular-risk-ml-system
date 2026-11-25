@@ -63,7 +63,13 @@ class PredictionRecord(Base):
             "probability": self.probability,
             "risk_tier": self.risk_tier,
             "model_version": self.model_version,
+            "input_schema_version": self.input_schema_version,
         }
+
+    @property
+    def input_schema_version(self):
+        # Preserve existing rows as recorded; never infer or recode their category values.
+        return "uci-heart-v1" if self.model_version.startswith("multicenter-app-") else "legacy-unverified"
 
 
 class ModelVersion(Base):

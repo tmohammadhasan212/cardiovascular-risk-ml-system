@@ -1,12 +1,17 @@
 """Pydantic schemas for patient inputs, prediction responses, and history queries."""
 
 from datetime import datetime
-from typing import Any, Dict, List, Optional
-from pydantic import BaseModel, Field, field_validator
+from typing import Any, Dict, List, Optional, Literal
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class PatientInputSchema(BaseModel):
     """Clinical input parameters for patient cardiovascular assessment."""
+
+    model_config = ConfigDict(allow_inf_nan=False, extra="forbid")
+    input_schema_version: Literal["uci-heart-v1"] = Field(
+        ..., description="Required encoding contract; legacy UI encodings are rejected"
+    )
 
     age: int = Field(
         ...,
@@ -22,11 +27,9 @@ class PatientInputSchema(BaseModel):
         description="Biological sex: 1 = male, 0 = female",
         examples=[1],
     )
-    cp: int = Field(
+    cp: Literal[1, 2, 3, 4] = Field(
         ...,
-        ge=0,
-        le=3,
-        description="Chest pain type: 0: typical angina, 1: atypical angina, 2: non-anginal pain, 3: asymptomatic",
+        description="UCI chest pain: 1 typical, 2 atypical, 3 non-anginal, 4 asymptomatic",
         examples=[2],
     )
     trestbps: float = Field(
@@ -38,8 +41,7 @@ class PatientInputSchema(BaseModel):
     )
     chol: float = Field(
         ...,
-        ge=80.0,
-        le=600.0,
+        gt=0.0,
         description="Serum cholesterol (mg/dl)",
         examples=[245.0],
     )
@@ -73,16 +75,14 @@ class PatientInputSchema(BaseModel):
     )
     oldpeak: float = Field(
         ...,
-        ge=0.0,
+        ge=-10.0,
         le=10.0,
         description="ST depression induced by exercise relative to rest (mm)",
         examples=[1.2],
     )
-    slope: int = Field(
+    slope: Literal[1, 2, 3] = Field(
         ...,
-        ge=0,
-        le=2,
-        description="Slope of peak exercise ST segment: 0: upsloping, 1: flat, 2: downsloping",
+        description="UCI ST slope: 1 upsloping, 2 flat, 3 downsloping",
         examples=[1],
     )
     ca: int = Field(
@@ -92,17 +92,15 @@ class PatientInputSchema(BaseModel):
         description="Number of major vessels (0-3) colored by flourosopy",
         examples=[0],
     )
-    thal: int = Field(
+    thal: Literal[3, 6, 7] = Field(
         ...,
-        ge=1,
-        le=3,
-        description="Thalassemia scan result: 1: normal, 2: fixed defect, 3: reversible defect",
-        examples=[2],
+        description="UCI thallium stress test: 3 normal, 6 fixed defect, 7 reversible defect",
+        examples=[3],
     )
 
     def to_features_dict(self) -> Dict[str, Any]:
         """Convert input schema to dictionary for model prediction."""
-        return self.model_dump()
+        return self.model_dump(exclude={"input_schema_version"})
 
 
 class FeatureAttributionSchema(BaseModel):
@@ -121,18 +119,23 @@ class PredictionResponseSchema(BaseModel):
 
     id: Optional[int] = None
     prediction: int = Field(
-        ..., description="Binary classification (1 = high cardiovascular risk, 0 = low risk)"
+        ..., description="Predicted disease presence: 1 present, 0 absent"
     )
     probability: float = Field(
-        ..., ge=0.0, le=1.0, description="Predicted risk probability"
+        ..., ge=0.0, le=1.0, description="Uncalibrated model probability score for disease presence"
     )
     risk_tier: str = Field(
-        ..., description="Categorical risk stratification: Low Risk, Moderate Risk, High Risk"
+        ..., description="Legacy-named display bands at 0.35/0.65; not validated clinical risk thresholds"
     )
     model_version: str
     model_name: str
+    input_schema_version: str
+    explanation_status: Literal["available", "unavailable"]
+    explanation_method: Optional[str] = None
+    explanation_units: Optional[str] = None
+    explanation_base_value: Optional[float] = None
     feature_attributions: List[FeatureAttributionSchema] = Field(
-        default_factory=list, description="Top SHAP feature attributions"
+        default_factory=list, description="All 13 feature contributions, grouped from encoded inputs, in probability units"
     )
     created_at: Optional[str] = None
     disclaimer: str = (
@@ -151,6 +154,7 @@ class PredictionHistoryItemSchema(BaseModel):
     probability: float
     risk_tier: str
     model_version: str
+    input_schema_version: str
 
 
 class PredictionHistoryResponseSchema(BaseModel):

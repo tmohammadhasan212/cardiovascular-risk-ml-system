@@ -24,9 +24,10 @@ def test_index_dashboard_view(client):
 def test_predict_patient_valid(client):
     """Verify valid patient prediction returns probabilities, risk tier, and explanations."""
     payload = {
+        "input_schema_version": "uci-heart-v1",
         "age": 60,
         "sex": 1,
-        "cp": 2,
+        "cp": 3,
         "trestbps": 140.0,
         "chol": 240.0,
         "fbs": 0,
@@ -34,9 +35,9 @@ def test_predict_patient_valid(client):
         "thalach": 145.0,
         "exang": 1,
         "oldpeak": 1.8,
-        "slope": 1,
+        "slope": 2,
         "ca": 1,
-        "thal": 2,
+        "thal": 6,
     }
 
     response = client.post("/api/v1/predict", json=payload)
@@ -55,9 +56,10 @@ def test_predict_patient_valid(client):
 def test_predict_patient_invalid_ranges(client):
     """Verify that clinical boundary violations trigger 422 Unprocessable Entity."""
     payload = {
+        "input_schema_version": "uci-heart-v1",
         "age": 150,
         "sex": 1,
-        "cp": 2,
+        "cp": 3,
         "trestbps": -50.0,
         "chol": 240.0,
         "fbs": 0,
@@ -65,9 +67,9 @@ def test_predict_patient_invalid_ranges(client):
         "thalach": 145.0,
         "exang": 0,
         "oldpeak": 1.0,
-        "slope": 1,
+        "slope": 2,
         "ca": 0,
-        "thal": 2,
+        "thal": 6,
     }
 
     response = client.post("/api/v1/predict", json=payload)
@@ -80,9 +82,10 @@ def test_batch_prediction(client):
     """Verify batch prediction endpoint evaluates multiple patient records."""
     patients = [
         {
+            "input_schema_version": "uci-heart-v1",
             "age": 45,
             "sex": 0,
-            "cp": 1,
+            "cp": 2,
             "trestbps": 120.0,
             "chol": 190.0,
             "fbs": 0,
@@ -90,14 +93,15 @@ def test_batch_prediction(client):
             "thalach": 170.0,
             "exang": 0,
             "oldpeak": 0.0,
-            "slope": 0,
+            "slope": 1,
             "ca": 0,
-            "thal": 1,
+            "thal": 3,
         },
         {
+            "input_schema_version": "uci-heart-v1",
             "age": 68,
             "sex": 1,
-            "cp": 3,
+            "cp": 4,
             "trestbps": 165.0,
             "chol": 290.0,
             "fbs": 1,
@@ -105,9 +109,9 @@ def test_batch_prediction(client):
             "thalach": 110.0,
             "exang": 1,
             "oldpeak": 3.0,
-            "slope": 2,
+            "slope": 3,
             "ca": 2,
-            "thal": 3,
+            "thal": 7,
         },
     ]
 
@@ -121,9 +125,10 @@ def test_batch_prediction(client):
 def test_history_flow_and_export(client):
     """Verify prediction creation, history pagination, single record lookup, and CSV export."""
     payload = {
+        "input_schema_version": "uci-heart-v1",
         "age": 52,
         "sex": 1,
-        "cp": 0,
+        "cp": 1,
         "trestbps": 125.0,
         "chol": 210.0,
         "fbs": 0,
@@ -131,9 +136,9 @@ def test_history_flow_and_export(client):
         "thalach": 165.0,
         "exang": 0,
         "oldpeak": 0.2,
-        "slope": 0,
+        "slope": 1,
         "ca": 0,
-        "thal": 1,
+        "thal": 3,
     }
 
     post_resp = client.post("/api/v1/predict", json=payload)
