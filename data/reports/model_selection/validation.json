@@ -1,0 +1,14 @@
+{
+  "automated_tests_passed": 49,
+  "families": 7,
+  "partitions": 5,
+  "model_test_evaluations_verified": 35,
+  "nested_validation_records": 734,
+  "combined_test_records": 184,
+  "exact_saved_probability_roundtrip": true,
+  "csv_json_error_counts_match": true,
+  "recorded_source_hashes_match": true,
+  "legacy_model_and_data_preserved": true,
+  "training_exit_code": 0,
+  "warnings": "SVC probability deprecation and undefined precision in some inner fits are recorded. Local joblib physical-core detection printed a nonfatal diagnostic; all fits completed."
+}

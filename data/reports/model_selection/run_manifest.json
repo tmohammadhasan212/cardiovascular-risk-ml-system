@@ -1,0 +1,56 @@
+{
+  "seed": 42,
+  "python": "3.12.0",
+  "selection_metric": "mean inner validation ROC-AUC; alphabetical family tie break",
+  "inner_folds": 3,
+  "combined_nested_outer_folds": 5,
+  "configurations_per_family": 4,
+  "data_manifest": {
+    "source": "https://archive.ics.uci.edu/dataset/45/heart+disease",
+    "archive_url": "https://archive.ics.uci.edu/static/public/45/heart%2Bdisease.zip",
+    "doi": "10.24432/C52P4X",
+    "license": "CC BY 4.0",
+    "archive_sha256": "b17cd273da9ce1caa4710fce80227ea454d4dbf9fcbc8e6a9121672751563adc",
+    "files": [
+      {
+        "site": "cleveland",
+        "filename": "processed.cleveland.data",
+        "rows": 303,
+        "sha256": "a74b7efa387bc9d108d7d0115d831fe9b414b29ae7124f331b622b4efa0427c8"
+      },
+      {
+        "site": "hungarian",
+        "filename": "processed.hungarian.data",
+        "rows": 294,
+        "sha256": "d1ad108f785768cd3d7e82dc522e6f5a61eea93cccfb3a46ee8076f73fc3d796"
+      },
+      {
+        "site": "switzerland",
+        "filename": "processed.switzerland.data",
+        "rows": 123,
+        "sha256": "834a405ccf5b66ab4056bb77794adc8df0b7125186454c0a1d002d33c6c3b314"
+      },
+      {
+        "site": "va",
+        "filename": "processed.va.data",
+        "rows": 200,
+        "sha256": "e7c93d8d0d2acdadfa4c5e8de768e2191e7f618b952e29623f1f0d5949ff6b8f"
+      }
+    ]
+  },
+  "cohort_sha256": "8580b4a97bad755ff5c738432bcd7e801ad7abe451b4698ba87cda2d961c060b",
+  "source_sha256": {
+    "src/models/selection.py": "e2df065697653b64c5b5a40cebff3d2b9aecc9a2f8eb1881df7841ad4a4c89c7",
+    "src/models/train.py": "a585ec0fdc7330bdab9b6aa2a01e9eb724c081dff50e1ecd54d9b55e8db3f40c",
+    "src/data/preprocessing.py": "691b65b8b28584146a81a0736c3577e3316e0be7d9da1206f9a0055ed55c64c6",
+    "src/data/multicenter.py": "8f949e013a49f365b89c00c7cf1fca7633be45a25ca047f0e4f4be361c18328f",
+    "src/models/evaluate.py": "abda5a15de09ab958263ad713e2ddbf78cc902177ce14caebfdc70c77adb1d8b"
+  },
+  "dependencies": {
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0"
+  }
+}
