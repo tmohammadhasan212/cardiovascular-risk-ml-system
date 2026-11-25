@@ -119,7 +119,7 @@ differ. Particularly few negative Swiss records make its specificity and AUC
 unstable. Statistical superiority, probability calibration, missingness sensitivity,
 fairness, and clinical utility require additional analysis.
 
-The API and dashboard still load `models/best_model.joblib` and its original
-metadata. These new artifacts use source UCI feature codes; deployment needs a
-separate consistent API/UI schema migration and explainer background update.
-No promotion or whole-cohort refit is performed by this command.
+This training command does not promote artifacts or refit on the whole cohort.
+The subsequent [application migration](application_migration.md) packages the
+combined selected model with UCI input codes and training-only explanation data.
+The API now serves that separate release; the original model remains preserved.

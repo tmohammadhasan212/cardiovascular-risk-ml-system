@@ -4,6 +4,7 @@
  */
 
 document.addEventListener("DOMContentLoaded", () => {
+  loadActiveModel();
   initTabs();
   initForm();
   initHistoryTab();
@@ -45,7 +46,7 @@ function initForm() {
     fillFormValues({
       age: 36,
       sex: 0,
-      cp: 0,
+      cp: 1,
       trestbps: 115,
       chol: 175,
       fbs: 0,
@@ -53,9 +54,9 @@ function initForm() {
       thalach: 178,
       exang: 0,
       oldpeak: 0.0,
-      slope: 0,
+      slope: 1,
       ca: 0,
-      thal: 1,
+      thal: 3,
     });
   });
 
@@ -64,7 +65,7 @@ function initForm() {
     fillFormValues({
       age: 67,
       sex: 1,
-      cp: 3,
+      cp: 4,
       trestbps: 160,
       chol: 286,
       fbs: 1,
@@ -72,9 +73,9 @@ function initForm() {
       thalach: 108,
       exang: 1,
       oldpeak: 3.2,
-      slope: 2,
+      slope: 3,
       ca: 2,
-      thal: 3,
+      thal: 7,
     });
   });
 
@@ -99,6 +100,7 @@ async function submitPrediction() {
   submitBtn.textContent = "Analyzing Patient Biomarkers...";
 
   const payload = {
+    input_schema_version: "uci-heart-v1",
     age: parseInt(document.getElementById("age").value),
     sex: parseInt(document.getElementById("sex").value),
     cp: parseInt(document.getElementById("cp").value),
@@ -114,6 +116,9 @@ async function submitPrediction() {
     thal: parseInt(document.getElementById("thal").value),
   };
 
+  const errorBox = document.getElementById("prediction-error");
+  errorBox.hidden = true;
+  document.getElementById("prediction-result-card").style.display = "none";
   try {
     const response = await fetch("/api/v1/predict", {
       method: "POST",
@@ -123,16 +128,17 @@ async function submitPrediction() {
 
     if (!response.ok) {
       const err = await response.json();
-      throw new Error(err.detail || "Prediction request failed.");
+      throw new Error(Array.isArray(err.detail) ? err.detail.map(e => `${e.loc.at(-1)}: ${e.msg}`).join("; ") : err.detail || "Prediction request failed.");
     }
 
     const data = await response.json();
     renderPredictionResult(data);
   } catch (error) {
-    alert("Error: " + error.message);
+    errorBox.textContent = `Prediction could not be completed. ${error.message}`;
+    errorBox.hidden = false;
   } finally {
     submitBtn.disabled = false;
-    submitBtn.textContent = "Calculate Cardiovascular Risk";
+    submitBtn.textContent = "Calculate Model Score";
   }
 }
 
@@ -158,20 +164,24 @@ function renderPredictionResult(data) {
   if (data.risk_tier === "Low Risk") {
     riskBadge.classList.add("risk-low");
     progressCircle.classList.add("risk-low");
-    riskBadge.textContent = "Low Cardiovascular Risk";
+    riskBadge.textContent = "Low Model Score";
   } else if (data.risk_tier === "Moderate Risk") {
     riskBadge.classList.add("risk-moderate");
     progressCircle.classList.add("risk-moderate");
-    riskBadge.textContent = "Moderate Cardiovascular Risk";
+    riskBadge.textContent = "Middle Model Score";
   } else {
     riskBadge.classList.add("risk-high");
     progressCircle.classList.add("risk-high");
-    riskBadge.textContent = "High Cardiovascular Risk";
+    riskBadge.textContent = "High Model Score";
   }
 
   // Model details
-  document.getElementById("result-model-name").textContent = `${data.model_name} (v${data.model_version})`;
+  document.getElementById("result-model-name").textContent = `${data.model_name} (${data.model_version})`;
 
+  document.getElementById("prediction-class").textContent = data.prediction === 1 ? "Model class: disease present" : "Model class: disease absent";
+  document.getElementById("explanation-context").textContent = data.explanation_status === "available"
+    ? `${data.explanation_method} in probability units; training reference score ${(data.explanation_base_value * 100).toFixed(1)}%. Contributions are model associations.`
+    : "SHAP explanation is unavailable for this prediction. The model score is still shown.";
   // Render local SHAP attributions
   renderLocalShapAttributions(data.feature_attributions);
 
@@ -188,14 +198,16 @@ function renderLocalShapAttributions(attributions) {
     return;
   }
 
+  const maxImpact = Math.max(...attributions.map(a => a.abs_attribution), 1e-12);
   attributions.forEach((attr) => {
     const item = document.createElement("div");
     item.className = "attribution-item";
 
     const isRisk = attr.direction === "increases_risk";
-    const barWidth = Math.min(Math.round(attr.abs_attribution * 120), 100);
+    const barWidth = Math.min(Math.round(attr.abs_attribution / maxImpact * 100), 100);
 
     const friendlyName = getFeatureDisplayName(attr.base_feature);
+    const impact = `${attr.attribution > 0 ? "+" : ""}${(attr.attribution * 100).toFixed(2)} pp`;
 
     item.innerHTML = `
       <div class="attr-info">
@@ -204,7 +216,7 @@ function renderLocalShapAttributions(attributions) {
       </div>
       <div class="attr-impact-bar">
         <span style="font-size:0.75rem; color:${isRisk ? 'var(--danger)' : 'var(--success)'}; font-weight:600;">
-          ${isRisk ? '+ Risk' : '- Protective'}
+          ${impact}
         </span>
         <div class="bar-pill ${isRisk ? 'risk' : 'protective'}" style="width: ${barWidth}px;"></div>
       </div>
@@ -227,7 +239,7 @@ function getFeatureDisplayName(name) {
     oldpeak: "ST Depression",
     slope: "ST Slope",
     ca: "Fluoroscopy Vessels",
-    thal: "Thalassemia Scan",
+    thal: "Thallium Stress Test",
   };
   return dict[name] || name;
 }
@@ -276,7 +288,7 @@ function renderHistoryTable(records) {
   tbody.innerHTML = "";
 
   if (records.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--text-muted); padding:2rem;">No stored assessment records found.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--text-muted); padding:2rem;">No stored assessment records found.</td></tr>`;
     return;
   }
 
@@ -293,11 +305,14 @@ function renderHistoryTable(records) {
       <td>${r.patient_data.age} y/o (${r.patient_data.sex === 1 ? 'M' : 'F'})</td>
       <td>${r.patient_data.trestbps} mm Hg / ${r.patient_data.chol} mg/dl</td>
       <td><strong>${Math.round(r.probability * 100)}%</strong></td>
-      <td><span class="risk-badge ${badgeClass}" style="padding:0.15rem 0.6rem; font-size:0.75rem;">${r.risk_tier}</span></td>
+      <td><span class="risk-badge ${badgeClass}" style="padding:0.15rem 0.6rem; font-size:0.75rem;">${scoreBandLabel(r.risk_tier)}</span></td>
       <td>
         <button class="btn-danger-sm" onclick="deleteRecord(${r.id})">Delete</button>
       </td>
     `;
+    const modelCell = document.createElement("td");
+    modelCell.textContent = `${r.model_version} / ${r.input_schema_version}`;
+    tr.insertBefore(modelCell, tr.lastElementChild);
     tbody.appendChild(tr);
   });
 }
@@ -319,24 +334,27 @@ function initAnalyticsTab() {}
 
 async function loadAnalytics() {
   try {
-    const [infoResp, compResp, impResp, curvesResp] = await Promise.all([
-      fetch("/api/v1/analytics/model-info"),
-      fetch("/api/v1/analytics/model-comparison"),
-      fetch("/api/v1/analytics/global-importance"),
-      fetch("/api/v1/analytics/curves"),
+    const [info, comparison, importance, curves, validation] = await Promise.all([
+      fetchJSON("/api/v1/analytics/model-info"),
+      fetchJSON("/api/v1/analytics/model-comparison"),
+      fetchJSON("/api/v1/analytics/global-importance"),
+      fetchJSON("/api/v1/analytics/curves"),
+      fetchJSON("/api/v1/analytics/validation-summary"),
     ]);
 
-    const info = await infoResp.json();
-    const comparison = await compResp.json();
-    const importance = await impResp.json();
-    const curves = await curvesResp.json();
+    document.getElementById("analytics-error").hidden = true;
+    document.getElementById("analytics-protocol").textContent = `${info.model_name}: ${info.training_samples} training / ${info.test_samples} combined test records. Displayed test metrics describe the active model; CV values are training selection statistics.`;
+    document.getElementById("importance-context").textContent = `${info.explanation_method} in probability units across ${info.global_explanation_sample_size} training records.`;
+    renderValidation(validation);
 
     renderModelComparisonTable(comparison, info.model_name);
     renderTestMetricsCard(info);
     renderGlobalImportanceChart(importance);
     renderRocCurve(curves.roc_curve);
   } catch (err) {
-    console.error("Failed to load analytics:", err);
+    const box = document.getElementById("analytics-error");
+    box.textContent = "Research results could not be loaded. Please reopen this tab to retry.";
+    box.hidden = false;
   }
 }
 
@@ -344,7 +362,7 @@ function renderModelComparisonTable(comp, activeModel) {
   const tbody = document.getElementById("comparison-table-body");
   tbody.innerHTML = "";
 
-  for (const [modelName, m] of Object.entries(comp)) {
+  for (const [modelName, m] of Object.entries(comp).sort((a, b) => b[1].cv_roc_auc_mean - a[1].cv_roc_auc_mean)) {
     const tr = document.createElement("tr");
     const isSelected = modelName === activeModel;
 
@@ -475,4 +493,43 @@ function renderRocCurve(rocData) {
   ctx.rotate(-Math.PI / 2);
   ctx.fillText("True Positive Rate (Sensitivity)", 0, 0);
   ctx.restore();
+}
+
+
+function scoreBandLabel(tier) {
+  return ({"Low Risk": "Low Score", "Moderate Risk": "Middle Score", "High Risk": "High Score"})[tier] || tier;
+}
+
+async function fetchJSON(url) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`Request failed (${response.status})`);
+  return response.json();
+}
+
+async function loadActiveModel() {
+  const summary = document.getElementById("active-model-summary");
+  try {
+    const info = await fetchJSON("/api/v1/analytics/model-info");
+    summary.textContent = `Active model: ${info.model_name} · ${info.eligible_samples} eligible records from ${info.sites} centers · ${info.training_samples} training / ${info.test_samples} test. Scores are not calibrated.`;
+  } catch (error) {
+    summary.textContent = "Active model information is unavailable. Refresh to retry.";
+  }
+}
+
+function renderValidation(data) {
+  const tbody = document.getElementById("site-validation-body");
+  tbody.replaceChildren();
+  data.held_out_sites.forEach(row => {
+    const tr = document.createElement("tr");
+    [row.site, row.selected_model, row.test_samples,
+     `${(row.test_metrics.accuracy * 100).toFixed(1)}%`, row.test_metrics.roc_auc.toFixed(4)].forEach(value => {
+      const td = document.createElement("td"); td.textContent = value; tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+  const auc = data.nested_selection_summary.roc_auc;
+  document.getElementById("nested-validation-summary").textContent = `Training-only nested 5×3 selection AUC: ${auc.mean.toFixed(4)} ± ${auc.std.toFixed(4)} (fold SD).`;
+  const list = document.getElementById("research-limitations");
+  list.replaceChildren();
+  data.limitations.forEach(text => { const li = document.createElement("li"); li.textContent = text; list.appendChild(li); });
 }

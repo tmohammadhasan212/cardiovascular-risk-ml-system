@@ -36,7 +36,10 @@ The [multi-center training protocol](docs/multicenter_training.md) extends this
 with equal-budget tuning of all seven families, training-only nested validation,
 and held-out-site validation. See the generated
 [seven-model comparison](data/reports/model_selection/comparison.md). Artifacts
-are saved under `models/multicenter/`; the web application still serves the original model.
+are saved under `models/multicenter/`. The application now serves the packaged
+AdaBoost release at `models/deployed/multicenter-app-1/`, with a versioned UCI
+input contract and training-only SHAP background. See the
+[application migration](docs/application_migration.md) and [API contract](docs/api.md).
 
 ## 1. Project Overview & Research Motivation
 
@@ -196,16 +199,25 @@ source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 
 # Install dependencies
 pip install --upgrade pip
-pip install -r requirements.txt
+pip install -r requirements-phase1.lock.txt
 ```
 
 ### 2. Train the Machine Learning Pipeline
 
-Train all 7 model families, run 5-fold cross-validation, optimize hyperparameters, and serialize the best pipeline:
+The checked-in application release can be served directly. To rebuild it, compare
+all seven families with nested and held-out-site validation, then package the
+combined winner with training-only SHAP data:
 
 ```bash
-python -m src.models.train
+python -m src.models.train --dataset multicenter
+python -m src.models.release
 ```
+
+Stop the application before rebuilding release files. The historical Cleveland
+procedure remains available with `python -m src.models.train --dataset cleveland`
+and writes to `models/cleveland-retrained/` to protect the active release and original artifacts.
+API clients must include `input_schema_version: "uci-heart-v1"`; see the
+[input contract](docs/api.md) for UCI category codes.
 
 ### 3. Run the Automated Test Suite
 

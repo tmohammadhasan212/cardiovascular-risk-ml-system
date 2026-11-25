@@ -38,6 +38,7 @@
       </div>
     </div>
 
+    <p id="active-model-summary" class="model-context" role="status">Loading active model…</p>
     <!-- TAB 1: Assessment Form & Results -->
     <section id="assessment-tab" class="tab-panel active">
       <div class="assessment-grid">
@@ -47,17 +48,18 @@
           <div class="card-header">
             <h2 class="card-title">Patient Clinical Parameters</h2>
             <div class="quick-fill-bar">
-              <button type="button" class="btn-secondary" id="btn-load-low-risk">Sample: Low Risk</button>
-              <button type="button" class="btn-secondary" id="btn-load-high-risk">Sample: High Risk</button>
+              <button type="button" class="btn-secondary" id="btn-load-low-risk">Sample A</button>
+              <button type="button" class="btn-secondary" id="btn-load-high-risk">Sample B</button>
             </div>
           </div>
 
+          <p class="form-help">All 13 measurements are required. Use measured values; do not enter zero for an unknown test. Negative ST depression values are supported.</p>
           <form id="patient-form">
             <!-- Section 1: Demographics -->
             <div class="form-section-title">1. Patient Demographics</div>
             <div class="form-row">
               <div class="form-group">
-                <label for="age">Age <span class="unit">years (20-100)</span></label>
+                <label for="age">Age <span class="unit">years (18–120)</span></label>
                 <input type="number" id="age" class="form-control" min="18" max="120" value="55" required>
               </div>
               <div class="form-group">
@@ -78,7 +80,7 @@
               </div>
               <div class="form-group">
                 <label for="chol">Serum Cholesterol <span class="unit">mg/dl</span></label>
-                <input type="number" id="chol" class="form-control" min="80" max="600" value="230" required>
+                <input type="number" id="chol" class="form-control" min="1" value="230" required>
               </div>
               <div class="form-group">
                 <label for="fbs">Fasting Blood Sugar</label>
@@ -95,10 +97,10 @@
               <div class="form-group">
                 <label for="cp">Chest Pain Type</label>
                 <select id="cp" class="form-control" required>
-                  <option value="0">0: Typical Angina</option>
-                  <option value="1">1: Atypical Angina</option>
-                  <option value="2">2: Non-Anginal Pain</option>
-                  <option value="3">3: Asymptomatic</option>
+                  <option value="1">Typical Angina</option>
+                  <option value="2">Atypical Angina</option>
+                  <option value="3">Non-Anginal Pain</option>
+                  <option value="4">Asymptomatic</option>
                 </select>
               </div>
               <div class="form-group">
@@ -127,7 +129,7 @@
               </div>
               <div class="form-group">
                 <label for="oldpeak">ST Depression <span class="unit">mm</span></label>
-                <input type="number" step="0.1" id="oldpeak" class="form-control" min="0" max="10" value="1.0" required>
+                <input type="number" step="0.1" id="oldpeak" class="form-control" min="-10" max="10" value="1.0" required>
               </div>
             </div>
 
@@ -135,9 +137,9 @@
               <div class="form-group">
                 <label for="slope">ST Segment Slope</label>
                 <select id="slope" class="form-control" required>
-                  <option value="0">0: Upsloping</option>
-                  <option value="1">1: Flat</option>
-                  <option value="2">2: Downsloping</option>
+                  <option value="1">Upsloping</option>
+                  <option value="2">Flat</option>
+                  <option value="3">Downsloping</option>
                 </select>
               </div>
               <div class="form-group">
@@ -150,18 +152,19 @@
                 </select>
               </div>
               <div class="form-group">
-                <label for="thal">Thalassemia Scan</label>
+                <label for="thal">Thallium Stress Test</label>
                 <select id="thal" class="form-control" required>
-                  <option value="1">1: Normal</option>
-                  <option value="2">2: Fixed Defect</option>
-                  <option value="3">3: Reversible Defect</option>
+                  <option value="3">Normal</option>
+                  <option value="6">Fixed Defect</option>
+                  <option value="7">Reversible Defect</option>
                 </select>
               </div>
             </div>
 
             <button type="submit" id="btn-submit-prediction" class="btn-submit">
-              Calculate Cardiovascular Risk
+              Calculate Model Score
             </button>
+            <p id="prediction-error" class="inline-error" role="alert" hidden></p>
           </form>
         </div>
 
@@ -169,10 +172,12 @@
         <div>
           <div id="prediction-result-card" class="card result-card" style="display:none;">
             <div class="card-header">
-              <h2 class="card-title">Prediction & Risk Stratification</h2>
+              <h2 class="card-title">Disease Presence Prediction</h2>
               <span id="result-model-name" style="font-size:0.75rem; color:var(--text-muted);">Pipeline v1.0</span>
             </div>
 
+            <p class="form-help">Uncalibrated score for disease presence, not future cardiovascular risk. Score bands are display conventions, not clinical thresholds.</p>
+            <p id="prediction-class" class="model-context"></p>
             <!-- Radial Gauge -->
             <div class="gauge-container">
               <svg class="gauge-svg" viewBox="0 0 160 160">
@@ -182,7 +187,7 @@
               </svg>
               <div class="gauge-text">
                 <div id="result-percentage" class="gauge-percentage">0%</div>
-                <div class="gauge-label">Risk Probability</div>
+                <div class="gauge-label">Model Score</div>
               </div>
             </div>
 
@@ -194,8 +199,9 @@
             <div class="attributions-list">
               <div style="font-size:0.85rem; font-weight:700; color:var(--secondary); margin-bottom:0.5rem; display:flex; justify-content:space-between;">
                 <span>Explainable AI (Local SHAP Attribution)</span>
-                <span style="font-size:0.75rem; font-weight:400; color:var(--text-muted);">Impact on Risk Score</span>
+                <span style="font-size:0.75rem; font-weight:400; color:var(--text-muted);">Impact on Model Score</span>
               </div>
+              <p id="explanation-context" class="form-help"></p>
               <div id="shap-attributions-list">
                 <!-- Dynamically rendered bars -->
               </div>
@@ -206,7 +212,7 @@
           <div class="card">
             <h3 style="font-size:0.95rem; font-weight:700; color:var(--secondary); margin-bottom:0.5rem;">How Explainable AI Works</h3>
             <p style="font-size:0.82rem; color:var(--text-muted); line-height:1.5;">
-              This system computes Shapley Additive Explanations (SHAP) for each patient inquiry. Red bars indicate patient attributes that elevate the predicted likelihood of cardiovascular disease, while green bars reflect protective factors that lower the risk relative to baseline population expectations.
+              This system computes Shapley Additive Explanations (SHAP) for each patient inquiry. Positive contributions raise the model score and negative contributions lower it relative to a reference drawn only from model training data. These are model explanations, not causal or protective effects.
             </p>
           </div>
         </div>
@@ -216,6 +222,7 @@
 
     <!-- TAB 2: History Tab -->
     <section id="history-tab" class="tab-panel">
+      <p class="form-help">History preserves the model and input encoding recorded for each assessment. Scores from different model versions are not directly comparable.</p>
       <!-- Summary Cards -->
       <div class="stats-grid">
         <div class="stat-card">
@@ -223,15 +230,15 @@
           <span id="stat-total-count" class="stat-value">0</span>
         </div>
         <div class="stat-card">
-          <span class="stat-label">Low Risk Assessments</span>
+          <span class="stat-label">Low Score Assessments</span>
           <span id="stat-low-risk" class="stat-value" style="color:var(--success);">0</span>
         </div>
         <div class="stat-card">
-          <span class="stat-label">High Risk Assessments</span>
+          <span class="stat-label">High Score Assessments</span>
           <span id="stat-high-risk" class="stat-value" style="color:var(--danger);">0</span>
         </div>
         <div class="stat-card">
-          <span class="stat-label">Average Risk Score</span>
+          <span class="stat-label">Average Model Score</span>
           <span id="stat-avg-risk" class="stat-value" style="color:var(--primary);">0%</span>
         </div>
       </div>
@@ -240,12 +247,12 @@
       <div class="card">
         <div class="history-controls">
           <div style="display:flex; gap:0.5rem; align-items:center;">
-            <label for="history-risk-filter" style="font-size:0.85rem; font-weight:600;">Filter Risk:</label>
+            <label for="history-risk-filter" style="font-size:0.85rem; font-weight:600;">Filter Score Band:</label>
             <select id="history-risk-filter" class="form-control" style="width:160px; padding:0.35rem 0.6rem;">
-              <option value="">All Risk Tiers</option>
-              <option value="Low Risk">Low Risk</option>
-              <option value="Moderate Risk">Moderate Risk</option>
-              <option value="High Risk">High Risk</option>
+              <option value="">All Score Bands</option>
+              <option value="Low Risk">Low Score</option>
+              <option value="Moderate Risk">Middle Score</option>
+              <option value="High Risk">High Score</option>
             </select>
             <button id="btn-refresh-history" class="btn-secondary">Refresh</button>
           </div>
@@ -262,8 +269,9 @@
                 <th>Timestamp</th>
                 <th>Patient Profile</th>
                 <th>Vitals (BP / Chol)</th>
-                <th>Risk Prob</th>
-                <th>Tier</th>
+                <th>Model Score</th>
+                <th>Score Band</th>
+                <th>Model / Encoding</th>
                 <th>Actions</th>
               </tr>
             </thead>
@@ -277,6 +285,8 @@
 
     <!-- TAB 3: Scientific Research & Model Analytics -->
     <section id="analytics-tab" class="tab-panel">
+      <p id="analytics-error" class="inline-error" role="alert" hidden></p>
+      <p id="analytics-protocol" class="model-context"></p>
       <!-- Holdout Test Performance Card -->
       <div class="stats-grid">
         <div class="stat-card">
@@ -300,8 +310,8 @@
       <!-- 7-Model Cross-Validation Comparison Table -->
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">Comparative Study of 7 Machine Learning Algorithms (Experiment B)</h2>
-          <span style="font-size:0.75rem; color:var(--text-muted);">Stratified 5-Fold Cross-Validation on Training Partition (N = 242)</span>
+          <h2 class="card-title">Seven-Model Training Comparison</h2>
+          <span class="form-help">Three-fold training validation. Selection uses mean ROC-AUC.</span>
         </div>
         <div class="table-responsive">
           <table class="data-table comparison-table">
@@ -322,13 +332,25 @@
         </div>
       </div>
 
+      <div class="card">
+        <h2 class="card-title">Generalization to Held-Out Centers</h2>
+        <p class="form-help">Each row tests a separately selected model on a center excluded from its training and tuning. These are not per-center scores of the active combined model.</p>
+        <p id="nested-validation-summary" class="model-context"></p>
+        <div class="table-responsive"><table class="data-table">
+          <thead><tr><th>Held-out Center</th><th>Selected Model</th><th>Test Samples</th><th>Accuracy</th><th>ROC-AUC</th></tr></thead>
+          <tbody id="site-validation-body"></tbody>
+        </table></div>
+        <h3 class="card-title">Research Limitations</h3>
+        <ul id="research-limitations" class="limitations-list"></ul>
+      </div>
       <!-- Charts Grid -->
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem;">
+      <div class="analytics-charts">
         <!-- Global SHAP Feature Importance -->
         <div class="card">
           <div class="card-header">
             <h3 class="card-title" style="font-size:1rem;">Global Feature Importance (SHAP)</h3>
           </div>
+          <p id="importance-context" class="form-help"></p>
           <div id="global-importance-container" style="padding:0.5rem 0;">
             <!-- Horizontal bars -->
           </div>

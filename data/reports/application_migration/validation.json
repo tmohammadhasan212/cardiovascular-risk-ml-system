@@ -1,0 +1,26 @@
+{
+  "model_name": "AdaBoost",
+  "model_version": "multicenter-app-1",
+  "input_schema_version": "uci-heart-v1",
+  "training_rows": 734,
+  "test_rows": 184,
+  "automated_tests_passed": 66,
+  "shap_training_background_rows": 734,
+  "shap_reference_rows": 30,
+  "global_training_summary_rows": 32,
+  "legacy_artifacts_preserved": true,
+  "native_saved_model_preserved": true,
+  "browser_checks": [
+    "desktop active analytics",
+    "synthetic prediction and local SHAP",
+    "history persistence with model and encoding version",
+    "390x844 mobile prediction with negative oldpeak",
+    "no page-wide horizontal overflow",
+    "no page console errors observed"
+  ],
+  "js_syntax_check": "passed",
+  "compose_config_check": "passed via docker-compose config --quiet",
+  "docker_image_build": "not performed",
+  "database_used_for_browser": "separate temporary synthetic-data SQLite database",
+  "remote_push": "none"
+}
