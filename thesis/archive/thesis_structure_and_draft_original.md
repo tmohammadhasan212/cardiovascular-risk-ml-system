@@ -6,10 +6,10 @@ Preserved historical narrative. Its titles, claims and tables are not the curren
 
 # Academic Bachelor's Thesis Blueprint & Research Report
 
-**Working Title:** Design and Development of a Web-Based Machine Learning System for Cardiovascular Risk Prediction and Analysis  
-**Alternative Title:** A Comparative Study of Machine Learning Methods for Cardiovascular Risk Prediction with a Web-Based Data-Intensive Implementation  
-**Degree:** Bachelor of Science in Computer Engineering  
-**Author:** Mohammad Hasan Talebi  
+**Working Title:** Design and Development of a Web-Based Machine Learning System for Cardiovascular Risk Prediction and Analysis\
+**Alternative Title:** A Comparative Study of Machine Learning Methods for Cardiovascular Risk Prediction with a Web-Based Data-Intensive Implementation\
+**Degree:** Bachelor of Science in Computer Engineering\
+**Author:** Mohammad Hasan Talebi\
 
 ---
 

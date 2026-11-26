@@ -22,7 +22,7 @@ This snapshot preserves the earlier baseline/migration narrative and is not the 
 - **Number of Records**: 303 patient records
 - **Number of Attributes**: 14 (13 clinical features + 1 binary target)
 - **Target Variable**: `target` (0 = no presence of heart disease [< 50% diameter narrowing], 1 = presence of heart disease [> 50% diameter narrowing])
-- **Class Balance**: 
+- **Class Balance**:
   - Class 0 (No Heart Disease): 164 cases (~54.1%)
   - Class 1 (Heart Disease): 139 cases (~45.9%)
   - Relatively well-balanced binary classification setting.
