@@ -1,0 +1,9 @@
+Nested fold 1/4: AdaBoost, AUC=0.7367
+Nested fold 2/4: Logistic Regression, AUC=0.6920
+Nested fold 3/4: AdaBoost, AUC=0.5724
+Nested fold 4/4: K-Nearest Neighbors, AUC=0.5313
+Frozen source-only selection: AdaBoost
+source_holdout: AUC=0.7000
+external: AUC=0.6616
+Saved separate external-validation reports to /Users/mohammd/Downloads/cardiovascular-risk-ml-system-main/data/reports/shared_features_external_v1
+PASS: repeated fitting and evaluation preserve all source-selection and evaluation outputs; only provenance hashes changed for the new input-integrity guard

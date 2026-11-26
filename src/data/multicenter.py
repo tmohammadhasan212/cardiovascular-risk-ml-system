@@ -116,9 +116,12 @@ def leave_one_site_out(cohort: pd.DataFrame):
         yield site, train, test
 
 
-def model_xy(frame: pd.DataFrame):
+def model_xy(frame: pd.DataFrame, feature_columns=None):
     """Whitelist features: site, provenance and original disease stage cannot leak."""
-    return frame[FEATURES].copy(), frame["target"].copy()
+    columns = FEATURES if feature_columns is None else list(feature_columns)
+    if not columns or len(columns) != len(set(columns)) or not set(columns) <= set(FEATURES):
+        raise ValueError("Model inputs must be a nonempty unique subset of approved clinical features")
+    return frame[columns].copy(), frame["target"].copy()
 
 
 def audit_dataset(raw: pd.DataFrame, clean: pd.DataFrame, changes: list[dict], exclusions: dict) -> dict:

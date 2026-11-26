@@ -1,0 +1,57 @@
+{
+  "experiment_id": "shared_features_external_v1",
+  "protocol_date": "2026-11-26",
+  "status": "fixed_before_external_performance_evaluation_not_formal_preregistration",
+  "features": [
+    "age",
+    "sex",
+    "fbs"
+  ],
+  "numerical_features": [
+    "age"
+  ],
+  "categorical_features": [
+    "sex",
+    "fbs"
+  ],
+  "excluded_uncertain_mapping": "BP to resting systolic trestbps is not established; omitted.",
+  "source_training_records": 734,
+  "source_test_records": 184,
+  "external_records": 303,
+  "source_partition_report": "data/reports/model_selection/combined.json",
+  "source_partition_report_sha256": "4149e210982b492412c91e35063a63d1a245379668c366dbbce18f8f8cb7f733",
+  "source_cohort": "data/processed/heart_disease_multicenter.csv",
+  "source_cohort_sha256": "8580b4a97bad755ff5c738432bcd7e801ad7abe451b4698ba87cda2d961c060b",
+  "external_manifest": "data/external/dataset_manifest.json",
+  "external_manifest_sha256": "1c122b0ebfdd8eda414a4f1aff91b4791b9b3840e236f9106ae3368c95abe2ad",
+  "external_uci_id": 412,
+  "model_families": 7,
+  "configurations_per_family": 4,
+  "search_specification": "src.models.selection.candidate_specs; same classifiers/grids, replace preprocessing with age/sex/fbs only",
+  "inner_validation": "LeaveOneGroupOut by source site; unweighted mean site ROC-AUC",
+  "source_nested_validation": "Four outer source sites; inner validation leaves out each of three remaining source sites",
+  "family_tie_break": "alphabetical family name",
+  "threshold_policy": "native classifier prediction; no threshold tuning or calibration",
+  "source_refit": "selected family/parameters fitted on the fixed 734 source training rows only",
+  "external_policy": "Evaluate only source-selected model plus prior-probability dummy; no external tuning, calibration, feature selection, threshold selection, or model-family ranking.",
+  "baseline": "DummyClassifier(strategy=prior), fitted on source training labels only",
+  "primary_external_metric": "roc_auc",
+  "secondary_metrics": [
+    "accuracy",
+    "precision",
+    "recall",
+    "specificity",
+    "f1",
+    "confusion_matrix"
+  ],
+  "uncertainty": {
+    "method": "class-stratified row bootstrap percentile 95% intervals; fixed model; fixed class counts",
+    "replicates": 2000,
+    "seed": 42
+  },
+  "seed": 42,
+  "data_identity_policy": "Retain distinct records with matching age/sex/fbs; short feature signatures are not patient identifiers. Source duplicates were previously audited using 13 features.",
+  "target_boundary_limitation": "External CAD >=50% versus original UCI wording >50%; exact-boundary compatibility cannot be reconciled. Exploratory transportability assessment only.",
+  "prior_exposure": "External schema, source labels and class counts were inspected in acquisition audit; external performance has not been used for selection. Source holdout is a reused research benchmark.",
+  "deployment": "Separate research artifacts only; no active-model promotion or pooling of external records."
+}

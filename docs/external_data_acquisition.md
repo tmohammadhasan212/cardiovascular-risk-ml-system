@@ -1,5 +1,10 @@
 # Independent data acquisition: screening and compatibility
 
+This page records the acquisition/audit step. The subsequent
+[three-feature exploratory external assessment](shared_features_external_validation.md)
+now evaluates the frozen source-trained reduced model on these candidate records;
+they are still not pooled into training or submitted to the active 13-feature model.
+
 This step acquires and audits candidate sources without refitting models,
 changing the active API, or enlarging the training cohort on paper. The existing
 eligible cohort remains **918 records**; active AdaBoost remains fitted on 734

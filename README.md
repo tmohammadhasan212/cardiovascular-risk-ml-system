@@ -48,6 +48,12 @@ and are retained as candidates, not pooled into training. The active cohort
 therefore remains 918 records. Reproduce with the optional
 `requirements-external-data.txt` and `python -m src.data.external --download`.
 
+The subsequent [three-feature external assessment](docs/shared_features_external_validation.md)
+fits only age/sex/fbs on the fixed 734 source training rows and evaluates the
+frozen source-selected model on the 303-record external cohort. Run
+`python -m src.models.external_validation`; this is a separate research artifact,
+not evaluation or replacement of the active 13-feature model.
+
 ## 1. Project Overview & Research Motivation
 
 Cardiovascular diseases (CVDs) remain the leading cause of mortality worldwide. Early detection of clinical risk factors provides opportunities for preventive care. However, deploying machine learning in healthcare domains presents twin challenges: **predictive reliability** and **model explainability**.

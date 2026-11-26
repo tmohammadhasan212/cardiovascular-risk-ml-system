@@ -76,10 +76,10 @@ def rank_candidates(comparison):
     return sorted(comparison, key=lambda name: (-comparison[name]["cv_roc_auc_mean"], name))
 
 
-def tune_candidates(train, folds, specs=None):
+def tune_candidates(train, folds, specs=None, feature_columns=None):
     """Only training data enter this function; validation preprocessing stays in Pipeline."""
     specs = candidate_specs() if specs is None else specs
-    X, y = model_xy(train)
+    X, y = model_xy(train, feature_columns)
     fitted, comparison, caught_warnings = {}, {}, []
     scoring = {m: m for m in ["accuracy", "precision", "recall", "f1", "roc_auc"]}
     for name, (pipeline, grid) in specs.items():
@@ -120,8 +120,8 @@ def tune_candidates(train, folds, specs=None):
     return fitted, record
 
 
-def evaluate_model(pipeline, frame):
-    X, y = model_xy(frame)
+def evaluate_model(pipeline, frame, feature_columns=None):
+    X, y = model_xy(frame, feature_columns)
     prob = pipeline.predict_proba(X)[:, 1]
     # Use the classifier decision rule (SVC.predict can differ from probability >= .5).
     predicted = pipeline.predict(X).astype(int)
@@ -134,18 +134,19 @@ def evaluate_model(pipeline, frame):
             "pr_curve": compute_pr_curve_data(y.to_numpy(), prob), "predictions": predictions}
 
 
-def nested_selection_cv(train, specs=None, outer_splits=5):
+def nested_selection_cv(train, specs=None, outer_splits=5, feature_columns=None, outer_by_site=False):
     """Estimate the whole family/parameter selection procedure on training only."""
     results = []
-    for i, (fit, val) in enumerate(make_folds(train, n_splits=outer_splits), 1):
+    outer_folds = make_folds(train, by_site=outer_by_site, n_splits=outer_splits)
+    for i, (fit, val) in enumerate(outer_folds, 1):
         inner_train, outer_test = train.iloc[fit], train.iloc[val]
-        fitted, selection = tune_candidates(inner_train, make_folds(inner_train), specs)
+        fitted, selection = tune_candidates(inner_train, make_folds(inner_train, by_site=outer_by_site), specs, feature_columns)
         selected = selection["selected_model"]
-        evaluation = evaluate_model(fitted[selected], outer_test)
+        evaluation = evaluate_model(fitted[selected], outer_test, feature_columns)
         results.append({"outer_fold": i, "selection": selection,
                         "outer_train_ids": inner_train.index.tolist(),
                         "outer_test_ids": outer_test.index.tolist(), "evaluation": evaluation})
-        print(f"Nested fold {i}/{outer_splits}: {selected}, AUC={evaluation['metrics']['roc_auc']:.4f}", flush=True)
+        print(f"Nested fold {i}/{len(outer_folds)}: {selected}, AUC={evaluation['metrics']['roc_auc']:.4f}", flush=True)
     summary = {metric: {"mean": float(np.mean([r["evaluation"]["metrics"][metric] for r in results])),
                         "std": float(np.std([r["evaluation"]["metrics"][metric] for r in results]))}
                for metric in ["accuracy", "precision", "recall", "specificity", "f1", "roc_auc"]}
