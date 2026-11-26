@@ -1,0 +1,75 @@
+{
+  "status": "passed",
+  "partitions": [
+    {
+      "partition": "combined",
+      "train_records": 734,
+      "test_records": 184,
+      "outer_and_inner_record_feature_isolation": "passed",
+      "site_grouped": false,
+      "combined_holdout_rows_used_as_training_in_this_historical_partition": 0,
+      "nested_outer_folds": 5,
+      "benchmark_status": "previously_exposed_historical_source"
+    },
+    {
+      "partition": "leave_out_cleveland",
+      "train_records": 615,
+      "test_records": 303,
+      "outer_and_inner_record_feature_isolation": "passed",
+      "site_grouped": true,
+      "combined_holdout_rows_used_as_training_in_this_historical_partition": 129,
+      "nested_outer_folds": 0,
+      "benchmark_status": "previously_exposed_historical_source"
+    },
+    {
+      "partition": "leave_out_hungarian",
+      "train_records": 625,
+      "test_records": 293,
+      "outer_and_inner_record_feature_isolation": "passed",
+      "site_grouped": true,
+      "combined_holdout_rows_used_as_training_in_this_historical_partition": 120,
+      "nested_outer_folds": 0,
+      "benchmark_status": "previously_exposed_historical_source"
+    },
+    {
+      "partition": "leave_out_switzerland",
+      "train_records": 795,
+      "test_records": 123,
+      "outer_and_inner_record_feature_isolation": "passed",
+      "site_grouped": true,
+      "combined_holdout_rows_used_as_training_in_this_historical_partition": 157,
+      "nested_outer_folds": 0,
+      "benchmark_status": "previously_exposed_historical_source"
+    },
+    {
+      "partition": "leave_out_va",
+      "train_records": 719,
+      "test_records": 199,
+      "outer_and_inner_record_feature_isolation": "passed",
+      "site_grouped": true,
+      "combined_holdout_rows_used_as_training_in_this_historical_partition": 146,
+      "nested_outer_folds": 0,
+      "benchmark_status": "previously_exposed_historical_source"
+    }
+  ],
+  "pinned_inputs": {
+    "data/reports/model_selection/combined.json": "4149e210982b492412c91e35063a63d1a245379668c366dbbce18f8f8cb7f733",
+    "models/multicenter/combined/selection.json": "500b04ceeeb98853910af692c4a83b50e2994e023760913ac9841a1a31600d50",
+    "data/reports/model_selection/leave_out_cleveland.json": "2ac2e58f1cb7109c95b0680214b5944761f6a67e7f1ff2da3cd678c9688fa8b2",
+    "models/multicenter/leave_out_cleveland/selection.json": "507b1151a1eed3497532c5f8f25f5010f1f938e934283d14f1bb5a133f6c9f7e",
+    "data/reports/model_selection/leave_out_hungarian.json": "2c22be5a492278e24387e86101543f4cd674e1a0f781ec99007c7f58df67d2be",
+    "models/multicenter/leave_out_hungarian/selection.json": "b4145facd62f0b745c56a8db1a7c9211040c6261052a77cbf152bc5a735e53c9",
+    "data/reports/model_selection/leave_out_switzerland.json": "49aa6808357bbe81548b5aa3b08f36420ad52c9f562327a2c55889b70fa27bd4",
+    "models/multicenter/leave_out_switzerland/selection.json": "3d97a50c450e7932df00f2572aa18f1e43db384f98cd825505907c3665b0e511",
+    "data/reports/model_selection/leave_out_va.json": "bc9f44bce783a19fef456c824187ce2f45163b5e904b47ed7bc352695c97b6bd",
+    "models/multicenter/leave_out_va/selection.json": "14addb42cccf0eb21f976b9b830ec6d889d7a7e6a6d9c0f1c42a30fd71f6c5ea"
+  },
+  "findings": [
+    "Recorded historical memberships show no record/exact-feature overlap across fit/evaluation splits; this is not proof of patient-level independence because patient IDs are unavailable.",
+    "Combined 184-row holdout was used in previous research. Historical full-cohort site experiments also included some of those rows in their own training populations. No globally pristine holdout remains.",
+    "Original upgraded combined nested estimate used one split seed; site folds are deterministic, so estimator-seed sensitivity must be separated from split-seed sensitivity.",
+    "Current README and methodology need correction of untouched-test and single-evaluation claims; original Cleveland selection is historical, not the current nested protocol.",
+    "The source-distinct 303-row external research uses only three compatible predictors and does not validate the active 13-input model. External files/performance reports are not read by this audit."
+  ],
+  "audit_source_sha256": "ffa9be7a9274e3e5e67a667b071c5e3cdc119d2435351ce3485e712541f262bc"
+}
