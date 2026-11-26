@@ -1,0 +1,384 @@
+{
+  "source_cohort": "data/processed/heart_disease_multicenter.csv",
+  "source_cohort_sha256": "8580b4a97bad755ff5c738432bcd7e801ad7abe451b4698ba87cda2d961c060b",
+  "source_partition_report": "data/reports/model_selection/combined.json",
+  "source_partition_report_sha256": "4149e210982b492412c91e35063a63d1a245379668c366dbbce18f8f8cb7f733",
+  "training_records": 734,
+  "reused_source_holdout_records": 184,
+  "active_model_path": "models/deployed/multicenter-app-1/model.joblib",
+  "active_model_sha256": "99b11097c1b0c905aecfa4b9ddf6065692ad4458ec88f50e5c0acd3cb6f0dfa8",
+  "features": [
+    "age",
+    "sex",
+    "cp",
+    "trestbps",
+    "chol",
+    "fbs",
+    "restecg",
+    "thalach",
+    "exang",
+    "oldpeak",
+    "slope",
+    "ca",
+    "thal"
+  ],
+  "seed": 42,
+  "selection_constraints": {
+    "minimum_macro_recall_delta": 0.0,
+    "minimum_macro_specificity_delta": -0.02,
+    "minimum_macro_accuracy_delta": -0.01
+  },
+  "thresholds": [
+    0.4,
+    0.41,
+    0.42,
+    0.43,
+    0.44,
+    0.45,
+    0.46,
+    0.47,
+    0.48,
+    0.49,
+    0.5,
+    0.51,
+    0.52,
+    0.53,
+    0.54,
+    0.55,
+    0.56,
+    0.57,
+    0.58,
+    0.59,
+    0.6
+  ],
+  "experiment_id": "native_missingness_v1",
+  "protocol_date": "2026-11-26",
+  "native_candidates": [
+    {
+      "key": "native_hgb/lr0.05/leaves7/min10/l21.0/weightNone",
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 10,
+      "l2_regularization": 1.0,
+      "class_weight": null,
+      "max_iter": 200
+    },
+    {
+      "key": "native_hgb/lr0.05/leaves7/min10/l21.0/weightbalanced",
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 10,
+      "l2_regularization": 1.0,
+      "class_weight": "balanced",
+      "max_iter": 200
+    },
+    {
+      "key": "native_hgb/lr0.05/leaves7/min10/l210.0/weightNone",
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 10,
+      "l2_regularization": 10.0,
+      "class_weight": null,
+      "max_iter": 200
+    },
+    {
+      "key": "native_hgb/lr0.05/leaves7/min10/l210.0/weightbalanced",
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 10,
+      "l2_regularization": 10.0,
+      "class_weight": "balanced",
+      "max_iter": 200
+    },
+    {
+      "key": "native_hgb/lr0.05/leaves7/min20/l21.0/weightNone",
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0,
+      "class_weight": null,
+      "max_iter": 200
+    },
+    {
+      "key": "native_hgb/lr0.05/leaves7/min20/l21.0/weightbalanced",
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0,
+      "class_weight": "balanced",
+      "max_iter": 200
+    },
+    {
+      "key": "native_hgb/lr0.05/leaves7/min20/l210.0/weightNone",
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 20,
+      "l2_regularization": 10.0,
+      "class_weight": null,
+      "max_iter": 200
+    },
+    {
+      "key": "native_hgb/lr0.05/leaves7/min20/l210.0/weightbalanced",
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 20,
+      "l2_regularization": 10.0,
+      "class_weight": "balanced",
+      "max_iter": 200
+    },
+    {
+      "key": "native_hgb/lr0.05/leaves15/min10/l21.0/weightNone",
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 10,
+      "l2_regularization": 1.0,
+      "class_weight": null,
+      "max_iter": 200
+    },
+    {
+      "key": "native_hgb/lr0.05/leaves15/min10/l21.0/weightbalanced",
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 10,
+      "l2_regularization": 1.0,
+      "class_weight": "balanced",
+      "max_iter": 200
+    },
+    {
+      "key": "native_hgb/lr0.05/leaves15/min10/l210.0/weightNone",
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 10,
+      "l2_regularization": 10.0,
+      "class_weight": null,
+      "max_iter": 200
+    },
+    {
+      "key": "native_hgb/lr0.05/leaves15/min10/l210.0/weightbalanced",
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 10,
+      "l2_regularization": 10.0,
+      "class_weight": "balanced",
+      "max_iter": 200
+    },
+    {
+      "key": "native_hgb/lr0.05/leaves15/min20/l21.0/weightNone",
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0,
+      "class_weight": null,
+      "max_iter": 200
+    },
+    {
+      "key": "native_hgb/lr0.05/leaves15/min20/l21.0/weightbalanced",
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0,
+      "class_weight": "balanced",
+      "max_iter": 200
+    },
+    {
+      "key": "native_hgb/lr0.05/leaves15/min20/l210.0/weightNone",
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "l2_regularization": 10.0,
+      "class_weight": null,
+      "max_iter": 200
+    },
+    {
+      "key": "native_hgb/lr0.05/leaves15/min20/l210.0/weightbalanced",
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "l2_regularization": 10.0,
+      "class_weight": "balanced",
+      "max_iter": 200
+    },
+    {
+      "key": "native_hgb/lr0.1/leaves7/min10/l21.0/weightNone",
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 10,
+      "l2_regularization": 1.0,
+      "class_weight": null,
+      "max_iter": 200
+    },
+    {
+      "key": "native_hgb/lr0.1/leaves7/min10/l21.0/weightbalanced",
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 10,
+      "l2_regularization": 1.0,
+      "class_weight": "balanced",
+      "max_iter": 200
+    },
+    {
+      "key": "native_hgb/lr0.1/leaves7/min10/l210.0/weightNone",
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 10,
+      "l2_regularization": 10.0,
+      "class_weight": null,
+      "max_iter": 200
+    },
+    {
+      "key": "native_hgb/lr0.1/leaves7/min10/l210.0/weightbalanced",
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 10,
+      "l2_regularization": 10.0,
+      "class_weight": "balanced",
+      "max_iter": 200
+    },
+    {
+      "key": "native_hgb/lr0.1/leaves7/min20/l21.0/weightNone",
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0,
+      "class_weight": null,
+      "max_iter": 200
+    },
+    {
+      "key": "native_hgb/lr0.1/leaves7/min20/l21.0/weightbalanced",
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0,
+      "class_weight": "balanced",
+      "max_iter": 200
+    },
+    {
+      "key": "native_hgb/lr0.1/leaves7/min20/l210.0/weightNone",
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 20,
+      "l2_regularization": 10.0,
+      "class_weight": null,
+      "max_iter": 200
+    },
+    {
+      "key": "native_hgb/lr0.1/leaves7/min20/l210.0/weightbalanced",
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 20,
+      "l2_regularization": 10.0,
+      "class_weight": "balanced",
+      "max_iter": 200
+    },
+    {
+      "key": "native_hgb/lr0.1/leaves15/min10/l21.0/weightNone",
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 10,
+      "l2_regularization": 1.0,
+      "class_weight": null,
+      "max_iter": 200
+    },
+    {
+      "key": "native_hgb/lr0.1/leaves15/min10/l21.0/weightbalanced",
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 10,
+      "l2_regularization": 1.0,
+      "class_weight": "balanced",
+      "max_iter": 200
+    },
+    {
+      "key": "native_hgb/lr0.1/leaves15/min10/l210.0/weightNone",
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 10,
+      "l2_regularization": 10.0,
+      "class_weight": null,
+      "max_iter": 200
+    },
+    {
+      "key": "native_hgb/lr0.1/leaves15/min10/l210.0/weightbalanced",
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 10,
+      "l2_regularization": 10.0,
+      "class_weight": "balanced",
+      "max_iter": 200
+    },
+    {
+      "key": "native_hgb/lr0.1/leaves15/min20/l21.0/weightNone",
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0,
+      "class_weight": null,
+      "max_iter": 200
+    },
+    {
+      "key": "native_hgb/lr0.1/leaves15/min20/l21.0/weightbalanced",
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0,
+      "class_weight": "balanced",
+      "max_iter": 200
+    },
+    {
+      "key": "native_hgb/lr0.1/leaves15/min20/l210.0/weightNone",
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "l2_regularization": 10.0,
+      "class_weight": null,
+      "max_iter": 200
+    },
+    {
+      "key": "native_hgb/lr0.1/leaves15/min20/l210.0/weightbalanced",
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "l2_regularization": 10.0,
+      "class_weight": "balanced",
+      "max_iter": 200
+    }
+  ],
+  "reference_key": "incumbent_adaboost",
+  "candidate_count_including_reference": 33,
+  "model_threshold_pairs": 693,
+  "early_stopping": false,
+  "native_preprocessing": "Numeric passthrough retains NaN; training-fit OrdinalEncoder for approved categorical columns only, unknown and missing -> NaN; explicit categorical mask for HGB; no imputation/scaling/site features.",
+  "selection": "Same equal-site OOF feasibility constraints and deterministic balanced-accuracy/recall/AUC tie rules as targeted_error_reduction_v1, jointly selecting among 33 candidates x21 thresholds. Native incumbent @0.5 always feasible.",
+  "outer_validation": "Four source-training centers held out in turn; every model/threshold choice repeats strictly inside remaining training centers. Reference specification is refitted in every partition.",
+  "primary_gate": {
+    "minimum_macro_balanced_accuracy_gain": 0.01,
+    "minimum_macro_recall_delta": 0.0,
+    "minimum_macro_specificity_delta": -0.02,
+    "minimum_macro_accuracy_delta": -0.01
+  },
+  "holdout_gate": "Score reused 184-row holdout only if predefined nested primary gate passes; otherwise skip its scoring entirely. Never select or retune by holdout outcomes.",
+  "learning_curve": {
+    "fractions": [
+      0.35,
+      0.65,
+      1.0
+    ],
+    "subset_seeds": [
+      42,
+      43,
+      44
+    ],
+    "full_fraction_seed_only": 42,
+    "sampling": "Within each outer training partition, sample each site/target stratum without replacement, ceil(fraction*n) with minimum2 when available; preserve original row ordering; full fraction is all rows.",
+    "models": [
+      "fixed incumbent",
+      "fixed native HGB: lr0.05, leaves7, minleaf20, l2=10, no class_weight, max_iter200"
+    ],
+    "interpretation": "Descriptive training-only learning curves, not used for selection or retuning; average repeats within source center then give centers equal weight. Full-size fit repeated only once."
+  },
+  "stopping_review": "If primary gate fails after the prior two negative source studies, pause further unbounded tuning on the same historical data and prioritize improved feature completeness plus a fresh compatible validation cohort. This is a diminishing-returns decision, not proof of a model/data accuracy ceiling. If the gate passes, preserve a research candidate for fresh validation; no automatic deployment.",
+  "external_policy": "No external cohort or previous external-performance reports read.",
+  "deployment": "Research-only bundles; active release/source cohorts/prior artifacts remain unchanged.",
+  "history_limit": "Hypotheses and incumbent specification are informed by previously inspected historical data. Nested center estimates remain exploratory, not prospective independent validation.",
+  "documentation_source": "https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.HistGradientBoostingClassifier.html"
+}
