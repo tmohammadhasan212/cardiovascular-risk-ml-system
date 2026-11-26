@@ -1,0 +1,43 @@
+stratified_split fold 1/5: fitting nested calibration paths
+  frozen method=sigmoid; threshold=0.50
+stratified_split fold 2/5: fitting nested calibration paths
+  frozen method=sigmoid; threshold=0.60
+stratified_split fold 3/5: fitting nested calibration paths
+  frozen method=sigmoid; threshold=0.60
+stratified_split fold 4/5: fitting nested calibration paths
+  frozen method=sigmoid; threshold=0.50
+stratified_split fold 5/5: fitting nested calibration paths
+  frozen method=sigmoid; threshold=0.65
+held_out_site fold 1/4: fitting nested calibration paths
+  frozen method=raw; threshold=0.60
+held_out_site fold 2/4: fitting nested calibration paths
+  frozen method=raw; threshold=0.50
+held_out_site fold 3/4: fitting nested calibration paths
+  frozen method=sigmoid; threshold=0.50
+held_out_site fold 4/4: fitting nested calibration paths
+  frozen method=isotonic; threshold=0.50
+{
+  "passed": false,
+  "designs": [
+    {
+      "scheme": "held_out_site",
+      "selected_minus_raw": {
+        "brier_score": -0.010562677465192682,
+        "log_loss": 0.12957861203971133,
+        "roc_auc": 7.747933884294511e-05
+      },
+      "passed": false
+    },
+    {
+      "scheme": "stratified_split",
+      "selected_minus_raw": {
+        "brier_score": -0.033218161579594147,
+        "log_loss": -0.08887481598732117,
+        "roc_auc": 0.0
+      },
+      "passed": true
+    }
+  ],
+  "deployment_changed": false,
+  "clinical_calibration_established": false
+}

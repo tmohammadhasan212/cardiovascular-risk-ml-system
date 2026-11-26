@@ -102,6 +102,23 @@ establish a new-center winner. Four centers cannot yield two-sided p < 0.05 in
 the 16-pattern sign-flip test; shared training further limits its assumptions.
 The frozen plan followed earlier descriptive findings and is exploratory.
 
+## Calibration and threshold assessment
+
+The [weakness-6 review](calibration_review.md) isolates calibration of the fixed
+AdaBoost specification in nine source-only nested outer evaluations, with
+additional internal CV for calibrator fitting. Fixed Sigmoid lowers mixture
+Brier from 0.1743 to 0.1411 and excluded-center Brier from 0.2013 to 0.1907;
+log loss also improves in both observed designs. Isotonic is an exploratory
+small-sample comparator and introduces tied/extreme scores.
+
+The predeclared procedure selects calibration by inner Brier. Its excluded-center
+log loss rises from 0.5923 to 0.7219 after one outer training population chooses
+Isotonic. It therefore fails the overall acceptance safeguard despite improved
+Brier. Inner-selected thresholds trade false positives against false negatives
+and do not produce universal error reduction. The active model, task calibration
+status and old reports remain unchanged; no new holdout or external evaluation
+is performed. Clinical/fresh-center probability calibration remains unestablished.
+
 ## Explainability and application
 
 FastAPI serves the packaged 13-input pipeline with training-only SHAP background.

@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "outer_evaluations": 9,
+  "inner_selection_folds_checked": 27,
+  "calibration_folds_checked": 96,
+  "saved_models_reloaded": 27,
+  "predictions_reproduced": 4404,
+  "stage_predictions_reproduced": 8808,
+  "representative_refits": [
+    {
+      "scheme": "stratified_split",
+      "outer_fold": 1,
+      "selection_and_predictions_reproduced": true
+    },
+    {
+      "scheme": "held_out_site",
+      "outer_fold": 1,
+      "selection_and_predictions_reproduced": true
+    }
+  ],
+  "protected_historical_files_unchanged": 163,
+  "threshold_scans_and_reliability_bins_recomputed": true,
+  "holdout_scored": false,
+  "external_scored": false,
+  "deployment_changed": false,
+  "source_hashes": {
+    "src/models/calibration_review.py": "5085cc11fe11e0c9ebd88a6232096ed6ad55c567528ec7ec04f8b08ed74dbf95",
+    "src/models/plot_calibration_review.py": "5d87359dbae397014b7ddcb99359e23ffab4fff31083796c265d39806f7240a0",
+    "src/models/validate_calibration_review.py": "99bb447d3f228cd2ee108d07ba24daaae3d59f65cc6d19179ff8e0df0b9ce086",
+    "tests/test_calibration_review.py": "fd193fd82b3c1fe77479a253358188b9ed2c4bf08b4da8752bf22b80538cc18f"
+  },
+  "gate_passed": false
+}

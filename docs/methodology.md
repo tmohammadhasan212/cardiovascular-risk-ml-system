@@ -131,6 +131,23 @@ AUC **0.9099** remain historical descriptive metrics. No new score on those 184
 rows or the external cohort is calculated in the weakness-2 review. No active
 model is selected or replaced using the new outer-fold tables.
 
+## Fixed-incumbent calibration and threshold review
+
+The [weakness-6 study](calibration_review.md) assesses calibration of the exact
+incumbent specification separately from the seven-family selection procedure.
+Five source-mixture folds and four excluded-center folds contain inner
+raw/Sigmoid/Isotonic selection by Brier score, with a further local CV layer to
+fit calibrators. Preprocessing is refitted throughout. Research thresholds are
+chosen from inner OOF balanced accuracy before outer scoring. No new holdout or
+external scores are calculated.
+
+Fixed Sigmoid improves Brier/log loss in both designs, but the predeclared
+inner-selected procedure fails the excluded-center log-loss safeguard. This
+conditional historical result does not establish calibrated individual or
+new-center probabilities. The deployed model and its uncalibrated API status
+remain unchanged. Full memberships, frozen choices, scores, reliability bins,
+threshold scans and reproducibility checks accompany the report.
+
 ## Status and reproducibility
 
 The procedural part of weakness 2 is addressed: repeated nested selection,

@@ -105,6 +105,13 @@ The interface distinguishes native class from model score / 100; explicit task,
 timeframe and calibration fields accompany predictions. Legacy API fields and
 stored history remain compatible. This changes interpretation, not model accuracy.
 
+The [weakness-6 calibration review](docs/calibration_review.md) isolates raw,
+Sigmoid and Isotonic calibration of the fixed incumbent in nine source-only
+nested outer evaluations. Fixed Sigmoid improves Brier/log loss in both observed
+designs, but the inner-selected procedure fails the predeclared log-loss safeguard
+on excluded centers. Threshold/error tradeoffs and reliability plots are retained;
+the active release remains uncalibrated and unchanged.
+
 ## 1. Project Overview & Research Motivation
 
 This project studies binary classification of disease-presence labels recorded in
