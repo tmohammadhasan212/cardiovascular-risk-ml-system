@@ -1,0 +1,10 @@
+scheme,outer_fold,selected_variant
+stratified_split,1,without_age_risk_flag
+stratified_split,2,raw
+stratified_split,3,all_engineered
+stratified_split,4,raw
+stratified_split,5,raw
+held_out_site,1,without_exang_oldpeak_interaction
+held_out_site,2,raw
+held_out_site,3,without_bp_chol_product
+held_out_site,4,raw

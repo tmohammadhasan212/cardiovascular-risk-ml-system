@@ -164,6 +164,22 @@ one-hot coalitions and feature dependence remain interpretation limits. Stabilit
 pairs and permutation-repeat SD are descriptive, not independent uncertainty
 bounds. The release's original training summary remains a separate frozen artifact.
 
+## Feature representation and ablation study
+
+The [weakness-8 review](feature_engineering_review.md) uses six feature variants
+on identical nested memberships: raw inputs, all four inherited derived
+variables and four leave-one-derived-variable-out representations. Each variant
+has the same seven-family/four-configuration inner AUC search; a parallel fixed
+AdaBoost control holds classifier settings constant. Joint feature/model choice
+is made only from inner AUC before outer scoring. Derived values are computed
+before fold-fitted imputation; unknown parents remain unknown at that step.
+
+The complete joint procedure fails the predefined gate, with a small mixture
+balanced-accuracy gain and an excluded-center loss. Ablation effects are paired
+conditional procedure/representation contrasts, not causal feature effects.
+No post-hoc outer-table winner is deployed, and no reused 184-row holdout or
+external outcomes are scored. The active pipeline keeps its 13 original inputs.
+
 ## Status and reproducibility
 
 The procedural part of weakness 2 is addressed: repeated nested selection,

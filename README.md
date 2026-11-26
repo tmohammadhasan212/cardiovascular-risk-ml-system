@@ -119,6 +119,13 @@ full held-out-center permutation importance covers the 734 source cases. Stabili
 beeswarm/waterfall plots and interpretation limits accompany the results.
 Prediction numbers and deployment artifacts remain unchanged.
 
+The [weakness-8 feature-engineering review](docs/feature_engineering_review.md)
+compares raw inputs, all four inherited derived features and four individual
+ablations in source-only nested evaluation. It combines seven-family retuning
+with a fixed-incumbent control and inner joint feature/model choice. Missing-age
+flags are corrected. The joint procedure fails its predefined improvement gate;
+the active 13-input model remains unchanged.
+
 ## 1. Project Overview & Research Motivation
 
 This project studies binary classification of disease-presence labels recorded in

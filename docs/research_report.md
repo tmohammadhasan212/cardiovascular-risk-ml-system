@@ -85,6 +85,22 @@ proof that predictive performance has reached an absolute ceiling. See
 [missingness study](missingness_error_reduction.md), [targeted study](targeted_error_reduction.md)
 and [stopping review](native_missingness_and_stopping.md).
 
+## Feature-engineering evidence
+
+The [weakness-8 study](feature_engineering_review.md) integrates the four existing
+mathematical candidates into separate research pipelines and adds controlled
+ablations. Six representations share seven-family/four-configuration nested
+selection; a fixed AdaBoost track separates representation changes from family
+reoptimization. Missing-age flags now remain missing before fold-fitted imputation.
+The names do not establish validated clinical indexes or a guideline age cutpoint.
+
+Joint inner feature/model selection changes mixture balanced accuracy from
+0.8069 to 0.8097 but excluded-center balanced accuracy from 0.7201 to 0.6962.
+It fails the predefined improvement gate. Fixed AdaBoost also has mixed effects
+across designs. All contrasts are conditional/descriptive; no new release,
+full-source refit, historical-holdout score or external evaluation is produced.
+The active model remains the original 13-measurement pipeline.
+
 ## Statistical evidence
 
 The [statistical review](statistical_review.md) analyzes saved paired predictions

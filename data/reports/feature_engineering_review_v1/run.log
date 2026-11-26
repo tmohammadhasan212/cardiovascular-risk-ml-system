@@ -1,0 +1,97 @@
+stratified_split outer fold 1/5
+  raw: selected Logistic Regression
+  all_engineered: selected Logistic Regression
+  without_hr_max_ratio: selected Logistic Regression
+  without_bp_chol_product: selected Logistic Regression
+  without_exang_oldpeak_interaction: selected Logistic Regression
+  without_age_risk_flag: selected Logistic Regression
+  frozen joint variant: without_age_risk_flag
+stratified_split outer fold 2/5
+  raw: selected Support Vector Machine
+  all_engineered: selected Support Vector Machine
+  without_hr_max_ratio: selected Support Vector Machine
+  without_bp_chol_product: selected Support Vector Machine
+  without_exang_oldpeak_interaction: selected Support Vector Machine
+  without_age_risk_flag: selected Support Vector Machine
+  frozen joint variant: raw
+stratified_split outer fold 3/5
+  raw: selected Logistic Regression
+  all_engineered: selected AdaBoost
+  without_hr_max_ratio: selected AdaBoost
+  without_bp_chol_product: selected Logistic Regression
+  without_exang_oldpeak_interaction: selected AdaBoost
+  without_age_risk_flag: selected AdaBoost
+  frozen joint variant: all_engineered
+stratified_split outer fold 4/5
+  raw: selected Support Vector Machine
+  all_engineered: selected Logistic Regression
+  without_hr_max_ratio: selected Support Vector Machine
+  without_bp_chol_product: selected Logistic Regression
+  without_exang_oldpeak_interaction: selected Logistic Regression
+  without_age_risk_flag: selected Support Vector Machine
+  frozen joint variant: raw
+stratified_split outer fold 5/5
+  raw: selected Support Vector Machine
+  all_engineered: selected Support Vector Machine
+  without_hr_max_ratio: selected Support Vector Machine
+  without_bp_chol_product: selected Support Vector Machine
+  without_exang_oldpeak_interaction: selected Support Vector Machine
+  without_age_risk_flag: selected Support Vector Machine
+  frozen joint variant: raw
+held_out_site outer fold 1/4
+  raw: selected Random Forest
+  all_engineered: selected Gradient Boosting
+  without_hr_max_ratio: selected Random Forest
+  without_bp_chol_product: selected Random Forest
+  without_exang_oldpeak_interaction: selected Gradient Boosting
+  without_age_risk_flag: selected Gradient Boosting
+  frozen joint variant: without_exang_oldpeak_interaction
+held_out_site outer fold 2/4
+  raw: selected Random Forest
+  all_engineered: selected Random Forest
+  without_hr_max_ratio: selected AdaBoost
+  without_bp_chol_product: selected Random Forest
+  without_exang_oldpeak_interaction: selected AdaBoost
+  without_age_risk_flag: selected AdaBoost
+  frozen joint variant: raw
+held_out_site outer fold 3/4
+  raw: selected Logistic Regression
+  all_engineered: selected Logistic Regression
+  without_hr_max_ratio: selected Logistic Regression
+  without_bp_chol_product: selected Logistic Regression
+  without_exang_oldpeak_interaction: selected Logistic Regression
+  without_age_risk_flag: selected Logistic Regression
+  frozen joint variant: without_bp_chol_product
+held_out_site outer fold 4/4
+  raw: selected Random Forest
+  all_engineered: selected AdaBoost
+  without_hr_max_ratio: selected AdaBoost
+  without_bp_chol_product: selected AdaBoost
+  without_exang_oldpeak_interaction: selected AdaBoost
+  without_age_risk_flag: selected AdaBoost
+  frozen joint variant: raw
+{
+  "passed": false,
+  "designs": [
+    {
+      "scheme": "held_out_site",
+      "joint_minus_raw": {
+        "balanced_accuracy": -0.02385804952176629,
+        "roc_auc": -0.003969032135514361,
+        "log_loss": 0.008686265535512216
+      },
+      "passed": false
+    },
+    {
+      "scheme": "stratified_split",
+      "joint_minus_raw": {
+        "balanced_accuracy": 0.0027647751224986195,
+        "roc_auc": -0.0022464657695009382,
+        "log_loss": 0.024081881925907322
+      },
+      "passed": false
+    }
+  ],
+  "deployment_changed": false,
+  "clinical_validity_established": false
+}

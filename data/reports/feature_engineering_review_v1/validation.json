@@ -1,0 +1,54 @@
+{
+  "status": "passed",
+  "outer_folds": 9,
+  "paired_feature_variants": 6,
+  "selected_and_fixed_pipelines_replayed": 108,
+  "variant_inner_membership_checks": 162,
+  "grid_configurations_checked": 1512,
+  "source_prediction_rows_reproduced": 19084,
+  "representative_refits": [
+    {
+      "scheme": "stratified_split",
+      "stage": "selected/raw",
+      "native_predictions_and_scores_reproduced": true
+    },
+    {
+      "scheme": "stratified_split",
+      "stage": "selected/all_engineered",
+      "native_predictions_and_scores_reproduced": true
+    },
+    {
+      "scheme": "stratified_split",
+      "stage": "fixed/all_engineered",
+      "native_predictions_and_scores_reproduced": true
+    },
+    {
+      "scheme": "held_out_site",
+      "stage": "selected/raw",
+      "native_predictions_and_scores_reproduced": true
+    },
+    {
+      "scheme": "held_out_site",
+      "stage": "selected/all_engineered",
+      "native_predictions_and_scores_reproduced": true
+    },
+    {
+      "scheme": "held_out_site",
+      "stage": "fixed/all_engineered",
+      "native_predictions_and_scores_reproduced": true
+    }
+  ],
+  "fixed_raw_matches_previous_incumbent_same_split": true,
+  "protected_historical_files_unchanged": 433,
+  "holdout_scored": false,
+  "external_scored": false,
+  "deployment_changed": false,
+  "gate_passed": false,
+  "source_hashes": {
+    "src/features/engineering.py": "486682276aa9ef397f0397052b81af5339284d16661354550024370efe6dc82a",
+    "src/models/feature_engineering_review.py": "1540f1abfc53144e10d32e83c81a091efd1e389cf57711a351135077519b5a54",
+    "src/models/validate_feature_engineering_review.py": "ac8142d9ca90127f65132fad692b40c01d7f36a1d7975f569f616abc717187a8",
+    "src/models/plot_feature_engineering_review.py": "8fbfe1faad09a60b8baad1a8f9844d54ce18e0429b1d3e6420fb9bfd8ee3f85c",
+    "tests/test_feature_engineering_review.py": "5cf8c7feded473c848064a5cb1f47537181e959bc6f87336f44af0ed6f67a87c"
+  }
+}

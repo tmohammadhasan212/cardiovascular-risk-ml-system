@@ -1,0 +1,25 @@
+{
+  "passed": false,
+  "designs": [
+    {
+      "scheme": "held_out_site",
+      "joint_minus_raw": {
+        "balanced_accuracy": -0.02385804952176629,
+        "roc_auc": -0.003969032135514361,
+        "log_loss": 0.008686265535512216
+      },
+      "passed": false
+    },
+    {
+      "scheme": "stratified_split",
+      "joint_minus_raw": {
+        "balanced_accuracy": 0.0027647751224986195,
+        "roc_auc": -0.0022464657695009382,
+        "log_loss": 0.024081881925907322
+      },
+      "passed": false
+    }
+  ],
+  "deployment_changed": false,
+  "clinical_validity_established": false
+}
