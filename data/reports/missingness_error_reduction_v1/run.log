@@ -1,0 +1,48 @@
+Outer source fold 1/4 (cleveland)
+  searched all13|median_mode
+  searched all13|median_mode_indicators
+  searched all13|scaled_knn5_mode
+  searched without_ca_thal|median_mode
+  searched without_ca_thal|median_mode_indicators
+  searched without_ca_thal|scaled_knn5_mode
+  frozen all13|median_mode_indicators|Logistic Regression; calibration=raw; threshold=0.67
+Outer source fold 2/4 (hungarian)
+  searched all13|median_mode
+  searched all13|median_mode_indicators
+  searched all13|scaled_knn5_mode
+  searched without_ca_thal|median_mode
+  searched without_ca_thal|median_mode_indicators
+  searched without_ca_thal|scaled_knn5_mode
+/Users/mohammd/Downloads/cardiovascular-risk-ml-system-main/.venv/lib/python3.12/site-packages/sklearn/utils/extmath.py:1211: RuntimeWarning: invalid value encountered in divide
+  updated_mean = (last_sum + new_sum) / updated_sample_count
+/Users/mohammd/Downloads/cardiovascular-risk-ml-system-main/.venv/lib/python3.12/site-packages/sklearn/utils/extmath.py:1216: RuntimeWarning: invalid value encountered in divide
+  T = new_sum / new_sample_count
+/Users/mohammd/Downloads/cardiovascular-risk-ml-system-main/.venv/lib/python3.12/site-packages/sklearn/utils/extmath.py:1240: RuntimeWarning: invalid value encountered in divide
+  new_unnormalized_variance -= correction**2 / new_sample_count
+  frozen all13|scaled_knn5_mode|AdaBoost; calibration=raw; threshold=0.64
+Outer source fold 3/4 (switzerland)
+  searched all13|median_mode
+  searched all13|median_mode_indicators
+  searched all13|scaled_knn5_mode
+  searched without_ca_thal|median_mode
+  searched without_ca_thal|median_mode_indicators
+  searched without_ca_thal|scaled_knn5_mode
+  frozen without_ca_thal|median_mode|Logistic Regression; calibration=raw; threshold=0.55
+Outer source fold 4/4 (va)
+  searched all13|median_mode
+  searched all13|median_mode_indicators
+  searched all13|scaled_knn5_mode
+  searched without_ca_thal|median_mode
+  searched without_ca_thal|median_mode_indicators
+  searched without_ca_thal|scaled_knn5_mode
+  frozen all13|scaled_knn5_mode|AdaBoost; calibration=raw; threshold=0.54
+Final training-only selection
+  searched all13|median_mode
+  searched all13|median_mode_indicators
+  searched all13|scaled_knn5_mode
+  searched without_ca_thal|median_mode
+  searched without_ca_thal|median_mode_indicators
+  searched without_ca_thal|scaled_knn5_mode
+  frozen without_ca_thal|scaled_knn5_mode|K-Nearest Neighbors; calibration=sigmoid; threshold=0.57
+Saved source-only study to /Users/mohammd/Downloads/cardiovascular-risk-ml-system-main/data/reports/missingness_error_reduction_v1
+PASS: decimal threshold boundary fix preserved all observed nested summaries and holdout predictions; corrected scan scores are recorded from source OOF only

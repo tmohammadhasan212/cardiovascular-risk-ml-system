@@ -54,6 +54,13 @@ frozen source-selected model on the 303-record external cohort. Run
 `python -m src.models.external_validation`; this is a separate research artifact,
 not evaluation or replacement of the active 13-feature model.
 
+A [source-only missingness/error study](docs/missingness_error_reduction.md)
+compares 13/11 predictors, three imputation strategies, class-weight tuning,
+recalibration and threshold choice using nested source-site validation. Run
+`python -m src.models.missingness_study`. Its primary balanced-accuracy result
+did not improve; the candidate remains a separate research artifact and the
+active model is retained.
+
 ## 1. Project Overview & Research Motivation
 
 Cardiovascular diseases (CVDs) remain the leading cause of mortality worldwide. Early detection of clinical risk factors provides opportunities for preventive care. However, deploying machine learning in healthcare domains presents twin challenges: **predictive reliability** and **model explainability**.
