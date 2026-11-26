@@ -1,0 +1,23 @@
+Outer fold 1/4: cleveland
+  selected median_mode_indicators/ada/lr0.25/n100/d2 @ 0.48; 59/1008 feasible pairs
+Outer fold 2/4: hungarian
+  selected median_mode/ada/lr0.25/n100/d2 @ 0.49; 13/1008 feasible pairs
+Outer fold 3/4: switzerland
+  selected median_mode/logistic/C1.0/none @ 0.47; 103/1008 feasible pairs
+Outer fold 4/4: va
+  selected median_mode/soft_vote/ada_weight0.25/balanced @ 0.54; 56/1008 feasible pairs
+Final training-only selection
+  selected median_mode/soft_vote/ada_weight0.75/none @ 0.50; 18/1008 feasible pairs
+{
+  "deltas": {
+    "balanced_accuracy": -0.019311317650291815,
+    "recall": 0.021977620127258124,
+    "specificity": -0.060600255427841754,
+    "accuracy": -0.022975307518598997,
+    "roc_auc": 0.0034314706663263195
+  },
+  "all_conditions_met": false,
+  "promotion": "none_research_only"
+}
+Saved targeted study: /Users/mohammd/Downloads/cardiovascular-risk-ml-system-main/data/reports/targeted_error_reduction_v1
+PASS: full repeated run exactly reproduced all decisions, nested metrics and holdout predictions.

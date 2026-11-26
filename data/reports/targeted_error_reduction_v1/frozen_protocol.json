@@ -1,0 +1,480 @@
+{
+  "source_cohort": "data/processed/heart_disease_multicenter.csv",
+  "source_cohort_sha256": "8580b4a97bad755ff5c738432bcd7e801ad7abe451b4698ba87cda2d961c060b",
+  "source_partition_report": "data/reports/model_selection/combined.json",
+  "source_partition_report_sha256": "4149e210982b492412c91e35063a63d1a245379668c366dbbce18f8f8cb7f733",
+  "training_records": 734,
+  "reused_source_holdout_records": 184,
+  "experiment_id": "targeted_error_reduction_v1",
+  "protocol_date": "2026-11-26",
+  "seed": 42,
+  "source_audit": "data/reports/targeted_error_reduction_v1/source_audit.json",
+  "source_audit_sha256": "df8a902facbc37ae6cca74c8e6eb107fd7c8457d6b8ac4b8f0588dc895db6461",
+  "active_model_path": "models/deployed/multicenter-app-1/model.joblib",
+  "active_model_sha256": "99b11097c1b0c905aecfa4b9ddf6065692ad4458ec88f50e5c0acd3cb6f0dfa8",
+  "features": [
+    "age",
+    "sex",
+    "cp",
+    "trestbps",
+    "chol",
+    "fbs",
+    "restecg",
+    "thalach",
+    "exang",
+    "oldpeak",
+    "slope",
+    "ca",
+    "thal"
+  ],
+  "candidates": [
+    {
+      "key": "median_mode/ada/lr0.25/n50/d1",
+      "preprocessing": "median_mode",
+      "family": "AdaBoost",
+      "learning_rate": 0.25,
+      "n_estimators": 50,
+      "max_depth": 1
+    },
+    {
+      "key": "median_mode/ada/lr0.25/n50/d2",
+      "preprocessing": "median_mode",
+      "family": "AdaBoost",
+      "learning_rate": 0.25,
+      "n_estimators": 50,
+      "max_depth": 2
+    },
+    {
+      "key": "median_mode/ada/lr0.25/n100/d1",
+      "preprocessing": "median_mode",
+      "family": "AdaBoost",
+      "learning_rate": 0.25,
+      "n_estimators": 100,
+      "max_depth": 1
+    },
+    {
+      "key": "median_mode/ada/lr0.25/n100/d2",
+      "preprocessing": "median_mode",
+      "family": "AdaBoost",
+      "learning_rate": 0.25,
+      "n_estimators": 100,
+      "max_depth": 2
+    },
+    {
+      "key": "median_mode/ada/lr0.5/n50/d1",
+      "preprocessing": "median_mode",
+      "family": "AdaBoost",
+      "learning_rate": 0.5,
+      "n_estimators": 50,
+      "max_depth": 1
+    },
+    {
+      "key": "median_mode/ada/lr0.5/n50/d2",
+      "preprocessing": "median_mode",
+      "family": "AdaBoost",
+      "learning_rate": 0.5,
+      "n_estimators": 50,
+      "max_depth": 2
+    },
+    {
+      "key": "median_mode/ada/lr0.5/n100/d1",
+      "preprocessing": "median_mode",
+      "family": "AdaBoost",
+      "learning_rate": 0.5,
+      "n_estimators": 100,
+      "max_depth": 1
+    },
+    {
+      "key": "median_mode/ada/lr0.5/n100/d2",
+      "preprocessing": "median_mode",
+      "family": "AdaBoost",
+      "learning_rate": 0.5,
+      "n_estimators": 100,
+      "max_depth": 2
+    },
+    {
+      "key": "median_mode/ada/lr1.0/n50/d1",
+      "preprocessing": "median_mode",
+      "family": "AdaBoost",
+      "learning_rate": 1.0,
+      "n_estimators": 50,
+      "max_depth": 1
+    },
+    {
+      "key": "median_mode/ada/lr1.0/n50/d2",
+      "preprocessing": "median_mode",
+      "family": "AdaBoost",
+      "learning_rate": 1.0,
+      "n_estimators": 50,
+      "max_depth": 2
+    },
+    {
+      "key": "median_mode/ada/lr1.0/n100/d1",
+      "preprocessing": "median_mode",
+      "family": "AdaBoost",
+      "learning_rate": 1.0,
+      "n_estimators": 100,
+      "max_depth": 1
+    },
+    {
+      "key": "median_mode/ada/lr1.0/n100/d2",
+      "preprocessing": "median_mode",
+      "family": "AdaBoost",
+      "learning_rate": 1.0,
+      "n_estimators": 100,
+      "max_depth": 2
+    },
+    {
+      "key": "median_mode/logistic/C0.1/none",
+      "preprocessing": "median_mode",
+      "family": "Logistic Regression",
+      "C": 0.1,
+      "class_weight": "none"
+    },
+    {
+      "key": "median_mode/logistic/C0.1/balanced",
+      "preprocessing": "median_mode",
+      "family": "Logistic Regression",
+      "C": 0.1,
+      "class_weight": "balanced"
+    },
+    {
+      "key": "median_mode/logistic/C0.1/positive_1.5",
+      "preprocessing": "median_mode",
+      "family": "Logistic Regression",
+      "C": 0.1,
+      "class_weight": "positive_1.5"
+    },
+    {
+      "key": "median_mode/logistic/C1.0/none",
+      "preprocessing": "median_mode",
+      "family": "Logistic Regression",
+      "C": 1.0,
+      "class_weight": "none"
+    },
+    {
+      "key": "median_mode/logistic/C1.0/balanced",
+      "preprocessing": "median_mode",
+      "family": "Logistic Regression",
+      "C": 1.0,
+      "class_weight": "balanced"
+    },
+    {
+      "key": "median_mode/logistic/C1.0/positive_1.5",
+      "preprocessing": "median_mode",
+      "family": "Logistic Regression",
+      "C": 1.0,
+      "class_weight": "positive_1.5"
+    },
+    {
+      "key": "median_mode/soft_vote/ada_weight0.25/none",
+      "preprocessing": "median_mode",
+      "family": "Soft voting",
+      "ada_weight": 0.25,
+      "C": 0.1,
+      "class_weight": "none",
+      "learning_rate": 0.5,
+      "n_estimators": 100,
+      "max_depth": 1
+    },
+    {
+      "key": "median_mode/soft_vote/ada_weight0.25/balanced",
+      "preprocessing": "median_mode",
+      "family": "Soft voting",
+      "ada_weight": 0.25,
+      "C": 0.1,
+      "class_weight": "balanced",
+      "learning_rate": 0.5,
+      "n_estimators": 100,
+      "max_depth": 1
+    },
+    {
+      "key": "median_mode/soft_vote/ada_weight0.5/none",
+      "preprocessing": "median_mode",
+      "family": "Soft voting",
+      "ada_weight": 0.5,
+      "C": 0.1,
+      "class_weight": "none",
+      "learning_rate": 0.5,
+      "n_estimators": 100,
+      "max_depth": 1
+    },
+    {
+      "key": "median_mode/soft_vote/ada_weight0.5/balanced",
+      "preprocessing": "median_mode",
+      "family": "Soft voting",
+      "ada_weight": 0.5,
+      "C": 0.1,
+      "class_weight": "balanced",
+      "learning_rate": 0.5,
+      "n_estimators": 100,
+      "max_depth": 1
+    },
+    {
+      "key": "median_mode/soft_vote/ada_weight0.75/none",
+      "preprocessing": "median_mode",
+      "family": "Soft voting",
+      "ada_weight": 0.75,
+      "C": 0.1,
+      "class_weight": "none",
+      "learning_rate": 0.5,
+      "n_estimators": 100,
+      "max_depth": 1
+    },
+    {
+      "key": "median_mode/soft_vote/ada_weight0.75/balanced",
+      "preprocessing": "median_mode",
+      "family": "Soft voting",
+      "ada_weight": 0.75,
+      "C": 0.1,
+      "class_weight": "balanced",
+      "learning_rate": 0.5,
+      "n_estimators": 100,
+      "max_depth": 1
+    },
+    {
+      "key": "median_mode_indicators/ada/lr0.25/n50/d1",
+      "preprocessing": "median_mode_indicators",
+      "family": "AdaBoost",
+      "learning_rate": 0.25,
+      "n_estimators": 50,
+      "max_depth": 1
+    },
+    {
+      "key": "median_mode_indicators/ada/lr0.25/n50/d2",
+      "preprocessing": "median_mode_indicators",
+      "family": "AdaBoost",
+      "learning_rate": 0.25,
+      "n_estimators": 50,
+      "max_depth": 2
+    },
+    {
+      "key": "median_mode_indicators/ada/lr0.25/n100/d1",
+      "preprocessing": "median_mode_indicators",
+      "family": "AdaBoost",
+      "learning_rate": 0.25,
+      "n_estimators": 100,
+      "max_depth": 1
+    },
+    {
+      "key": "median_mode_indicators/ada/lr0.25/n100/d2",
+      "preprocessing": "median_mode_indicators",
+      "family": "AdaBoost",
+      "learning_rate": 0.25,
+      "n_estimators": 100,
+      "max_depth": 2
+    },
+    {
+      "key": "median_mode_indicators/ada/lr0.5/n50/d1",
+      "preprocessing": "median_mode_indicators",
+      "family": "AdaBoost",
+      "learning_rate": 0.5,
+      "n_estimators": 50,
+      "max_depth": 1
+    },
+    {
+      "key": "median_mode_indicators/ada/lr0.5/n50/d2",
+      "preprocessing": "median_mode_indicators",
+      "family": "AdaBoost",
+      "learning_rate": 0.5,
+      "n_estimators": 50,
+      "max_depth": 2
+    },
+    {
+      "key": "median_mode_indicators/ada/lr0.5/n100/d1",
+      "preprocessing": "median_mode_indicators",
+      "family": "AdaBoost",
+      "learning_rate": 0.5,
+      "n_estimators": 100,
+      "max_depth": 1
+    },
+    {
+      "key": "median_mode_indicators/ada/lr0.5/n100/d2",
+      "preprocessing": "median_mode_indicators",
+      "family": "AdaBoost",
+      "learning_rate": 0.5,
+      "n_estimators": 100,
+      "max_depth": 2
+    },
+    {
+      "key": "median_mode_indicators/ada/lr1.0/n50/d1",
+      "preprocessing": "median_mode_indicators",
+      "family": "AdaBoost",
+      "learning_rate": 1.0,
+      "n_estimators": 50,
+      "max_depth": 1
+    },
+    {
+      "key": "median_mode_indicators/ada/lr1.0/n50/d2",
+      "preprocessing": "median_mode_indicators",
+      "family": "AdaBoost",
+      "learning_rate": 1.0,
+      "n_estimators": 50,
+      "max_depth": 2
+    },
+    {
+      "key": "median_mode_indicators/ada/lr1.0/n100/d1",
+      "preprocessing": "median_mode_indicators",
+      "family": "AdaBoost",
+      "learning_rate": 1.0,
+      "n_estimators": 100,
+      "max_depth": 1
+    },
+    {
+      "key": "median_mode_indicators/ada/lr1.0/n100/d2",
+      "preprocessing": "median_mode_indicators",
+      "family": "AdaBoost",
+      "learning_rate": 1.0,
+      "n_estimators": 100,
+      "max_depth": 2
+    },
+    {
+      "key": "median_mode_indicators/logistic/C0.1/none",
+      "preprocessing": "median_mode_indicators",
+      "family": "Logistic Regression",
+      "C": 0.1,
+      "class_weight": "none"
+    },
+    {
+      "key": "median_mode_indicators/logistic/C0.1/balanced",
+      "preprocessing": "median_mode_indicators",
+      "family": "Logistic Regression",
+      "C": 0.1,
+      "class_weight": "balanced"
+    },
+    {
+      "key": "median_mode_indicators/logistic/C0.1/positive_1.5",
+      "preprocessing": "median_mode_indicators",
+      "family": "Logistic Regression",
+      "C": 0.1,
+      "class_weight": "positive_1.5"
+    },
+    {
+      "key": "median_mode_indicators/logistic/C1.0/none",
+      "preprocessing": "median_mode_indicators",
+      "family": "Logistic Regression",
+      "C": 1.0,
+      "class_weight": "none"
+    },
+    {
+      "key": "median_mode_indicators/logistic/C1.0/balanced",
+      "preprocessing": "median_mode_indicators",
+      "family": "Logistic Regression",
+      "C": 1.0,
+      "class_weight": "balanced"
+    },
+    {
+      "key": "median_mode_indicators/logistic/C1.0/positive_1.5",
+      "preprocessing": "median_mode_indicators",
+      "family": "Logistic Regression",
+      "C": 1.0,
+      "class_weight": "positive_1.5"
+    },
+    {
+      "key": "median_mode_indicators/soft_vote/ada_weight0.25/none",
+      "preprocessing": "median_mode_indicators",
+      "family": "Soft voting",
+      "ada_weight": 0.25,
+      "C": 0.1,
+      "class_weight": "none",
+      "learning_rate": 0.5,
+      "n_estimators": 100,
+      "max_depth": 1
+    },
+    {
+      "key": "median_mode_indicators/soft_vote/ada_weight0.25/balanced",
+      "preprocessing": "median_mode_indicators",
+      "family": "Soft voting",
+      "ada_weight": 0.25,
+      "C": 0.1,
+      "class_weight": "balanced",
+      "learning_rate": 0.5,
+      "n_estimators": 100,
+      "max_depth": 1
+    },
+    {
+      "key": "median_mode_indicators/soft_vote/ada_weight0.5/none",
+      "preprocessing": "median_mode_indicators",
+      "family": "Soft voting",
+      "ada_weight": 0.5,
+      "C": 0.1,
+      "class_weight": "none",
+      "learning_rate": 0.5,
+      "n_estimators": 100,
+      "max_depth": 1
+    },
+    {
+      "key": "median_mode_indicators/soft_vote/ada_weight0.5/balanced",
+      "preprocessing": "median_mode_indicators",
+      "family": "Soft voting",
+      "ada_weight": 0.5,
+      "C": 0.1,
+      "class_weight": "balanced",
+      "learning_rate": 0.5,
+      "n_estimators": 100,
+      "max_depth": 1
+    },
+    {
+      "key": "median_mode_indicators/soft_vote/ada_weight0.75/none",
+      "preprocessing": "median_mode_indicators",
+      "family": "Soft voting",
+      "ada_weight": 0.75,
+      "C": 0.1,
+      "class_weight": "none",
+      "learning_rate": 0.5,
+      "n_estimators": 100,
+      "max_depth": 1
+    },
+    {
+      "key": "median_mode_indicators/soft_vote/ada_weight0.75/balanced",
+      "preprocessing": "median_mode_indicators",
+      "family": "Soft voting",
+      "ada_weight": 0.75,
+      "C": 0.1,
+      "class_weight": "balanced",
+      "learning_rate": 0.5,
+      "n_estimators": 100,
+      "max_depth": 1
+    }
+  ],
+  "reference_key": "median_mode/ada/lr0.5/n100/d1",
+  "thresholds": [
+    0.4,
+    0.41,
+    0.42,
+    0.43,
+    0.44,
+    0.45,
+    0.46,
+    0.47,
+    0.48,
+    0.49,
+    0.5,
+    0.51,
+    0.52,
+    0.53,
+    0.54,
+    0.55,
+    0.56,
+    0.57,
+    0.58,
+    0.59,
+    0.6
+  ],
+  "selection_constraints": {
+    "minimum_macro_recall_delta": 0.0,
+    "minimum_macro_specificity_delta": -0.02,
+    "minimum_macro_accuracy_delta": -0.01
+  },
+  "selection_rule": "Among feasible candidate/threshold pairs, maximize equal-site mean balanced accuracy, then recall, then ROC-AUC; ties closest to 0.5, then reference key, then lexical candidate key, then lower threshold. Metrics tie within 1e-12. Reference at native threshold 0.5 is always included and feasible.",
+  "primary_outcome": "Four outer source-training-center folds: macro balanced accuracy versus refitted frozen incumbent specification, with macro recall no lower, specificity loss <=0.02 and accuracy loss <=0.01. All four conditions required for descriptive success.",
+  "nested_procedure": "Each outer fit selects the model/preprocessing/threshold jointly from remaining training-site OOF predictions only; refits selected pipeline and reference on outer training; freezes bundle before evaluating excluded center. Repeat final selection on all 734, freeze before reused 184 evaluation.",
+  "hypothesis": "Source-only fixed-reference audit has 33 FN /80 positives with >=4 missing predictors versus 15/114 without missing predictors. Check missingness indicators, moderate positive-class weights, and Ada/logistic soft votes around incumbent; no subgroup-specific thresholds or feature removal.",
+  "source_audit_limit": "Incumbent parameters originally selected on all source training, so audit is conditional and hypothesis-generating. Same historical data informed prior experiments; nested results remain exploratory.",
+  "preprocessing": "All 13 raw inputs. Training-only median numeric + scaling; categorical mode + unknown-safe one-hot. Optional train-learned missingness indicators. No site/record IDs/target inputs.",
+  "calibration": "None. Soft voting averages scores with potentially differing probability scales; scores are not clinically calibrated.",
+  "holdout_policy": "The 13 active-model holdout FN cases are inspected descriptively only after final frozen decision. No holdout subgroup patterns, predictions or labels are passed to selection.",
+  "external_policy": "Do not read external cohort or its prior performance reports.",
+  "deployment": "Research only; retain active release even on positive reused-benchmark findings pending fresh representative validation.",
+  "inference_limits": "Four historical centers; subgroup rates have small denominators and are not causal effects. No superiority test, prospective clinical validation, or independent holdout claim."
+}

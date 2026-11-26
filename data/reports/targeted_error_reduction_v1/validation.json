@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "checked_model_threshold_pairs": 5040,
+  "saved_bundles_reproduced": 5,
+  "prediction_rows": 1836,
+  "source_site_memberships_isolated": true,
+  "every_scan_score_and_constraint_recomputed_from_saved_oof": true,
+  "incumbent_holdout_false_negatives": 13,
+  "protected_paths_unchanged_from_git": true,
+  "python": "3.12.0",
+  "dependencies": {
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0"
+  },
+  "validation_source_sha256": "a3a5b232d70964356843fd102992b2010f35270bac57dd9b6611f0451cee0147",
+  "primary_outcome": {
+    "deltas": {
+      "balanced_accuracy": -0.019311317650291815,
+      "recall": 0.021977620127258124,
+      "specificity": -0.060600255427841754,
+      "accuracy": -0.022975307518598997,
+      "roc_auc": 0.0034314706663263195
+    },
+    "all_conditions_met": false,
+    "promotion": "none_research_only"
+  },
+  "deployment": "none"
+}
