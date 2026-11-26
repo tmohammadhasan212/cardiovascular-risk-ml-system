@@ -1,4 +1,4 @@
-/* Modern Health-Tech Design System for Cardiovascular Risk ML System */
+/* Presentation of the heart-disease classification research prototype. */
 :root {
   --primary: #0284c7;
   --primary-hover: #0369a1;
@@ -400,11 +400,11 @@ main.container {
   border-radius: 4px;
 }
 
-.bar-pill.risk {
+.bar-pill.raises-score {
   background: var(--danger);
 }
 
-.bar-pill.protective {
+.bar-pill.lowers-score {
   background: var(--success);
 }
 

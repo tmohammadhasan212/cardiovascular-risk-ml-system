@@ -1,4 +1,4 @@
-"""FastAPI router for patient risk prediction and batch inference."""
+"""FastAPI router for disease-label classification and batch demonstration."""
 
 from typing import List
 from fastapi import APIRouter, Depends, HTTPException, status
@@ -21,8 +21,8 @@ router = APIRouter(prefix="/api/v1/predict", tags=["Prediction"])
     summary="Estimate disease presence using versioned UCI inputs",
     description=(
         "Requires input_schema_version=uci-heart-v1 and 13 measured UCI-coded features. "
-        "Returns an uncalibrated disease-presence score and display band, local SHAP "
-        "feature attributions, and persists the assessment record."
+        "Returns a predicted dataset class, uncalibrated model_score, display-only score_band "
+        "and local SHAP contributions. There is no future-event horizon. The record is stored."
     ),
 )
 def predict_patient(
@@ -46,7 +46,7 @@ def predict_patient(
     "/batch",
     response_model=List[PredictionResponseSchema],
     status_code=status.HTTP_200_OK,
-    summary="Batch cardiovascular risk prediction",
+    summary="Batch disease-presence classification",
     description="Evaluate an array of versioned UCI inputs sequentially; persist=false disables history writes.",
 )
 def predict_batch(

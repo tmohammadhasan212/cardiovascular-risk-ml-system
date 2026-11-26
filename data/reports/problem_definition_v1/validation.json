@@ -1,0 +1,75 @@
+{
+  "status": "passed",
+  "task_id": "uci-heart-presence-v1",
+  "scope": "Three synthetic examples and read-only contract checks only; no fitting, research cohort scoring or history writes",
+  "preserved_file_hashes": {
+    "models/deployed/multicenter-app-1/model.joblib": "99b11097c1b0c905aecfa4b9ddf6065692ad4458ec88f50e5c0acd3cb6f0dfa8",
+    "models/deployed/multicenter-app-1/metadata.json": "729a35e9d6bd5047271c30f4cd8b0456780a6d1b5cda49a1a46d7335b3a9b4ef",
+    "models/deployed/multicenter-app-1/background.csv": "e825dd137e7efa7f47bf9c3544fac489a877e615a2aca0f6b762ad4a4c49690e",
+    "thesis/Cardiovascular_Risk_ML_System_Technical_Thesis.docx": "1d446a7bd5260079e2ab2af53548931a73f7d5c47fbb3e005a756d012cc76f9b"
+  },
+  "examples": [
+    {
+      "prediction": 0,
+      "raw_score": 0.21653373405433243,
+      "model_score": 0.2165,
+      "score_band": "low",
+      "checks": {
+        "native_class_unchanged": true,
+        "rounded_score_unchanged": true,
+        "legacy_tier_unchanged": true,
+        "band_matches_unrounded_score": true,
+        "explicit_task": true,
+        "no_future_horizon": true,
+        "uncalibrated": true
+      }
+    },
+    {
+      "prediction": 1,
+      "raw_score": 0.8252179185989863,
+      "model_score": 0.8252,
+      "score_band": "high",
+      "checks": {
+        "native_class_unchanged": true,
+        "rounded_score_unchanged": true,
+        "legacy_tier_unchanged": true,
+        "band_matches_unrounded_score": true,
+        "explicit_task": true,
+        "no_future_horizon": true,
+        "uncalibrated": true
+      }
+    },
+    {
+      "prediction": 1,
+      "raw_score": 0.6925495926938388,
+      "model_score": 0.6925,
+      "score_band": "high",
+      "checks": {
+        "native_class_unchanged": true,
+        "rounded_score_unchanged": true,
+        "legacy_tier_unchanged": true,
+        "band_matches_unrounded_score": true,
+        "explicit_task": true,
+        "no_future_horizon": true,
+        "uncalibrated": true
+      }
+    }
+  ],
+  "application_version": "2.1.0",
+  "source_hashes": {
+    "src/problem_definition.py": "ad34e4c27537d3e5439b05757be75ef34a65acaec31e81f1623bb4a621f13312",
+    "src/models/predict.py": "f2d6e9e53feee545b3493c818b6ef2d532448e572ff01418354b1da6a3ca01ba",
+    "src/config.py": "bf987c386c7f2353c584cb578955e8eddbcbbc7e638b6eb95f5d98b2805df34e",
+    "app/main.py": "07bb3f95aa1ae4b51988ba350c20383a155dbc33a3141f1fb6b4336eba14169c",
+    "app/schemas/prediction.py": "6bec00abbff6194f3e7d3bc6ca73840bf99a30ff9a4909cca518640effa2f5e3",
+    "app/database/models.py": "5534d92d1e4de7d6e90c6acc924291487dab7572a2880462bafde5951963cf2d",
+    "app/api/routes_history.py": "d079b048868a349082d2de0c70f1ba4d6a050a8aee82ec4863d17afd970e8c81",
+    "app/api/routes_analytics.py": "3272cfa12aeb2dd39451ec9a2d2b2734d9f6c260a0a1f58b888964f8c45f39bb",
+    "app/templates/index.html": "2158502080bf1fd0a10ab247cc225ec0ae4095c117319f1f97db86308fc3aca1",
+    "app/static/js/app.js": "ac4ff0cb8bdce2ef035492c2ca55c6fe16ba9887967ab5fde59d730b4aaf34d3",
+    "app/static/css/styles.css": "04f3af3cc2e917966f39f83865f4209165d608043c1ea9480081ec8d6967d526",
+    "docs/problem_definition.md": "f615b4879d575543b3683a128a4ded21650d5598bfc53624fdf8d31ac92d60c3",
+    "docs/research_report.md": "45150667d7499be777f8b54e60e02595f28b6041d8379575fe169b9f8f663c2a"
+  },
+  "history_compatibility_evidence": "tests/test_problem_definition.py: isolated history, canonical/legacy filters, stats aliases, CSV, unverified old rows and unchanged SQL columns"
+}

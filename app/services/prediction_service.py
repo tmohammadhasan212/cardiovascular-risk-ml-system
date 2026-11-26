@@ -10,7 +10,7 @@ from src.models.predict import get_prediction_engine
 
 
 class PredictionService:
-    """Orchestrates patient risk inference, SHAP explanations, and persistence."""
+    """Orchestrates disease-label classification, score explanations and persistence."""
 
     def __init__(self):
         self.engine = get_prediction_engine()

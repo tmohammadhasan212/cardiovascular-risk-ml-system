@@ -1,5 +1,5 @@
 /**
- * Client application for the Cardiovascular Risk Machine Learning System.
+ * Client application for the heart-disease classification research demo.
  * Coordinates UI tabs, prediction requests, SHAP visualizations, history, and analytics.
  */
 
@@ -41,7 +41,7 @@ function initForm() {
   const btnLowRisk = document.getElementById("btn-load-low-risk");
   const btnHighRisk = document.getElementById("btn-load-high-risk");
 
-  // Sample low-risk case
+  // Illustrative example A; no clinical category is assigned to a preset.
   btnLowRisk.addEventListener("click", () => {
     fillFormValues({
       age: 36,
@@ -60,7 +60,7 @@ function initForm() {
     });
   });
 
-  // Sample high-risk case
+  // Illustrative example B.
   btnHighRisk.addEventListener("click", () => {
     fillFormValues({
       age: 67,
@@ -97,7 +97,7 @@ function fillFormValues(data) {
 async function submitPrediction() {
   const submitBtn = document.getElementById("btn-submit-prediction");
   submitBtn.disabled = true;
-  submitBtn.textContent = "Analyzing Patient Biomarkers...";
+  submitBtn.textContent = "Classifying record and computing explanation…";
 
   const payload = {
     input_schema_version: "uci-heart-v1",
@@ -138,7 +138,7 @@ async function submitPrediction() {
     errorBox.hidden = false;
   } finally {
     submitBtn.disabled = false;
-    submitBtn.textContent = "Calculate Model Score";
+    submitBtn.textContent = "Classify Record";
   }
 }
 
@@ -146,9 +146,9 @@ function renderPredictionResult(data) {
   const resultCard = document.getElementById("prediction-result-card");
   resultCard.style.display = "block";
 
-  // Update probability percentage
-  const probPercent = Math.round(data.probability * 100);
-  document.getElementById("result-percentage").textContent = `${probPercent}%`;
+  // Display the uncalibrated model output on a 0–100 score scale.
+  const probPercent = (data.model_score ?? data.probability) * 100;
+  document.getElementById("result-percentage").textContent = probPercent.toFixed(1);
 
   // Update SVG radial gauge
   const progressCircle = document.getElementById("gauge-progress-bar");
@@ -156,31 +156,34 @@ function renderPredictionResult(data) {
   const offset = circumference - (probPercent / 100) * circumference;
   progressCircle.style.strokeDashoffset = offset;
 
-  // Update risk tier badge & gauge color
+  // Display-only bands; support legacy-named values from older responses.
   const riskBadge = document.getElementById("result-risk-badge");
   riskBadge.className = "risk-badge";
   progressCircle.classList.remove("risk-low", "risk-moderate", "risk-high");
 
-  if (data.risk_tier === "Low Risk") {
+  const band = data.score_band ?? data.risk_tier;
+  if (band === "low" || band === "Low Risk") {
     riskBadge.classList.add("risk-low");
     progressCircle.classList.add("risk-low");
-    riskBadge.textContent = "Low Model Score";
-  } else if (data.risk_tier === "Moderate Risk") {
+
+  } else if (band === "middle" || band === "Moderate Risk") {
     riskBadge.classList.add("risk-moderate");
     progressCircle.classList.add("risk-moderate");
-    riskBadge.textContent = "Middle Model Score";
-  } else {
+
+  } else if (band === "high" || band === "High Risk") {
     riskBadge.classList.add("risk-high");
     progressCircle.classList.add("risk-high");
-    riskBadge.textContent = "High Model Score";
+
   }
+
+  riskBadge.textContent = data.score_band_label ?? scoreBandLabel(band);
 
   // Model details
   document.getElementById("result-model-name").textContent = `${data.model_name} (${data.model_version})`;
 
-  document.getElementById("prediction-class").textContent = data.prediction === 1 ? "Model class: disease present" : "Model class: disease absent";
+  document.getElementById("prediction-class").textContent = data.prediction_label ?? classificationLabel(data);
   document.getElementById("explanation-context").textContent = data.explanation_status === "available"
-    ? `${data.explanation_method} in probability units; training reference score ${(data.explanation_base_value * 100).toFixed(1)}%. Contributions are model associations.`
+    ? `${data.explanation_method} on the model-output scale; training reference ${formatModelScore(data.explanation_base_value)}. Contributions are model associations.`
     : "SHAP explanation is unavailable for this prediction. The model score is still shown.";
   // Render local SHAP attributions
   renderLocalShapAttributions(data.feature_attributions);
@@ -203,11 +206,11 @@ function renderLocalShapAttributions(attributions) {
     const item = document.createElement("div");
     item.className = "attribution-item";
 
-    const isRisk = attr.direction === "increases_risk";
+    const raisesScore = (attr.score_direction ?? (attr.attribution > 0 ? "increases_score" : "decreases_score")) === "increases_score";
     const barWidth = Math.min(Math.round(attr.abs_attribution / maxImpact * 100), 100);
 
     const friendlyName = getFeatureDisplayName(attr.base_feature);
-    const impact = `${attr.attribution > 0 ? "+" : ""}${(attr.attribution * 100).toFixed(2)} pp`;
+    const impact = `${attr.attribution > 0 ? "+" : ""}${(attr.attribution * 100).toFixed(2)} score pts`;
 
     item.innerHTML = `
       <div class="attr-info">
@@ -215,10 +218,10 @@ function renderLocalShapAttributions(attributions) {
         <span class="attr-val">Patient value: <strong>${attr.patient_value ?? "N/A"}</strong></span>
       </div>
       <div class="attr-impact-bar">
-        <span style="font-size:0.75rem; color:${isRisk ? 'var(--danger)' : 'var(--success)'}; font-weight:600;">
+        <span style="font-size:0.75rem; color:${raisesScore ? 'var(--danger)' : 'var(--success)'}; font-weight:600;">
           ${impact}
         </span>
-        <div class="bar-pill ${isRisk ? 'risk' : 'protective'}" style="width: ${barWidth}px;"></div>
+        <div class="bar-pill ${raisesScore ? 'raises-score' : 'lowers-score'}" style="width: ${barWidth}px;"></div>
       </div>
     `;
     container.appendChild(item);
@@ -257,7 +260,7 @@ async function loadHistory() {
   const filter = document.getElementById("history-risk-filter").value;
   let url = "/api/v1/history?limit=100";
   if (filter) {
-    url += `&risk_tier=${encodeURIComponent(filter)}`;
+    url += `&score_band=${encodeURIComponent(filter)}`;
   }
 
   try {
@@ -278,9 +281,9 @@ async function loadHistory() {
 
 function renderHistoryStats(stats) {
   document.getElementById("stat-total-count").textContent = stats.total_assessments;
-  document.getElementById("stat-low-risk").textContent = stats.low_risk_count;
-  document.getElementById("stat-high-risk").textContent = stats.high_risk_count;
-  document.getElementById("stat-avg-risk").textContent = `${Math.round(stats.average_predicted_risk * 100)}%`;
+  document.getElementById("stat-low-risk").textContent = stats.low_score_count ?? stats.low_risk_count;
+  document.getElementById("stat-high-risk").textContent = stats.high_score_count ?? stats.high_risk_count;
+  document.getElementById("stat-avg-risk").textContent = formatModelScore(stats.mean_model_score ?? stats.average_predicted_risk);
 }
 
 function renderHistoryTable(records) {
@@ -288,7 +291,7 @@ function renderHistoryTable(records) {
   tbody.innerHTML = "";
 
   if (records.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--text-muted); padding:2rem;">No stored assessment records found.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:var(--text-muted); padding:2rem;">No stored classification records found.</td></tr>`;
     return;
   }
 
@@ -297,15 +300,17 @@ function renderHistoryTable(records) {
     const d = new Date(r.created_at);
     const dateFormatted = d.toLocaleDateString() + " " + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
-    const badgeClass = r.risk_tier === "Low Risk" ? "risk-low" : r.risk_tier === "Moderate Risk" ? "risk-moderate" : "risk-high";
+    const band = r.score_band ?? r.risk_tier;
+    const badgeClass = ["low", "Low Risk"].includes(band) ? "risk-low" : ["middle", "Moderate Risk"].includes(band) ? "risk-moderate" : ["high", "High Risk"].includes(band) ? "risk-high" : "";
 
     tr.innerHTML = `
       <td><strong>#${r.id}</strong></td>
       <td>${dateFormatted}</td>
       <td>${r.patient_data.age} y/o (${r.patient_data.sex === 1 ? 'M' : 'F'})</td>
       <td>${r.patient_data.trestbps} mm Hg / ${r.patient_data.chol} mg/dl</td>
-      <td><strong>${Math.round(r.probability * 100)}%</strong></td>
-      <td><span class="risk-badge ${badgeClass}" style="padding:0.15rem 0.6rem; font-size:0.75rem;">${scoreBandLabel(r.risk_tier)}</span></td>
+      <td>${classificationLabel(r)}</td>
+      <td><strong>${formatModelScore(r.model_score ?? r.probability)}</strong></td>
+      <td><span class="risk-badge ${badgeClass}" style="padding:0.15rem 0.6rem; font-size:0.75rem;">${scoreBandLabel(band)}</span></td>
       <td>
         <button class="btn-danger-sm" onclick="deleteRecord(${r.id})">Delete</button>
       </td>
@@ -343,8 +348,8 @@ async function loadAnalytics() {
     ]);
 
     document.getElementById("analytics-error").hidden = true;
-    document.getElementById("analytics-protocol").textContent = `${info.model_name}: ${info.training_samples} training / ${info.test_samples} combined test records. Displayed test metrics describe the active model; CV values are training selection statistics.`;
-    document.getElementById("importance-context").textContent = `${info.explanation_method} in probability units across ${info.global_explanation_sample_size} training records.`;
+    document.getElementById("analytics-protocol").textContent = `${info.model_name}: ${info.training_samples} training / ${info.test_samples} previously evaluated source holdout records. These are historical disease-label classification results; CV values are selection statistics.`;
+    document.getElementById("importance-context").textContent = `${info.explanation_method} on the model-output scale across ${info.global_explanation_sample_size} training records; associations are not causal effects.`;
     renderValidation(validation);
 
     renderModelComparisonTable(comparison, info.model_name);
@@ -497,7 +502,7 @@ function renderRocCurve(rocData) {
 
 
 function scoreBandLabel(tier) {
-  return ({"Low Risk": "Low Score", "Moderate Risk": "Middle Score", "High Risk": "High Score"})[tier] || tier;
+  return ({low: "Low model score", middle: "Middle model score", high: "High model score", "Low Risk": "Low model score", "Moderate Risk": "Middle model score", "High Risk": "High model score"})[tier] || "Unverified score band";
 }
 
 async function fetchJSON(url) {
@@ -532,4 +537,13 @@ function renderValidation(data) {
   const list = document.getElementById("research-limitations");
   list.replaceChildren();
   data.limitations.forEach(text => { const li = document.createElement("li"); li.textContent = text; list.appendChild(li); });
+}
+
+function formatModelScore(score) {
+  return Number.isFinite(score) ? `${(score * 100).toFixed(1)} / 100` : "Unavailable";
+}
+
+function classificationLabel(record) {
+  if (record.task_id !== "uci-heart-presence-v1") return "Unverified legacy class";
+  return record.prediction === 1 ? "Disease present (model class)" : "Disease absent (model class)";
 }

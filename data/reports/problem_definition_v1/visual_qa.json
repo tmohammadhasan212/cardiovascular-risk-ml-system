@@ -1,0 +1,15 @@
+{
+  "method": "Local browser inspection of the running application with an isolated temporary SQLite history database",
+  "inspection_rounds": 2,
+  "observed": [
+    "Canonical project title and retrospective task summary appear in the interface",
+    "Synthetic Sample A returns Disease absent (model class), score 21.6 / 100 and Low model score",
+    "Local SHAP describes model-output associations and score points",
+    "Desktop 1280x900 history displays native class, score / 100, display band and version separately",
+    "Canonical low score-band filter requests score_band=low and returns successfully",
+    "Analytics distinguishes historical holdout, selection statistics and separately selected excluded-center models",
+    "Mobile 390x844 result card wraps the explanation and displays the native class and score separately; navigation remains horizontally scrollable"
+  ],
+  "viewport_override_reset": true,
+  "scope": "Presentation and synthetic demo checks only; no research holdout/external scoring or user-history writes"
+}

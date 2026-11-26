@@ -6,7 +6,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 
 class PatientInputSchema(BaseModel):
-    """Clinical input parameters for patient cardiovascular assessment."""
+    """Recorded measurements for the UCI disease-presence classification demo."""
 
     model_config = ConfigDict(allow_inf_nan=False, extra="forbid")
     input_schema_version: Literal["uci-heart-v1"] = Field(
@@ -89,7 +89,7 @@ class PatientInputSchema(BaseModel):
         ...,
         ge=0,
         le=3,
-        description="Number of major vessels (0-3) colored by flourosopy",
+        description="Number of major vessels (0-3) colored by fluoroscopy",
         examples=[0],
     )
     thal: Literal[3, 6, 7] = Field(
@@ -111,31 +111,41 @@ class FeatureAttributionSchema(BaseModel):
     patient_value: Any
     attribution: float
     abs_attribution: float
-    direction: str
+    direction: str = Field(..., deprecated=True, description="Legacy risk-named direction; use score_direction")
+    score_direction: Literal["increases_score", "decreases_score", "neutral"]
 
 
 class PredictionResponseSchema(BaseModel):
-    """Standardized API response schema for patient prediction."""
+    """Disease-label estimate and explicitly uncalibrated model output."""
 
     id: Optional[int] = None
     prediction: int = Field(
-        ..., description="Predicted disease presence: 1 present, 0 absent"
+        ..., description="Predicted dataset class: 1 disease present, 0 absent; not a clinical diagnosis"
     )
+    task_id: Literal["uci-heart-presence-v1"]
+    prediction_label: str
+    model_score: float = Field(..., ge=0., le=1., description="Uncalibrated positive-label output, rounded to four decimals; not individual/future-event probability")
+    score_band: Literal["low", "middle", "high"]
+    score_band_label: str
+    score_calibrated: Literal[False] = False
+    target_timeframe: Literal["recorded_assessment"] = "recorded_assessment"
+    prediction_horizon: None = Field(None, description="No future-event prediction horizon is defined")
     probability: float = Field(
-        ..., ge=0.0, le=1.0, description="Uncalibrated model probability score for disease presence"
+        ..., ge=0.0, le=1.0, deprecated=True, description="Legacy alias of model_score; not a calibrated disease probability"
     )
     risk_tier: str = Field(
-        ..., description="Legacy-named display bands at 0.35/0.65; not validated clinical risk thresholds"
+        ..., deprecated=True, description="Legacy alias of score_band using historical strings; display cutoffs are not clinical thresholds"
     )
     model_version: str
     model_name: str
     input_schema_version: str
     explanation_status: Literal["available", "unavailable"]
     explanation_method: Optional[str] = None
-    explanation_units: Optional[str] = None
+    explanation_units: Optional[str] = Field(None, deprecated=True, description="Legacy mathematical output-space label, not evidence of calibrated clinical probability")
+    explanation_score_units: Optional[Literal["model_output_0_to_1"]] = None
     explanation_base_value: Optional[float] = None
     feature_attributions: List[FeatureAttributionSchema] = Field(
-        default_factory=list, description="All 13 feature contributions, grouped from encoded inputs, in probability units"
+        default_factory=list, description="All 13 feature contributions, grouped from encoded inputs, in model-output units (0–1)"
     )
     created_at: Optional[str] = None
     disclaimer: str = (
@@ -151,10 +161,18 @@ class PredictionHistoryItemSchema(BaseModel):
     created_at: str
     patient_data: Dict[str, Any]
     prediction: int
-    probability: float
-    risk_tier: str
+    probability: float = Field(..., deprecated=True, description="Legacy stored alias of model_score")
+    risk_tier: str = Field(..., deprecated=True, description="Legacy stored display-band string, not a clinical risk category")
     model_version: str
     input_schema_version: str
+    task_id: Optional[Literal["uci-heart-presence-v1"]] = None
+    prediction_label: str = "Unverified legacy class"
+    model_score: float
+    score_band: Optional[Literal["low", "middle", "high"]] = None
+    score_band_label: str
+    score_calibrated: Optional[Literal[False]] = None
+    target_timeframe: Optional[Literal["recorded_assessment"]] = None
+    prediction_horizon: None = None
 
 
 class PredictionHistoryResponseSchema(BaseModel):

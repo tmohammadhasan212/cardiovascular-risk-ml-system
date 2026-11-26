@@ -1,5 +1,10 @@
 # Current research methodology
 
+Project: **Explainable Heart Disease Classification**. The
+[task contract](problem_definition.md) defines the research question, target mapping,
+uncalibrated score interpretation and versioned API semantics. The
+[current scientific report](research_report.md) integrates the completed studies.
+
 The current task is binary classification of disease presence in historical UCI
 records (`num > 0`), using 13 UCI-coded predictors. These data do not define a
 five-/ten-year cardiovascular-event prediction horizon. The application serves

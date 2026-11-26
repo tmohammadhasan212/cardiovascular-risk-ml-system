@@ -3,6 +3,7 @@
 from fastapi import APIRouter, status
 
 from src.models.predict import get_prediction_engine
+from src.problem_definition import problem_definition
 
 router = APIRouter(prefix="/api/v1/analytics", tags=["Analytics & Research"])
 
@@ -10,6 +11,11 @@ router = APIRouter(prefix="/api/v1/analytics", tags=["Analytics & Research"])
 def load_metadata_cached():
     """Load model evaluation metadata JSON from disk."""
     return get_prediction_engine().metadata
+
+
+@router.get("/problem-definition", summary="Research target, score meaning and intended use")
+def get_problem_definition():
+    return problem_definition()
 
 
 @router.get(
@@ -20,6 +26,7 @@ def load_metadata_cached():
 def get_model_info():
     meta = load_metadata_cached()
     return {
+        "problem_definition": problem_definition(),
         "model_name": meta.get("model_name"),
         "model_version": meta.get("model_version"),
         "trained_at": meta.get("trained_at"),
@@ -76,7 +83,7 @@ def get_evaluation_curves():
     }
 
 
-@router.get("/validation-summary", summary="Independent held-out-site selection experiments")
+@router.get("/validation-summary", summary="Historical held-out-source-center selection experiments")
 def get_validation_summary():
     meta = load_metadata_cached()
     return {"held_out_sites": meta["held_out_sites"],

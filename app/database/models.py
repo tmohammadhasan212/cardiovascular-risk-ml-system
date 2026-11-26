@@ -3,6 +3,7 @@
 from datetime import datetime, timezone
 from sqlalchemy import Boolean, Column, DateTime, Float, Integer, String, Text
 from app.database.connection import Base
+from src.problem_definition import VERIFIED_MODEL_VERSIONS, prediction_semantics
 
 
 class PredictionRecord(Base):
@@ -42,6 +43,8 @@ class PredictionRecord(Base):
     def to_dict(self):
         """Serialize record to dictionary."""
         return {
+            **prediction_semantics(self.prediction, self.probability, self.risk_tier,
+                                   verified=self.model_version in VERIFIED_MODEL_VERSIONS),
             "id": self.id,
             "created_at": self.created_at.isoformat() if self.created_at else None,
             "patient_data": {

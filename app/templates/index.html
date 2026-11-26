@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cardiovascular Risk ML System — Bachelor's Final Project</title>
+  <title>{{ problem_definition.title }} — Research Demo</title>
   <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
   <link rel="alternate icon" type="image/x-icon" href="/favicon.ico">
   <link rel="stylesheet" href="/static/css/styles.css">
@@ -17,12 +17,12 @@
         <div class="brand-icon">🫀</div>
         <div>
           <h1>CardioPredict ML</h1>
-          <span>Cardiovascular Risk Prediction & Analysis System</span>
+          <span>{{ problem_definition.title }}</span>
         </div>
       </div>
       <nav class="tab-nav">
-        <button class="tab-btn active" data-tab="assessment-tab">Clinical Assessment</button>
-        <button class="tab-btn" data-tab="history-tab">Prediction History</button>
+        <button class="tab-btn active" data-tab="assessment-tab">Classification Demo</button>
+        <button class="tab-btn" data-tab="history-tab">Classification History</button>
         <button class="tab-btn" data-tab="analytics-tab">Research & Analytics</button>
         <a href="/docs" target="_blank" class="tab-btn" style="text-decoration:none;">API Docs ↗</a>
       </nav>
@@ -38,7 +38,8 @@
       </div>
     </div>
 
-    <p id="active-model-summary" class="model-context" role="status">Loading active model…</p>
+    <p id="task-summary" class="form-help">{{ problem_definition.short_description }} No future-event horizon is defined.</p>
+    <p id="active-model-summary" class="model-context" role="status">Loading active classifier…</p>
     <!-- TAB 1: Assessment Form & Results -->
     <section id="assessment-tab" class="tab-panel active">
       <div class="assessment-grid">
@@ -46,14 +47,14 @@
         <!-- Left: Form Card -->
         <div class="card">
           <div class="card-header">
-            <h2 class="card-title">Patient Clinical Parameters</h2>
+            <h2 class="card-title">Recorded Measurements</h2>
             <div class="quick-fill-bar">
               <button type="button" class="btn-secondary" id="btn-load-low-risk">Sample A</button>
               <button type="button" class="btn-secondary" id="btn-load-high-risk">Sample B</button>
             </div>
           </div>
 
-          <p class="form-help">All 13 measurements are required. Use measured values; do not enter zero for an unknown test. Negative ST depression values are supported.</p>
+          <p class="form-help">All 13 recorded measurements are required, including diagnostic-test findings. Unknown measurements cannot be entered as zero. Negative ST depression is supported.</p>
           <form id="patient-form">
             <!-- Section 1: Demographics -->
             <div class="form-section-title">1. Patient Demographics</div>
@@ -162,7 +163,7 @@
             </div>
 
             <button type="submit" id="btn-submit-prediction" class="btn-submit">
-              Calculate Model Score
+              Classify Record
             </button>
             <p id="prediction-error" class="inline-error" role="alert" hidden></p>
           </form>
@@ -172,11 +173,11 @@
         <div>
           <div id="prediction-result-card" class="card result-card" style="display:none;">
             <div class="card-header">
-              <h2 class="card-title">Disease Presence Prediction</h2>
+              <h2 class="card-title">Disease-Label Classification</h2>
               <span id="result-model-name" style="font-size:0.75rem; color:var(--text-muted);">Pipeline v1.0</span>
             </div>
 
-            <p class="form-help">Uncalibrated score for disease presence, not future cardiovascular risk. Score bands are display conventions, not clinical thresholds.</p>
+            <p class="form-help">The model class estimates the recorded disease label. The uncalibrated score is displayed on a 0–100 scale; it is not an individual disease probability. Bands are display conventions.</p>
             <p id="prediction-class" class="model-context"></p>
             <!-- Radial Gauge -->
             <div class="gauge-container">
@@ -186,13 +187,13 @@
                         stroke-dasharray="408.4" stroke-dashoffset="408.4"></circle>
               </svg>
               <div class="gauge-text">
-                <div id="result-percentage" class="gauge-percentage">0%</div>
-                <div class="gauge-label">Model Score</div>
+                <div id="result-percentage" class="gauge-percentage">0.0</div>
+                <div class="gauge-label">Model score / 100</div>
               </div>
             </div>
 
             <div>
-              <span id="result-risk-badge" class="risk-badge risk-low">Low Risk</span>
+              <span id="result-risk-badge" class="risk-badge risk-low">Low model score</span>
             </div>
 
             <!-- Local SHAP Attributions -->
@@ -222,24 +223,24 @@
 
     <!-- TAB 2: History Tab -->
     <section id="history-tab" class="tab-panel">
-      <p class="form-help">History preserves the model and input encoding recorded for each assessment. Scores from different model versions are not directly comparable.</p>
+      <p class="form-help">History preserves recorded values and model versions. Older unverified records are labelled explicitly. Scores across versions are not directly comparable; the mean is a stored-score summary.</p>
       <!-- Summary Cards -->
       <div class="stats-grid">
         <div class="stat-card">
-          <span class="stat-label">Total Assessments</span>
+          <span class="stat-label">Stored Records</span>
           <span id="stat-total-count" class="stat-value">0</span>
         </div>
         <div class="stat-card">
-          <span class="stat-label">Low Score Assessments</span>
+          <span class="stat-label">Recorded Low Scores</span>
           <span id="stat-low-risk" class="stat-value" style="color:var(--success);">0</span>
         </div>
         <div class="stat-card">
-          <span class="stat-label">High Score Assessments</span>
+          <span class="stat-label">Recorded High Scores</span>
           <span id="stat-high-risk" class="stat-value" style="color:var(--danger);">0</span>
         </div>
         <div class="stat-card">
-          <span class="stat-label">Average Model Score</span>
-          <span id="stat-avg-risk" class="stat-value" style="color:var(--primary);">0%</span>
+          <span class="stat-label">Mean Stored Score</span>
+          <span id="stat-avg-risk" class="stat-value" style="color:var(--primary);">0.0 / 100</span>
         </div>
       </div>
 
@@ -250,9 +251,9 @@
             <label for="history-risk-filter" style="font-size:0.85rem; font-weight:600;">Filter Score Band:</label>
             <select id="history-risk-filter" class="form-control" style="width:160px; padding:0.35rem 0.6rem;">
               <option value="">All Score Bands</option>
-              <option value="Low Risk">Low Score</option>
-              <option value="Moderate Risk">Middle Score</option>
-              <option value="High Risk">High Score</option>
+              <option value="low">Low model score</option>
+              <option value="middle">Middle model score</option>
+              <option value="high">High model score</option>
             </select>
             <button id="btn-refresh-history" class="btn-secondary">Refresh</button>
           </div>
@@ -269,7 +270,8 @@
                 <th>Timestamp</th>
                 <th>Patient Profile</th>
                 <th>Vitals (BP / Chol)</th>
-                <th>Model Score</th>
+                <th>Predicted Class</th>
+                <th>Model Score / 100</th>
                 <th>Score Band</th>
                 <th>Model / Encoding</th>
                 <th>Actions</th>
@@ -290,19 +292,19 @@
       <!-- Holdout Test Performance Card -->
       <div class="stats-grid">
         <div class="stat-card">
-          <span class="stat-label">Hold-out Test Accuracy</span>
+          <span class="stat-label">Historical Holdout Accuracy</span>
           <span id="test-accuracy" class="stat-value">--</span>
         </div>
         <div class="stat-card">
-          <span class="stat-label">Hold-out Test Recall (Sensitivity)</span>
+          <span class="stat-label">Historical Holdout Recall</span>
           <span id="test-recall" class="stat-value" style="color:var(--primary);">--</span>
         </div>
         <div class="stat-card">
-          <span class="stat-label">Hold-out Test Specificity</span>
+          <span class="stat-label">Historical Holdout Specificity</span>
           <span id="test-specificity" class="stat-value">--</span>
         </div>
         <div class="stat-card">
-          <span class="stat-label">Hold-out Test ROC-AUC</span>
+          <span class="stat-label">Historical Holdout ROC-AUC</span>
           <span id="test-roc-auc" class="stat-value" style="color:var(--success);">--</span>
         </div>
       </div>

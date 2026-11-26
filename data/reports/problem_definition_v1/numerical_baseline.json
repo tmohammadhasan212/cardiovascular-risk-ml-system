@@ -1,0 +1,74 @@
+{
+  "scope": "Three illustrative synthetic records only; no research holdout/external scoring",
+  "examples": [
+    {
+      "inputs": {
+        "age": 36,
+        "sex": 0,
+        "cp": 1,
+        "trestbps": 115,
+        "chol": 175,
+        "fbs": 0,
+        "restecg": 0,
+        "thalach": 178,
+        "exang": 0,
+        "oldpeak": 0.0,
+        "slope": 1,
+        "ca": 0,
+        "thal": 3
+      },
+      "prediction": 0,
+      "raw_score": 0.21653373405433243,
+      "probability": 0.2165,
+      "risk_tier": "Low Risk"
+    },
+    {
+      "inputs": {
+        "age": 67,
+        "sex": 1,
+        "cp": 4,
+        "trestbps": 160,
+        "chol": 286,
+        "fbs": 1,
+        "restecg": 2,
+        "thalach": 108,
+        "exang": 1,
+        "oldpeak": 3.2,
+        "slope": 3,
+        "ca": 2,
+        "thal": 7
+      },
+      "prediction": 1,
+      "raw_score": 0.8252179185989863,
+      "probability": 0.8252,
+      "risk_tier": "High Risk"
+    },
+    {
+      "inputs": {
+        "age": 60,
+        "sex": 1,
+        "cp": 4,
+        "trestbps": 140,
+        "chol": 240,
+        "fbs": 0,
+        "restecg": 1,
+        "thalach": 145,
+        "exang": 1,
+        "oldpeak": -1.0,
+        "slope": 3,
+        "ca": 1,
+        "thal": 7
+      },
+      "prediction": 1,
+      "raw_score": 0.6925495926938388,
+      "probability": 0.6925,
+      "risk_tier": "High Risk"
+    }
+  ],
+  "preserved_file_hashes": {
+    "models/deployed/multicenter-app-1/model.joblib": "99b11097c1b0c905aecfa4b9ddf6065692ad4458ec88f50e5c0acd3cb6f0dfa8",
+    "models/deployed/multicenter-app-1/metadata.json": "729a35e9d6bd5047271c30f4cd8b0456780a6d1b5cda49a1a46d7335b3a9b4ef",
+    "models/deployed/multicenter-app-1/background.csv": "e825dd137e7efa7f47bf9c3544fac489a877e615a2aca0f6b762ad4a4c49690e",
+    "thesis/Cardiovascular_Risk_ML_System_Technical_Thesis.docx": "1d446a7bd5260079e2ab2af53548931a73f7d5c47fbb3e005a756d012cc76f9b"
+  }
+}

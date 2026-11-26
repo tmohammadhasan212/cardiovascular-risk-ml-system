@@ -1,8 +1,9 @@
-"""Configuration settings for the cardiovascular risk machine learning system."""
+"""Configuration for the heart-disease classification research system."""
 
 from pathlib import Path
 from typing import List
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from src.problem_definition import PROJECT_TITLE
 
 
 class Settings(BaseSettings):
@@ -17,8 +18,8 @@ class Settings(BaseSettings):
     METADATA_PATH: Path = ACTIVE_MODEL_DIR / "metadata.json"
 
     # Application settings
-    APP_NAME: str = "Cardiovascular Risk ML System"
-    APP_VERSION: str = "2.0.0"
+    APP_NAME: str = PROJECT_TITLE
+    APP_VERSION: str = "2.1.0"
     APP_ENV: str = "development"
     DEBUG: bool = True
     PORT: int = 8000

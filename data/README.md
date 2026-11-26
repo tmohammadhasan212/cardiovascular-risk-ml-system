@@ -1,73 +1,66 @@
-# Cardiovascular Disease Dataset Documentation
+# Data dictionary — historical heart-disease classification
 
-## 1. Dataset Origin & Citation
-- **Source**: UCI Machine Learning Repository — Heart Disease Dataset (Cleveland Clinic Foundation)
-- **Creators / Principal Investigators**:
-  - Hungarian Institute of Cardiology, Budapest: Andras Janosi, M.D.
-  - University Hospital, Zurich, Switzerland: William Steinbrunn, M.D.
-  - University Hospital, Basel, Switzerland: Matthias Pfisterer, M.D.
-  - V.A. Medical Center, Long Beach and Cleveland Clinic Foundation: Robert Detrano, M.D., Ph.D.
-- **URL**: [UCI Machine Learning Repository: Heart Disease](https://archive.ics.uci.edu/dataset/45/heart+disease)
-- **License**: Creative Commons Attribution 4.0 International (CC BY 4.0)
+The current task is `uci-heart-presence-v1`: classify the disease-presence label
+recorded in the [UCI Heart Disease data](https://archive.ics.uci.edu/dataset/45/heart+disease).
+`num = 0` maps to 0; `num` in 1–4 maps to 1. No future-event horizon exists in
+this target. These are historical diagnostic cohorts, not a prospective risk
+registry. The [original dictionary](../docs/archive/data_dictionary_original.md)
+is retained as historical documentation.
 
----
+## Populations and provenance
 
-## 2. Dataset Overview
-- **Number of Records**: 303 patient records
-- **Number of Attributes**: 14 (13 clinical features + 1 binary target)
-- **Target Variable**: `target` (0 = no presence of heart disease [< 50% diameter narrowing], 1 = presence of heart disease [> 50% diameter narrowing])
-- **Class Balance**: 
-  - Class 0 (No Heart Disease): 164 cases (~54.1%)
-  - Class 1 (Heart Disease): 139 cases (~45.9%)
-  - Relatively well-balanced binary classification setting.
+| Population | Records | Role |
+| --- | ---: | --- |
+| Four official UCI source cohorts | 920 raw | Pinned raw ingestion |
+| Eligible combined source cohort | 918 | Harmonization and exact-duplicate policy |
+| Fixed source training partition | 734 | Selection and repeated nested studies |
+| Fixed source holdout | 184 | Previously evaluated, reused historical benchmark |
+| Original Cleveland CSV | 303 | Preserved overlapping historical artifact |
+| Z-Alizadeh Sani external source | 303 | Separate, different schema; three-feature experiment only |
 
----
+Statlog's 270 rows overlap existing source data and are not added as new people.
+Repeated folds/predictions do not increase sample size. Patient identifiers are
+unavailable; exact-feature matching does not prove patient independence.
+See [quality report](reports/data_quality.md), [source protocol](../docs/phase_01_data_upgrade.md)
+and [external acquisition audit](../docs/external_data_acquisition.md).
 
-## 3. Attribute Dictionary
+## Current 13-predictor input contract
 
-| Attribute | Name | Type | Unit / Encoding | Clinical Description & Reference Range |
-|---|---|---|---|---|
-| 1 | `age` | Numerical (Integer) | Years | Patient age in completed years (29 to 77) |
-| 2 | `sex` | Categorical / Binary | 1 = Male, 0 = Female | Biological sex |
-| 3 | `cp` | Categorical (Nominal) | 1: Typical angina<br>2: Atypical angina<br>3: Non-anginal pain<br>4: Asymptomatic | Chest pain type experienced by patient |
-| 4 | `trestbps` | Numerical (Integer) | mm Hg | Resting blood pressure on admission to hospital (Normal: < 120, Elevated: 120-129, Hypertensive: ≥ 130) |
-| 5 | `chol` | Numerical (Integer) | mg/dl | Serum cholesterol in mg/dl (Desirable: < 200, Borderline: 200-239, High: ≥ 240) |
-| 6 | `fbs` | Categorical / Binary | 1 = True (> 120 mg/dl)<br>0 = False | Fasting blood sugar level |
-| 7 | `restecg` | Categorical (Nominal) | 0: Normal<br>1: ST-T wave abnormality<br>2: Probable/definite left ventricular hypertrophy | Resting electrocardiographic measurement results |
-| 8 | `thalach` | Numerical (Integer) | bpm | Maximum heart rate achieved during exercise stress testing |
-| 9 | `exang` | Categorical / Binary | 1 = Yes, 0 = No | Exercise-induced angina |
-| 10 | `oldpeak` | Numerical (Float) | mm | ST depression induced by exercise relative to rest |
-| 11 | `slope` | Categorical (Ordinal) | 1: Upsloping<br>2: Flat<br>3: Downsloping | Slope of peak exercise ST segment |
-| 12 | `ca` | Numerical / Discrete | 0 to 3 vessels | Number of major vessels (0-3) colored by flourosopy |
-| 13 | `thal` | Categorical (Nominal) | 3: Normal<br>6: Fixed defect<br>7: Reversible defect | Thallium stress test result |
-| 14 | `target` | Binary Target | 0: Absence, 1: Presence | Cardiovascular disease diagnosis indicator |
+| Field | Meaning / UCI encoding |
+| --- | --- |
+| age | Age in years |
+| sex | 0 female, 1 male |
+| cp | 1 typical angina, 2 atypical angina, 3 non-anginal pain, 4 asymptomatic |
+| trestbps | Resting blood pressure, mm Hg |
+| chol | Serum cholesterol, mg/dl |
+| fbs | Fasting blood sugar >120 mg/dl: 1 true, 0 false |
+| restecg | 0 normal, 1 ST-T abnormality, 2 ventricular hypertrophy |
+| thalach | Maximum heart rate achieved |
+| exang | Exercise-induced angina: 1 yes, 0 no |
+| oldpeak | Exercise-related ST depression relative to rest; negative values supported |
+| slope | 1 upsloping, 2 flat, 3 downsloping |
+| ca | Number of major vessels colored by fluoroscopy, 0–3 |
+| thal | Thallium stress-test finding: 3 normal, 6 fixed defect, 7 reversible defect |
 
----
+These include diagnostic-test findings, limiting claims about pre-test screening.
+Thallium-test codes do not describe thalassemia. Source, row ID and target are
+excluded from predictors. Check the [API guide](../docs/api.md) for enforced
+input bounds; bounds are software constraints, not clinical recommendations.
 
-## 4. Missing Values & Preprocessing Strategy
-- In the raw Cleveland dataset, a tiny fraction of values are encoded as `?`:
-  - `ca`: 4 missing values
-  - `thal`: 2 missing values
-- **Strict Leakage Prevention**:
-  - Imputation statistics (median for numerical, most frequent for categorical) are computed **strictly on the training split** and applied to the validation/test splits.
-  - Categorical variables (`cp`, `restecg`, `slope`, `thal`) are one-hot encoded with unknown handling.
-  - Continuous numerical variables (`age`, `trestbps`, `chol`, `thalach`, `oldpeak`) are standardized (`StandardScaler`) based solely on training statistics.
+## Missingness, artifacts and application
 
----
+The research path audits invalid/missing values and source differences. Training
+imputation/encoding/scaling is fitted within the relevant training fold only.
+Unknown measurements cannot be encoded as zero in the application: the current
+persistence/API contract requires all 13 explicit finite measurements and
+`input_schema_version: uci-heart-v1`. Do not submit old Cleveland UI codes.
 
-## 5. Limitations & Bias
-1. **Sample Size**: 303 observations is typical for classical clinical benchmarks, but limits generalization to broader heterogeneous populations. Cross-validation standard deviations must be transparently reported.
-2. **Gender Imbalance**: The sample has a higher proportion of male patients, requiring careful fairness and subgroup considerations.
-3. **Institutional Context**: Data collected from a single medical center cohort (Cleveland Clinic Foundation).
-4. **Historical Benchmark**: Collected in the 1980s; treatment standards and diagnostic biomarkers (e.g. high-sensitivity troponin) have since evolved.
-5. **Academic Disclaimer**: The dataset and derived models are solely intended for academic exploration and scientific methodology demonstration, **not** for medical diagnosis or clinical patient care.
+The deployed release is `models/deployed/multicenter-app-1/`; original Cleveland
+artifacts are historical. The live migration is complete, with unchanged original
+history values and explicit unverified legacy records. See [migration](../docs/application_migration.md).
+Model scores are uncalibrated positive-class outputs, displayed separately from
+native classes. Score bands are conventions, not future cardiovascular-risk tiers.
 
-## 6. Multi-center extension
-
-The original `raw/heart_disease.csv` remains the 303-record Cleveland baseline.
-`raw/uci/` contains checksum-pinned official processed cohorts from Cleveland,
-Hungary, Switzerland, and VA Long Beach, totaling 920 raw records. The table above
-describes their UCI source encodings; the existing API/UI uses a different code
-range and requires a separate migration before it can serve a retrained model.
-See [the Phase 1 protocol](../docs/phase_01_data_upgrade.md) for quality rules,
-provenance, reproducible commands, and evaluation boundaries.
+Dataset provenance, checksums, access and licensing notes are recorded in the
+source/acquisition protocols. UCI identifies the Heart Disease dataset license
+as CC BY 4.0. The repository's MIT software license does not replace dataset terms.

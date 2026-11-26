@@ -1,0 +1,1107 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Explainable Heart Disease Classification",
+    "description": "Research API for classification of historical UCI disease-presence labels, model comparison and SHAP explanations. Scores are uncalibrated model outputs; no future-event prediction horizon or clinical validity is established.",
+    "version": "2.1.0"
+  },
+  "paths": {
+    "/api/v1/predict": {
+      "post": {
+        "tags": [
+          "Prediction"
+        ],
+        "summary": "Estimate disease presence using versioned UCI inputs",
+        "description": "Requires input_schema_version=uci-heart-v1 and 13 measured UCI-coded features. Returns a predicted dataset class, uncalibrated model_score, display-only score_band and local SHAP contributions. There is no future-event horizon. The record is stored.",
+        "operationId": "predict_patient_api_v1_predict_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatientInputSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PredictionResponseSchema"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/predict/batch": {
+      "post": {
+        "tags": [
+          "Prediction"
+        ],
+        "summary": "Batch disease-presence classification",
+        "description": "Evaluate an array of versioned UCI inputs sequentially; persist=false disables history writes.",
+        "operationId": "predict_batch_api_v1_predict_batch_post",
+        "parameters": [
+          {
+            "name": "persist",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true,
+              "title": "Persist"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/PatientInputSchema"
+                },
+                "title": "Patients"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PredictionResponseSchema"
+                  },
+                  "title": "Response Predict Batch Api V1 Predict Batch Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/history": {
+      "get": {
+        "tags": [
+          "History"
+        ],
+        "summary": "Retrieve prediction assessment history",
+        "operationId": "get_prediction_history_api_v1_history_get",
+        "parameters": [
+          {
+            "name": "skip",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Records to skip for pagination",
+              "default": 0,
+              "title": "Skip"
+            },
+            "description": "Records to skip for pagination"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "description": "Max records to return",
+              "default": 50,
+              "title": "Limit"
+            },
+            "description": "Max records to return"
+          },
+          {
+            "name": "risk_tier",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Legacy stored-band filter; use score_band. These strings are not clinical risk categories.",
+              "deprecated": true,
+              "title": "Risk Tier"
+            },
+            "description": "Legacy stored-band filter; use score_band. These strings are not clinical risk categories.",
+            "deprecated": true
+          },
+          {
+            "name": "score_band",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "low",
+                    "middle",
+                    "high"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Display-only recorded score band",
+              "title": "Score Band"
+            },
+            "description": "Display-only recorded score band"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PredictionHistoryResponseSchema"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/history/stats": {
+      "get": {
+        "tags": [
+          "History"
+        ],
+        "summary": "Get summary metrics of stored assessments",
+        "operationId": "get_history_statistics_api_v1_history_stats_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/history/{prediction_id}": {
+      "get": {
+        "tags": [
+          "History"
+        ],
+        "summary": "Get single assessment record by ID",
+        "operationId": "get_prediction_by_id_api_v1_history__prediction_id__get",
+        "parameters": [
+          {
+            "name": "prediction_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Prediction Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "History"
+        ],
+        "summary": "Delete single assessment record by ID",
+        "operationId": "delete_prediction_by_id_api_v1_history__prediction_id__delete",
+        "parameters": [
+          {
+            "name": "prediction_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Prediction Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/history/export/csv": {
+      "get": {
+        "tags": [
+          "History"
+        ],
+        "summary": "Export all prediction records as CSV",
+        "operationId": "export_predictions_csv_api_v1_history_export_csv_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          }
+        }
+      }
+    },
+    "/api/v1/analytics/problem-definition": {
+      "get": {
+        "tags": [
+          "Analytics & Research"
+        ],
+        "summary": "Research target, score meaning and intended use",
+        "operationId": "get_problem_definition_api_v1_analytics_problem_definition_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analytics/model-info": {
+      "get": {
+        "tags": [
+          "Analytics & Research"
+        ],
+        "summary": "Get active model metadata and test set metrics",
+        "operationId": "get_model_info_api_v1_analytics_model_info_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analytics/model-comparison": {
+      "get": {
+        "tags": [
+          "Analytics & Research"
+        ],
+        "summary": "Get cross-validation comparison across all 7 evaluated algorithms",
+        "operationId": "get_model_comparison_api_v1_analytics_model_comparison_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analytics/global-importance": {
+      "get": {
+        "tags": [
+          "Analytics & Research"
+        ],
+        "summary": "Get global feature importance values from SHAP",
+        "operationId": "get_global_importance_api_v1_analytics_global_importance_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analytics/curves": {
+      "get": {
+        "tags": [
+          "Analytics & Research"
+        ],
+        "summary": "Get ROC curve and Precision-Recall curve coordinates",
+        "operationId": "get_evaluation_curves_api_v1_analytics_curves_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analytics/validation-summary": {
+      "get": {
+        "tags": [
+          "Analytics & Research"
+        ],
+        "summary": "Historical held-out-source-center selection experiments",
+        "operationId": "get_validation_summary_api_v1_analytics_validation_summary_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": [
+          "Health"
+        ],
+        "summary": "Health Check",
+        "description": "System health check endpoint verifying model and database status.",
+        "operationId": "health_check_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponseSchema"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "FeatureAttributionSchema": {
+        "properties": {
+          "feature": {
+            "type": "string",
+            "title": "Feature"
+          },
+          "base_feature": {
+            "type": "string",
+            "title": "Base Feature"
+          },
+          "patient_value": {
+            "title": "Patient Value"
+          },
+          "attribution": {
+            "type": "number",
+            "title": "Attribution"
+          },
+          "abs_attribution": {
+            "type": "number",
+            "title": "Abs Attribution"
+          },
+          "direction": {
+            "type": "string",
+            "title": "Direction",
+            "description": "Legacy risk-named direction; use score_direction",
+            "deprecated": true
+          },
+          "score_direction": {
+            "type": "string",
+            "enum": [
+              "increases_score",
+              "decreases_score",
+              "neutral"
+            ],
+            "title": "Score Direction"
+          }
+        },
+        "type": "object",
+        "required": [
+          "feature",
+          "base_feature",
+          "patient_value",
+          "attribution",
+          "abs_attribution",
+          "direction",
+          "score_direction"
+        ],
+        "title": "FeatureAttributionSchema",
+        "description": "Local explanation attribution for a specific feature from SHAP."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponseSchema": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "model_loaded": {
+            "type": "boolean",
+            "title": "Model Loaded"
+          },
+          "database_connected": {
+            "type": "boolean",
+            "title": "Database Connected"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "model_loaded",
+          "database_connected",
+          "version"
+        ],
+        "title": "HealthResponseSchema",
+        "description": "Health check response schema."
+      },
+      "PatientInputSchema": {
+        "properties": {
+          "input_schema_version": {
+            "type": "string",
+            "const": "uci-heart-v1",
+            "title": "Input Schema Version",
+            "description": "Required encoding contract; legacy UI encodings are rejected"
+          },
+          "age": {
+            "type": "integer",
+            "maximum": 120.0,
+            "minimum": 18.0,
+            "title": "Age",
+            "description": "Patient age in completed years",
+            "examples": [
+              58
+            ]
+          },
+          "sex": {
+            "type": "integer",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Sex",
+            "description": "Biological sex: 1 = male, 0 = female",
+            "examples": [
+              1
+            ]
+          },
+          "cp": {
+            "type": "integer",
+            "enum": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "title": "Cp",
+            "description": "UCI chest pain: 1 typical, 2 atypical, 3 non-anginal, 4 asymptomatic",
+            "examples": [
+              2
+            ]
+          },
+          "trestbps": {
+            "type": "number",
+            "maximum": 260.0,
+            "minimum": 60.0,
+            "title": "Trestbps",
+            "description": "Resting systolic blood pressure (mm Hg)",
+            "examples": [
+              135.0
+            ]
+          },
+          "chol": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Chol",
+            "description": "Serum cholesterol (mg/dl)",
+            "examples": [
+              245.0
+            ]
+          },
+          "fbs": {
+            "type": "integer",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Fbs",
+            "description": "Fasting blood sugar > 120 mg/dl: 1 = true, 0 = false",
+            "examples": [
+              0
+            ]
+          },
+          "restecg": {
+            "type": "integer",
+            "maximum": 2.0,
+            "minimum": 0.0,
+            "title": "Restecg",
+            "description": "Resting ECG results: 0: normal, 1: ST-T wave abnormality, 2: left ventricular hypertrophy",
+            "examples": [
+              1
+            ]
+          },
+          "thalach": {
+            "type": "number",
+            "maximum": 250.0,
+            "minimum": 50.0,
+            "title": "Thalach",
+            "description": "Maximum heart rate achieved during exercise (bpm)",
+            "examples": [
+              152.0
+            ]
+          },
+          "exang": {
+            "type": "integer",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Exang",
+            "description": "Exercise-induced angina: 1 = yes, 0 = no",
+            "examples": [
+              0
+            ]
+          },
+          "oldpeak": {
+            "type": "number",
+            "maximum": 10.0,
+            "minimum": -10.0,
+            "title": "Oldpeak",
+            "description": "ST depression induced by exercise relative to rest (mm)",
+            "examples": [
+              1.2
+            ]
+          },
+          "slope": {
+            "type": "integer",
+            "enum": [
+              1,
+              2,
+              3
+            ],
+            "title": "Slope",
+            "description": "UCI ST slope: 1 upsloping, 2 flat, 3 downsloping",
+            "examples": [
+              1
+            ]
+          },
+          "ca": {
+            "type": "integer",
+            "maximum": 3.0,
+            "minimum": 0.0,
+            "title": "Ca",
+            "description": "Number of major vessels (0-3) colored by fluoroscopy",
+            "examples": [
+              0
+            ]
+          },
+          "thal": {
+            "type": "integer",
+            "enum": [
+              3,
+              6,
+              7
+            ],
+            "title": "Thal",
+            "description": "UCI thallium stress test: 3 normal, 6 fixed defect, 7 reversible defect",
+            "examples": [
+              3
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "input_schema_version",
+          "age",
+          "sex",
+          "cp",
+          "trestbps",
+          "chol",
+          "fbs",
+          "restecg",
+          "thalach",
+          "exang",
+          "oldpeak",
+          "slope",
+          "ca",
+          "thal"
+        ],
+        "title": "PatientInputSchema",
+        "description": "Recorded measurements for the UCI disease-presence classification demo."
+      },
+      "PredictionHistoryItemSchema": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "patient_data": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Patient Data"
+          },
+          "prediction": {
+            "type": "integer",
+            "title": "Prediction"
+          },
+          "probability": {
+            "type": "number",
+            "title": "Probability",
+            "description": "Legacy stored alias of model_score",
+            "deprecated": true
+          },
+          "risk_tier": {
+            "type": "string",
+            "title": "Risk Tier",
+            "description": "Legacy stored display-band string, not a clinical risk category",
+            "deprecated": true
+          },
+          "model_version": {
+            "type": "string",
+            "title": "Model Version"
+          },
+          "input_schema_version": {
+            "type": "string",
+            "title": "Input Schema Version"
+          },
+          "task_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "uci-heart-presence-v1"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Task Id"
+          },
+          "prediction_label": {
+            "type": "string",
+            "title": "Prediction Label",
+            "default": "Unverified legacy class"
+          },
+          "model_score": {
+            "type": "number",
+            "title": "Model Score"
+          },
+          "score_band": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "low",
+                  "middle",
+                  "high"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score Band"
+          },
+          "score_band_label": {
+            "type": "string",
+            "title": "Score Band Label"
+          },
+          "score_calibrated": {
+            "anyOf": [
+              {
+                "type": "boolean",
+                "const": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score Calibrated"
+          },
+          "target_timeframe": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "recorded_assessment"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Timeframe"
+          },
+          "prediction_horizon": {
+            "type": "null",
+            "title": "Prediction Horizon"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "created_at",
+          "patient_data",
+          "prediction",
+          "probability",
+          "risk_tier",
+          "model_version",
+          "input_schema_version",
+          "model_score",
+          "score_band_label"
+        ],
+        "title": "PredictionHistoryItemSchema",
+        "description": "Schema for individual persistent prediction record in history view."
+      },
+      "PredictionHistoryResponseSchema": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PredictionHistoryItemSchema"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "skip": {
+            "type": "integer",
+            "title": "Skip"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total",
+          "items",
+          "skip",
+          "limit"
+        ],
+        "title": "PredictionHistoryResponseSchema",
+        "description": "Paginated prediction history response."
+      },
+      "PredictionResponseSchema": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "prediction": {
+            "type": "integer",
+            "title": "Prediction",
+            "description": "Predicted dataset class: 1 disease present, 0 absent; not a clinical diagnosis"
+          },
+          "task_id": {
+            "type": "string",
+            "const": "uci-heart-presence-v1",
+            "title": "Task Id"
+          },
+          "prediction_label": {
+            "type": "string",
+            "title": "Prediction Label"
+          },
+          "model_score": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Model Score",
+            "description": "Uncalibrated positive-label output, rounded to four decimals; not individual/future-event probability"
+          },
+          "score_band": {
+            "type": "string",
+            "enum": [
+              "low",
+              "middle",
+              "high"
+            ],
+            "title": "Score Band"
+          },
+          "score_band_label": {
+            "type": "string",
+            "title": "Score Band Label"
+          },
+          "score_calibrated": {
+            "type": "boolean",
+            "const": false,
+            "title": "Score Calibrated",
+            "default": false
+          },
+          "target_timeframe": {
+            "type": "string",
+            "const": "recorded_assessment",
+            "title": "Target Timeframe",
+            "default": "recorded_assessment"
+          },
+          "prediction_horizon": {
+            "type": "null",
+            "title": "Prediction Horizon",
+            "description": "No future-event prediction horizon is defined"
+          },
+          "probability": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Probability",
+            "description": "Legacy alias of model_score; not a calibrated disease probability",
+            "deprecated": true
+          },
+          "risk_tier": {
+            "type": "string",
+            "title": "Risk Tier",
+            "description": "Legacy alias of score_band using historical strings; display cutoffs are not clinical thresholds",
+            "deprecated": true
+          },
+          "model_version": {
+            "type": "string",
+            "title": "Model Version"
+          },
+          "model_name": {
+            "type": "string",
+            "title": "Model Name"
+          },
+          "input_schema_version": {
+            "type": "string",
+            "title": "Input Schema Version"
+          },
+          "explanation_status": {
+            "type": "string",
+            "enum": [
+              "available",
+              "unavailable"
+            ],
+            "title": "Explanation Status"
+          },
+          "explanation_method": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Explanation Method"
+          },
+          "explanation_units": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Explanation Units",
+            "description": "Legacy mathematical output-space label, not evidence of calibrated clinical probability",
+            "deprecated": true
+          },
+          "explanation_score_units": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "model_output_0_to_1"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Explanation Score Units"
+          },
+          "explanation_base_value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Explanation Base Value"
+          },
+          "feature_attributions": {
+            "items": {
+              "$ref": "#/components/schemas/FeatureAttributionSchema"
+            },
+            "type": "array",
+            "title": "Feature Attributions",
+            "description": "All 13 feature contributions, grouped from encoded inputs, in model-output units (0–1)"
+          },
+          "created_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created At"
+          },
+          "disclaimer": {
+            "type": "string",
+            "title": "Disclaimer",
+            "default": "Academic machine-learning prototype for scientific evaluation. Not intended for clinical diagnosis or medical decision-making."
+          }
+        },
+        "type": "object",
+        "required": [
+          "prediction",
+          "task_id",
+          "prediction_label",
+          "model_score",
+          "score_band",
+          "score_band_label",
+          "probability",
+          "risk_tier",
+          "model_version",
+          "model_name",
+          "input_schema_version",
+          "explanation_status"
+        ],
+        "title": "PredictionResponseSchema",
+        "description": "Disease-label estimate and explicitly uncalibrated model output."
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

@@ -1,4 +1,4 @@
-"""Inference and risk classification service with integrated explanation generation."""
+"""Disease-label classification and model-score explanations for research."""
 
 import json
 import hashlib
@@ -11,6 +11,7 @@ import pandas as pd
 from sklearn.pipeline import Pipeline
 
 from src.config import settings
+from src.problem_definition import LEGACY_TIERS, VERIFIED_MODEL_VERSIONS, prediction_semantics, score_band
 from src.models.interpret import ModelExplainer
 from src.data.multicenter import DOMAINS
 
@@ -40,6 +41,8 @@ class PredictionEngine:
             )
 
         self.metadata = json.loads(Path(self.metadata_path).read_text())
+        if self.metadata.get("model_version") not in VERIFIED_MODEL_VERSIONS:
+            raise ValueError("Model version has no registered disease-presence semantics")
         if self.metadata.get("input_schema_version") != "uci-heart-v1":
             raise ValueError("Active model requires the uci-heart-v1 release contract")
         if self.metadata.get("features") != settings.ALL_FEATURE_COLUMNS:
@@ -63,7 +66,7 @@ class PredictionEngine:
         self.explainer = ModelExplainer(self.pipeline, self.background_raw, probability_space=True)
 
     def predict_patient(self, patient_dict: Dict[str, Any]) -> Dict[str, Any]:
-        """Perform cardiovascular risk prediction and generate SHAP attributions."""
+        """Classify the recorded disease label and explain the uncalibrated output."""
         if self.pipeline is None:
             raise RuntimeError("Pipeline is not loaded.")
 
@@ -78,13 +81,8 @@ class PredictionEngine:
         prob = float(self.pipeline.predict_proba(df)[0, 1])
         pred = int(self.pipeline.predict(df)[0])
 
-        # Stratify risk tier based on clinical thresholds
-        if prob < 0.35:
-            risk_tier = "Low Risk"
-        elif prob < 0.65:
-            risk_tier = "Moderate Risk"
-        else:
-            risk_tier = "High Risk"
+        # Preserve legacy wire values; these are display bands, not clinical tiers.
+        risk_tier = LEGACY_TIERS[score_band(prob)]
 
         # Generate local attributions
         if self.explainer:
@@ -97,6 +95,7 @@ class PredictionEngine:
             attributions = [{"feature": name, "base_feature": name,
                              "patient_value": patient_dict[name], "attribution": value,
                              "abs_attribution": abs(value),
+                             "score_direction": "increases_score" if value > 0 else "decreases_score" if value < 0 else "neutral",
                              "direction": "increases_risk" if value > 0 else "decreases_risk" if value < 0 else "neutral"}
                             for name, value in grouped.items()]
             attributions.sort(key=lambda row: row["abs_attribution"], reverse=True)
@@ -104,20 +103,22 @@ class PredictionEngine:
             attributions = []
 
         return {
+            **prediction_semantics(pred, round(prob, 4), risk_tier),
             "prediction": pred,
             "probability": round(prob, 4),
             "risk_tier": risk_tier,
             "model_version": self.metadata.get("model_version", settings.APP_VERSION),
-            "model_name": self.metadata.get("model_name", "Cardiovascular ML Model"),
+            "model_name": self.metadata.get("model_name", "Heart Disease Classifier"),
             "feature_attributions": attributions,
             "input_schema_version": self.metadata["input_schema_version"],
             "explanation_status": "available" if attributions else "unavailable",
             "explanation_method": "Kernel SHAP" if attributions else None,
             "explanation_units": "probability" if attributions else None,
+            "explanation_score_units": "model_output_0_to_1" if attributions else None,
             "explanation_base_value": float(self.explainer.explainer.expected_value) if attributions else None,
             "disclaimer": (
-                "Academic machine-learning prototype for research demonstration. "
-                "Not intended for medical diagnosis or clinical decision-making."
+                "Research classification of historical disease-presence labels. "
+                "The model score is uncalibrated and is not future-event risk or a clinical diagnosis."
             ),
         }
 

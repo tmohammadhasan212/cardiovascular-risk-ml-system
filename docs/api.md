@@ -1,4 +1,4 @@
-# REST API: active multi-center application
+# REST API: Explainable Heart Disease Classification (application 2.1.0)
 
 The application serves the packaged AdaBoost model `multicenter-app-1`. It was
 selected using the 734-record combined training partition and evaluated on 184
@@ -56,20 +56,25 @@ not imply support for missing values in the application's persistence schema.
 | GET | `/health` | Model readiness and application version |
 | POST | `/api/v1/predict` | Prediction, SHAP explanation, and history write |
 | POST | `/api/v1/predict/batch?persist=false` | Sequential array prediction; optional history writes (default true) |
-| GET | `/api/v1/history` | Paginated history (`skip`, `limit`, optional `risk_tier`) |
+| GET | `/api/v1/history` | Paginated history (`skip`, `limit`, optional `score_band`; deprecated `risk_tier`) |
 | GET | `/api/v1/history/stats` | Aggregate stored-score statistics across versions |
 | GET | `/api/v1/history/{id}` | Original input values and model/encoding version |
 | DELETE | `/api/v1/history/{id}` | Delete a stored assessment |
 | GET | `/api/v1/history/export/csv` | CSV including model and input encoding versions |
+| GET | `/api/v1/analytics/problem-definition` | Canonical target mapping, task, timeframe, calibration status and research scope |
 | GET | `/api/v1/analytics/model-info` | Active model identity, actual combined test metrics, cohort sizes and limitations |
 | GET | `/api/v1/analytics/model-comparison` | Seven families' training-CV selection metrics |
-| GET | `/api/v1/analytics/global-importance` | Probability-space Kernel SHAP summary on 32 training records |
+| GET | `/api/v1/analytics/global-importance` | Model-output-scale Kernel SHAP summary on 32 training records |
 | GET | `/api/v1/analytics/curves` | Active model's combined test ROC and PR curves |
 | GET | `/api/v1/analytics/validation-summary` | Packaged release's historical nested summary and held-out-site experiments on reused source data |
 
 ## Predictions and explanations
 
-Responses include `prediction` (0 disease absent, 1 disease present), `probability`
+Responses include `task_id=uci-heart-presence-v1`, `prediction` (0 disease absent, 1 disease present), `prediction_label`, `model_score`, `score_band`, `score_band_label`,
+`score_calibrated=false`, `target_timeframe=recorded_assessment` and
+`prediction_horizon=null`. `model_score` is an uncalibrated model output, not a
+personal disease probability. Native class is not derived from rounded score.
+The UI displays model score / 100. Responses retain deprecated `probability`
 (rounded uncalibrated model score), `risk_tier`, `model_name`, `model_version`,
 `input_schema_version`, explanation fields, and stored `id`/`created_at`.
 
@@ -79,11 +84,16 @@ at 0.35/0.65, not validated clinical risk categories. The UI labels them as scor
 bands; native classifier output is shown separately.
 
 `explanation_status=available` means a sampled Kernel SHAP explanation in
-**probability units**, referenced to 30 rows sampled only from the 734 training
+**model-output units (0–1)**, referenced to 30 rows sampled only from the 734 training
 records. `explanation_base_value` plus all 13 grouped feature contributions
 reconstructs the unrounded model score to numerical tolerance. Contributions are
 associations with the fitted model, not causal or protective effects. Local SHAP
 sampling may cause small attribution differences between calls.
+
+Use `explanation_score_units=model_output_0_to_1` and attribution
+`score_direction` (`increases_score`, `decreases_score`, `neutral`). Legacy
+`explanation_units=probability` and attribution `direction` names are deprecated
+compatibility fields. Neither implies calibrated probability or causal effects.
 
 If explanation calculation fails, the score is still returned with
 `explanation_status=unavailable`, null method/units/base value, and an empty
@@ -101,3 +111,24 @@ as per-site performance of active AdaBoost. The seven-family comparison uses
 training CV; the holdout has been reused in research and is not prospective
 validation. See [application migration](application_migration.md) for release
 provenance, checks, local Git history and rollback instructions.
+
+## Additive compatibility details
+
+`probability` equals `model_score` exactly; legacy tiers retain their original
+strings. Bands are chosen on unrounded scores; history maps stored tier strings
+to avoid changing bands at rounding boundaries. `score_band=low|middle|high`
+filters history using the same stored bands as the legacy filter. Conflicting
+new/old filters return 422. `model-info` embeds `problem_definition`.
+
+Only explicitly registered `multicenter-app-1` history rows receive verified task
+semantics. Other versions have null task/timeframe/calibration fields and
+`Unverified legacy class`, retaining original inputs and outputs. History stats
+add `low_score_count`, `middle_score_count`, `high_score_count` and
+`mean_model_score` aliases without removing old keys.
+
+CSV keeps the first 20 columns in their existing order, then appends `task_id`,
+`prediction_label`, `model_score`, `score_band`, `score_band_label`,
+`score_calibrated`, `target_timeframe`, `prediction_horizon`. The download filename
+is `heart_disease_classifications.csv`. Clients that require an exact column
+count/filename must adapt; existing column meanings/values remain available.
+See [full task contract and limitations](problem_definition.md).

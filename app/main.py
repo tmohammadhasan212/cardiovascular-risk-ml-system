@@ -15,6 +15,7 @@ from app.database.connection import init_db
 from app.schemas.prediction import HealthResponseSchema
 from src.config import settings
 from src.models.predict import get_prediction_engine
+from src.problem_definition import problem_definition
 
 
 @asynccontextmanager
@@ -38,8 +39,9 @@ app = FastAPI(
     title=settings.APP_NAME,
     version=settings.APP_VERSION,
     description=(
-        "Production-grade REST API and research platform for cardiovascular risk prediction, "
-        "model comparison, and SHAP explainability. Developed as a Bachelor's final graduation project."
+        "Research API for classification of historical UCI disease-presence labels, "
+        "model comparison and SHAP explanations. Scores are uncalibrated model outputs; "
+        "no future-event prediction horizon or clinical validity is established."
     ),
     lifespan=lifespan,
     docs_url="/docs",
@@ -91,9 +93,9 @@ def index_view(request: Request):
     index_file = templates_dir / "index.html"
     if not index_file.exists():
         return HTMLResponse(
-            "<h1>Cardiovascular Risk ML System</h1><p>API is running. Visit <a href='/docs'>/docs</a> for Swagger UI.</p>"
+            "<h1>Explainable Heart Disease Classification</h1><p>Research API is running. Visit <a href='/docs'>/docs</a> for the API contract.</p>"
         )
-    return templates.TemplateResponse(request=request, name="index.html")
+    return templates.TemplateResponse(request=request, name="index.html", context={"problem_definition": problem_definition()})
  
  
 @app.get("/favicon.ico", include_in_schema=False)

@@ -3,7 +3,7 @@
 import csv
 import io
 import json
-from typing import Optional
+from typing import Optional, Literal
 from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session
@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 from app.database.connection import get_db
 from app.database.repository import PredictionRepository
 from app.schemas.prediction import PredictionHistoryResponseSchema
+from src.problem_definition import LEGACY_TIERS
 
 router = APIRouter(prefix="/api/v1/history", tags=["History"])
 
@@ -25,14 +26,18 @@ def get_prediction_history(
     skip: int = Query(0, ge=0, description="Records to skip for pagination"),
     limit: int = Query(50, ge=1, le=200, description="Max records to return"),
     risk_tier: Optional[str] = Query(
-        None, description="Filter by risk tier (Low Risk, Moderate Risk, High Risk)"
+        None, deprecated=True, description="Legacy stored-band filter; use score_band. These strings are not clinical risk categories."
     ),
+    score_band: Optional[Literal["low", "middle", "high"]] = Query(None, description="Display-only recorded score band"),
     db: Session = Depends(get_db),
 ):
+    resolved = LEGACY_TIERS[score_band] if score_band else risk_tier
+    if score_band and risk_tier is not None and risk_tier != resolved:
+        raise HTTPException(status_code=422, detail="score_band and legacy risk_tier filters disagree")
     records = PredictionRepository.get_history(
-        db=db, skip=skip, limit=limit, risk_filter=risk_tier
+        db=db, skip=skip, limit=limit, risk_filter=resolved
     )
-    total = PredictionRepository.get_total_count(db=db, risk_filter=risk_tier)
+    total = PredictionRepository.get_total_count(db=db, risk_filter=resolved)
 
     items = [rec.to_dict() for rec in records]
     return {
@@ -49,7 +54,10 @@ def get_prediction_history(
     summary="Get summary metrics of stored assessments",
 )
 def get_history_statistics(db: Session = Depends(get_db)):
-    return PredictionRepository.get_history_summary_statistics(db)
+    stats = PredictionRepository.get_history_summary_statistics(db)
+    return {**stats, "low_score_count": stats["low_risk_count"], "middle_score_count": stats["moderate_risk_count"],
+            "high_score_count": stats["high_risk_count"], "mean_model_score": stats["average_predicted_risk"],
+            "score_semantics": "Stored model outputs across recorded versions, not future-event probabilities or comparable performance estimates."}
 
 
 @router.get(
@@ -115,10 +123,12 @@ def export_predictions_csv(db: Session = Depends(get_db)):
         "risk_tier",
         "model_version",
         "input_schema_version",
+        "task_id", "prediction_label", "model_score", "score_band", "score_band_label", "score_calibrated", "target_timeframe", "prediction_horizon",
     ]
     writer.writerow(headers)
 
     for r in records:
+        semantics = r.to_dict()
         writer.writerow(
             [
                 r.id,
@@ -141,6 +151,7 @@ def export_predictions_csv(db: Session = Depends(get_db)):
                 r.risk_tier,
                 r.model_version,
                 r.input_schema_version,
+                *[semantics[key] for key in ["task_id", "prediction_label", "model_score", "score_band", "score_band_label", "score_calibrated", "target_timeframe", "prediction_horizon"]],
             ]
         )
 
@@ -148,5 +159,5 @@ def export_predictions_csv(db: Session = Depends(get_db)):
     return StreamingResponse(
         iter([output.getvalue()]),
         media_type="text/csv",
-        headers={"Content-Disposition": "attachment; filename=cardiovascular_predictions.csv"},
+        headers={"Content-Disposition": "attachment; filename=heart_disease_classifications.csv"},
     )

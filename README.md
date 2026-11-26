@@ -1,4 +1,4 @@
-# Web-Based Machine Learning System for Cardiovascular Risk Prediction and Analysis
+# Explainable Heart Disease Classification
 
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/downloads/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.110+-009688.svg)](https://fastapi.tiangolo.com)
@@ -99,16 +99,31 @@ differences concern the decision-tree procedure in the mixed-source design;
 none establish a new-center winner. Conditional intervals are not unconditional
 pipeline confidence bounds, and the active model remains unchanged.
 
+The [weakness-5 task-definition update](docs/problem_definition.md) aligns the
+project title, research question, dashboard, API and current scientific report.
+The interface distinguishes native class from model score / 100; explicit task,
+timeframe and calibration fields accompany predictions. Legacy API fields and
+stored history remain compatible. This changes interpretation, not model accuracy.
+
 ## 1. Project Overview & Research Motivation
 
-Cardiovascular diseases (CVDs) remain the leading cause of mortality worldwide. Early detection of clinical risk factors provides opportunities for preventive care. However, deploying machine learning in healthcare domains presents twin challenges: **predictive reliability** and **model explainability**.
+This project studies binary classification of disease-presence labels recorded in
+historical UCI cohorts and delivers a research web demonstrator. UCI `num = 0`
+maps to absence; `num` in 1–4 maps to presence. No future-event horizon is defined.
+The 13 predictors include diagnostic-test findings; the application is not a
+validated pre-test screening system. Scores are uncalibrated model outputs.
 
-This project establishes a reproducible, scientifically rigorous data-intensive web system that investigates:
-1. **Primary Research Question:** *How do different machine-learning approaches perform for cardiovascular risk prediction, and which patient features contribute most to the resulting predictions?*
-2. **Secondary Research Questions:**
-   - How do linear baseline, distance-based, decision tree, and ensemble architectures compare across clinical evaluation metrics (Recall, Precision, F1, ROC-AUC)?
-   - Can feature engineering based on physiological cardiovascular ratios improve discriminative power without data leakage?
-   - How can local and global Explainable AI (XAI) using SHAP (SHapley Additive exPlanations) be integrated into a responsive web application to make individual risk predictions transparent to users?
+**Primary research question:** How do seven machine-learning family selection
+procedures classify recorded disease labels under nested source-mixture and
+held-out-source-center validation, and what uncertainty and feature associations
+accompany those outputs?
+
+Secondary questions concern controlled family comparisons, split/estimator
+sensitivity, transfer to excluded source centers and SHAP model associations.
+See the [current scientific report](docs/research_report.md),
+[task definition and compatibility](docs/problem_definition.md),
+[domain glossary](CONTEXT.md) and [current thesis outline](thesis/thesis_structure_and_draft.md).
+The original Word thesis/builder remain [explicitly historical](thesis/README.md).
 
 > **⚠️ Medical Disclaimer:** This system is an academic machine-learning research prototype. It does not provide medical diagnoses, treatment decisions, or clinical recommendations.
 
@@ -127,13 +142,13 @@ This project establishes a reproducible, scientifically rigorous data-intensive 
   7. *Gradient Boosting* (Gradient Boosting Decision Trees)
 - **Evaluation**: Repeated nested selection, held-out-source-center assessment, dummy baseline and split/estimator sensitivity, with recorded memberships and explicit reused-benchmark limits. Metrics include accuracy, balanced accuracy, precision, recall, specificity, F1, ROC-AUC and probability losses; see the current methodology.
 - **Explainable AI (SHAP)**:
-  - *Global Feature Importance*: Summary of clinical determinants across the cohort.
-  - *Local Patient Attribution*: Real-time waterfall contribution showing how specific clinical biomarkers push individual risk higher or lower relative to the baseline.
+  - *Global Feature Importance*: Summary of model associations across training records.
+  - *Local Patient Attribution*: Grouped model-output contributions showing how recorded inputs raise or lower the score relative to a training-only reference.
 - **Data-Intensive Web Backend**:
   - FastAPI REST API with Pydantic v2 validation.
   - SQLAlchemy ORM with dual-database support: zero-configuration **SQLite** for instant local development and **PostgreSQL** for containerized deployments.
   - Prediction history tracking, filtering, deletion, and CSV export.
-- **Interactive Web Interface**: Clean single-page application with clinical form presets, dynamic risk gauge, SHAP attribution visualizations, prediction history, and scientific analytics dashboard.
+- **Interactive Web Interface**: Clean single-page application with clinical form presets, separate native class and model-score gauge, SHAP attribution visualizations, prediction history, and scientific analytics dashboard.
 
 ---
 
@@ -142,7 +157,7 @@ This project establishes a reproducible, scientifically rigorous data-intensive 
 ```text
                     ┌───────────────────────────────────────────┐
                     │          Web Client / Dashboard           │
-                    │  (Patient Form, Risk Gauge, XAI, History) │
+                    │  (Recorded Inputs, Model Score, XAI, History) │
                     └─────────────────────┬─────────────────────┘
                                           │ HTTP / REST JSON
                                           ▼
@@ -177,7 +192,7 @@ cardiovascular-risk-ml-system/
 │   ├── raw/
 │   │   └── heart_disease.csv       # Benchmark UCI Cleveland dataset (303 records)
 │   ├── processed/                  # Processed cache
-│   └── README.md                   # Data dictionary, clinical ranges, and license
+│   └── README.md                   # Current UCI data dictionary and population roles
 ├── src/
 │   ├── config.py                   # Central settings, schema & hyperparameter config
 │   ├── data/
@@ -221,16 +236,16 @@ cardiovascular-risk-ml-system/
 │   ├── test_database.py            # Database CRUD and persistence tests
 │   └── test_integration.py         # Full end-to-end user journey test
 ├── thesis/
-│   ├── Cardiovascular_Risk_ML_System_Technical_Thesis.docx  # Complete academic thesis deliverable (.docx)
-│   ├── build_thesis_docx.py                                 # Word document generator script (OMML math)
-│   └── thesis_structure_and_draft.md                        # Academic thesis blueprint & chapter drafts
+│   ├── Cardiovascular_Risk_ML_System_Technical_Thesis.docx  # Historical Cleveland-era Word artifact
+│   ├── build_thesis_docx.py                                 # Historical Word generator; not current report
+│   └── thesis_structure_and_draft.md                        # Current thesis outline and report links
 ├── docs/
 │   ├── architecture.md             # System design, data flow, ER diagram
 │   ├── methodology.md              # Research question, experiment design, metrics
 │   └── api.md                      # OpenAPI specification and sample payloads
 ├── notebooks/                      # Exploratory data analysis & experiments
-├── Bachelor_Final_Project_Specification.md  # Complete project requirements & architecture specification
-├── Dockerfile                      # Production container image
+├── Bachelor_Final_Project_Specification.md  # Original specification with historical-status notice
+├── Dockerfile                      # Research application container image
 ├── docker-compose.yml              # Container orchestration (API + PostgreSQL)
 ├── pyproject.toml                  # Build metadata & dependency definitions
 ├── requirements.txt                # Dependency ranges; tested pins in requirements-phase1.lock.txt
