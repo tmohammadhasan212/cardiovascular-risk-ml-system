@@ -1,0 +1,10 @@
+{
+  "AdaBoost": 0.015060207999340491,
+  "Decision Tree": 0.004216249999444699,
+  "Gradient Boosting": 0.004678917001001537,
+  "K-Nearest Neighbors": 0.005295292001392227,
+  "Logistic Regression": 0.0042658749989641365,
+  "Random Forest": 0.0089845830007107,
+  "Support Vector Machine": 0.009152250000624917,
+  "Dummy prior": 0.003264791001129197
+}

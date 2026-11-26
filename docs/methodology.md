@@ -93,7 +93,17 @@ and [cross-validation guidance](https://scikit-learn.org/stable/modules/cross_va
 
 ## Results and deployment distinction
 
-The new review's selected-procedure mean outer AUC is **0.8722** in stratified
+The subsequent [controlled family-comparison review](model_comparison_review.md)
+reconstructs each of the seven families from its already frozen inner-CV choices
+on these same 27 outer partitions. It checks identical transformed training
+inputs, records complete settings and compares all seven families plus dummy on
+paired outer records. The [all-family results](../data/reports/model_comparison_review_v1/report.md)
+remain descriptive: four unique configurations and shared folds do not establish
+equal solver effort, equal optimization adequacy or universal superiority.
+Ordered-grid endpoint diagnostics disclose limited coverage; no grid is expanded
+or new deployment winner selected after inspecting those outer results.
+
+The weakness-2 review's selected-procedure mean outer AUC is **0.8722** in stratified
 source-mixture validation and **0.7888** in held-out-source-center validation.
 Mean balanced accuracy is **0.8004** and **0.7233**, respectively. See the
 [generated results](../data/reports/evaluation_review_v1/report.md) for ranges,

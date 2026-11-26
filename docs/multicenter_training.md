@@ -5,6 +5,9 @@ This page records the original upgraded training protocol. The subsequent
 sensitivity and strict membership auditing without rewriting this historical run.
 Use the [current methodology](methodology.md) for the consolidated evaluation
 policy and the limitations of previously exposed source benchmarks.
+The [weakness-3 paired comparison](model_comparison_review.md) adds explicit
+all-family reconstruction and budget/coverage diagnostics. Equal numbers of
+listed configurations do not imply equal optimization adequacy.
 
 This extends the Phase 1 fixed-model reference experiments to all seven original
 model families on the 918-record eligible cohort. The deployed Cleveland model

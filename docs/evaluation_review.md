@@ -5,6 +5,11 @@ validation of the active 13-feature model remains pending compatible data.**
 This step improves how performance is measured and documented; it does not
 reopen broad accuracy tuning, expand the model search, or change deployment.
 
+The later [weakness-3 comparison review](model_comparison_review.md) reconstructs
+all seven inner-tuned families on these same memberships. This parent review
+continues to report the selected procedure and dummy; its original 54-model
+reproduction counts and results are preserved.
+
 ## Audit findings
 
 The historical audit and evaluation protocol were frozen in commit **5e39d88**

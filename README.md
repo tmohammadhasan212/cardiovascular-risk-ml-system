@@ -83,6 +83,14 @@ The reused 184-row holdout and external cohort are not scored. See the
 [current methodology](docs/methodology.md); a fresh representative 13-feature
 validation cohort is still needed.
 
+The [weakness-3 model-comparison review](docs/model_comparison_review.md)
+reconstructs every family's frozen inner-CV choice on those same 27 partitions,
+checks identical preprocessed inputs, and reports all seven families plus dummy
+on paired outer records. Budgets, fixed parameters, ordered-grid endpoint hits
+and timing limits are explicit. This completes a controlled fixed-grid comparison;
+equal CPU effort or equal optimization adequacy is not claimed, and no new
+deployment winner is selected from the outer tables.
+
 ## 1. Project Overview & Research Motivation
 
 Cardiovascular diseases (CVDs) remain the leading cause of mortality worldwide. Early detection of clinical risk factors provides opportunities for preventive care. However, deploying machine learning in healthcare domains presents twin challenges: **predictive reliability** and **model explainability**.

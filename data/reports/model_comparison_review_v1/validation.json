@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "tests_passed": 148,
+  "outer_partitions": 27,
+  "families": 7,
+  "dummy_models": 27,
+  "pipelines_reloaded_and_evaluations_reproduced": 216,
+  "parent_selected_and_dummy_controls_reproduced": 54,
+  "native_prediction_records": 35232,
+  "same_preprocessed_training_matrix_across_families_and_dummy": true,
+  "all_inner_choices_grids_and_shared_memberships_audited": true,
+  "paired_rows": 189,
+  "no_new_search_or_threshold_tuning": true,
+  "equal_cpu_or_optimization_adequacy_claimed": false,
+  "holdout_scored": false,
+  "external_scored": false,
+  "protected_paths_unchanged_from_git": true,
+  "validation_source_sha256": "0db8f3eb31df28b794cb81fcdbbe62678ab844cd587ff195cc8dfce54cbd0c8f",
+  "completion": {
+    "controlled_fixed_grid_comparison": "addressed",
+    "equal_optimization_adequacy": "not_established",
+    "fresh_validation": "pending_compatible_data"
+  }
+}
