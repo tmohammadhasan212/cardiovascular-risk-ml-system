@@ -65,7 +65,7 @@ not imply support for missing values in the application's persistence schema.
 | GET | `/api/v1/analytics/model-comparison` | Seven families' training-CV selection metrics |
 | GET | `/api/v1/analytics/global-importance` | Probability-space Kernel SHAP summary on 32 training records |
 | GET | `/api/v1/analytics/curves` | Active model's combined test ROC and PR curves |
-| GET | `/api/v1/analytics/validation-summary` | Nested selection summary and independent held-out-site experiments |
+| GET | `/api/v1/analytics/validation-summary` | Packaged release's historical nested summary and held-out-site experiments on reused source data |
 
 ## Predictions and explanations
 

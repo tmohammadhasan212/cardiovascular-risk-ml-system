@@ -1,5 +1,11 @@
 # Multi-center training and model selection
 
+This page records the original upgraded training protocol. The subsequent
+[weakness-2 evaluation review](evaluation_review.md) adds repeated split/estimator
+sensitivity and strict membership auditing without rewriting this historical run.
+Use the [current methodology](methodology.md) for the consolidated evaluation
+policy and the limitations of previously exposed source benchmarks.
+
 This extends the Phase 1 fixed-model reference experiments to all seven original
 model families on the 918-record eligible cohort. The deployed Cleveland model
 and its reports remain a separately identified historical baseline.

@@ -75,6 +75,14 @@ failed, so the reused holdout was not scored. Further unbounded tuning on the
 same historical data is paused in favor of compatible, more complete data and
 fresh validation; this is not proof of an accuracy ceiling.
 
+The [weakness-2 evaluation review](docs/evaluation_review.md) audits historical
+populations and adds 27 nested outer evaluations: three stratified split seeds
+and three estimator seeds on fixed held-out-center folds. It includes a fitted
+dummy baseline, strict membership checks and per-record decision stability.
+The reused 184-row holdout and external cohort are not scored. See the
+[current methodology](docs/methodology.md); a fresh representative 13-feature
+validation cohort is still needed.
+
 ## 1. Project Overview & Research Motivation
 
 Cardiovascular diseases (CVDs) remain the leading cause of mortality worldwide. Early detection of clinical risk factors provides opportunities for preventive care. However, deploying machine learning in healthcare domains presents twin challenges: **predictive reliability** and **model explainability**.
@@ -101,7 +109,7 @@ This project establishes a reproducible, scientifically rigorous data-intensive 
   5. *Support Vector Machine (SVM)* (Kernel-based)
   6. *AdaBoost* (Sequential Adaptive Boosting)
   7. *Gradient Boosting* (Gradient Boosting Decision Trees)
-- **Rigorous Evaluation**: Stratified 5-Fold Cross-Validation, Hyperparameter Grid Optimization, and single hold-out evaluation on an untouched test set reporting Accuracy, Precision, Recall/Sensitivity, Specificity, F1-Score, and ROC-AUC.
+- **Evaluation**: Repeated nested selection, held-out-source-center assessment, dummy baseline and split/estimator sensitivity, with recorded memberships and explicit reused-benchmark limits. Metrics include accuracy, balanced accuracy, precision, recall, specificity, F1, ROC-AUC and probability losses; see the current methodology.
 - **Explainable AI (SHAP)**:
   - *Global Feature Importance*: Summary of clinical determinants across the cohort.
   - *Local Patient Attribution*: Real-time waterfall contribution showing how specific clinical biomarkers push individual risk higher or lower relative to the baseline.
@@ -187,8 +195,9 @@ cardiovascular-risk-ml-system/
 │       ├── css/styles.css          # Health-tech clean UI styling
 │       └── js/app.js               # Reactive asynchronous client logic
 ├── models/
-│   ├── best_model.joblib           # Serialized production pipeline
-│   └── model_metadata.json         # Evaluation metrics & training metadata
+│   ├── best_model.joblib           # Preserved historical Cleveland pipeline
+│   ├── model_metadata.json         # Historical Cleveland evaluation metadata
+│   └── deployed/multicenter-app-1/ # Active versioned application release
 ├── tests/
 │   ├── test_preprocessing.py       # Pipeline & leakage prevention tests
 │   ├── test_models.py              # Training, inference, and SHAP tests
@@ -208,7 +217,7 @@ cardiovascular-risk-ml-system/
 ├── Dockerfile                      # Production container image
 ├── docker-compose.yml              # Container orchestration (API + PostgreSQL)
 ├── pyproject.toml                  # Build metadata & dependency definitions
-├── requirements.txt                # Pinned production dependencies
+├── requirements.txt                # Dependency ranges; tested pins in requirements-phase1.lock.txt
 └── README.md                       # Main documentation
 ```
 
@@ -237,6 +246,14 @@ pip install -r requirements-phase1.lock.txt
 ```
 
 ### 2. Train the Machine Learning Pipeline
+
+To audit evaluation and assess stability without changing the release or scoring
+the reused holdout, run the [evaluation review](docs/evaluation_review.md):
+
+```bash
+python -m src.models.evaluation_review
+python -m src.models.validate_evaluation_review
+```
 
 The checked-in application release can be served directly. To rebuild it, compare
 all seven families with nested and held-out-site validation, then package the

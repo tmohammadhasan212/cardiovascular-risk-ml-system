@@ -1,5 +1,10 @@
 # Multi-center training validation
 
+The test counts and results below describe that historical training run.
+The current [evaluation review](evaluation_review.md) adds 27 outer assessments,
+three-seed sensitivity, a dummy baseline and a refreshed full test log; it does
+not recalculate the historical holdout metrics shown here.
+
 The run completed successfully and all **49 automated tests passed**, including
 eight new tests for tuning budget, site isolation, nested membership,
 training-only imputation, native prediction error labels, serialization, and

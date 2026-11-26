@@ -1,0 +1,48 @@
+{
+  "review_id": "evaluation_review_v1",
+  "populations_are_not_additive": true,
+  "patient_identity_available": false,
+  "roles": [
+    {
+      "population": "eligible historical multicenter source",
+      "records": 918,
+      "raw_records": 920,
+      "role": "source population after fixed exclusions",
+      "fresh_independent_validation": false
+    },
+    {
+      "population": "frozen source-training partition",
+      "records": 734,
+      "role": "only rows used for current nested fitting, tuning and scoring",
+      "fresh_independent_validation": false
+    },
+    {
+      "population": "frozen combined holdout",
+      "records": 184,
+      "role": "previously exposed; excluded from current fits and scores",
+      "fresh_independent_validation": false
+    },
+    {
+      "population": "original Cleveland cohort",
+      "records": 303,
+      "role": "historical overlapping subset of source, original 242/61 benchmark",
+      "fresh_independent_validation": false
+    },
+    {
+      "population": "four historical full-cohort held-out-site experiments",
+      "records": 918,
+      "role": "overlapping source research histories; distinct training sizes from current source-only site review",
+      "fresh_independent_validation": false
+    },
+    {
+      "population": "source-distinct 303-record external research cohort",
+      "records": 303,
+      "role": "three-compatible-feature exploratory assessment only; files/performance not read by current workflow",
+      "validates_active_13_feature_model": false,
+      "fresh_independent_validation_for_active_contract": false
+    }
+  ],
+  "pending": "Fresh representative cohort with compatible 13-input/target definitions",
+  "source_cohort_sha256": "8580b4a97bad755ff5c738432bcd7e801ad7abe451b4698ba87cda2d961c060b",
+  "registry_source_sha256": "a0262ee1d5a16c3be07f7d5fa5b55bdb2293ee83d4d148aae66a81fcd3c60028"
+}

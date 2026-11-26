@@ -1,110 +1,127 @@
-# Scientific Research Methodology Document
+# Current research methodology
 
-The sections below describe the original 303-record Cleveland baseline. The
-918-record multi-center extension has a separate [training and selection
-protocol](multicenter_training.md) and [generated results](../data/reports/model_selection/comparison.md).
-Its nested validation and site-based tuning replace the baseline procedure for
-the new research experiments; these results are not the deployed model's metrics.
+The current task is binary classification of disease presence in historical UCI
+records (`num > 0`), using 13 UCI-coded predictors. These data do not define a
+five-/ten-year cardiovascular-event prediction horizon. The application serves
+its separately versioned AdaBoost release; evaluation below assesses model
+selection procedures and does not automatically replace that release.
 
-## 1. Primary Research Question & Hypotheses
+The earlier Cleveland-only narrative is retained in the [historical archive](archive/methodology_original.md).
+Its old manually authored tables and single-use-test statements must not be
+presented as current results. The original model, metadata and experiment reports
+remain preserved. See [the weakness-2 review](evaluation_review.md) for current
+findings, membership checks, population roles and reproducibility evidence.
 
-### Primary Research Question
-> **How do different machine-learning approaches perform for cardiovascular risk prediction, and which patient features contribute most to the resulting predictions?**
+## Data and populations
 
-### Tested Scientific Hypotheses
-- **H1 (Algorithm Superiority):** *Ensemble-based algorithms (Random Forest, Gradient Boosting, AdaBoost) demonstrate distinct generalization performance compared to a linear baseline on the Cleveland cardiovascular benchmark.*
-- **H2 (Feature Engineering Impact):** *Clinically motivated derived features (e.g. hemodynamics-lipid product, heart rate reserve ratio) alter cross-validation discriminative capability compared to raw clinical features.*
-- **H3 (Interpretability Alignment):** *Feature importance patterns derived from game-theoretic SHAP attributions align with established cardiovascular risk factors (fluoroscopy vessel count, chest pain category, ST depression).*
+Four official UCI cohorts contain 920 raw records; the pinned harmonization and
+duplicate policy produces 918 eligible records. The fixed combined partition is
+734 source-training rows and 184 previously evaluated holdout rows. Exact feature
+matches are rejected across fit/evaluation partitions; patient identifiers are
+unavailable, so exact-feature separation is not proof of patient independence.
 
----
+The original Cleveland 303-row cohort overlaps the expanded source population.
+Historical full-cohort held-out-center runs and the combined holdout are reused
+benchmarks with overlapping research histories, not independent new cohorts.
+The source-distinct 303-record external experiment supports only a three-feature
+contract and does not validate the active 13-input model. Dataset roles are
+recorded in `data/reports/evaluation_review_v1/population_registry.json`.
 
-## 2. Benchmark Dataset & Quality Assurance
+## Evaluation design
 
-- **Cohort Source:** Cleveland Clinic Foundation (UCI Machine Learning Repository #45).
-- **Sample Size:** $N = 303$ patient records, 14 attributes.
-- **Target Distribution:**
-  - Class 0 (No significant heart disease, $< 50\%$ vessel narrowing): 164 cases ($54.13\%$)
-  - Class 1 (Significant disease present, $\ge 50\%$ vessel narrowing): 139 cases ($45.87\%$)
-- **Missing Data Handling:**
-  - `ca` (fluoroscopy vessels): 4 missing values ($1.32\%$).
-  - `thal` (thalassemia defect scan): 2 missing values ($0.66\%$).
-  - Missingness is handled strictly inside the scikit-learn training pipeline via median imputation for numerical features and most-frequent mode imputation for categorical features.
+The current [frozen evaluation protocol](../experiments/evaluation_review_v1.json)
+assesses the original upgraded seven-family search, four configurations per
+family. It does not expand the search space or tune a threshold. In each inner
+fold, a fresh pipeline fits median/mode imputation, numeric scaling and categorical
+one-hot encoding only on that fold's training records. Entirely empty training
+features use the documented imputer fallback; unknown categories are ignored.
+Only the 13 approved inputs reach the model; source, ID and target columns do not.
 
----
+Choose parameters by mean inner ROC-AUC, then family by the same score with a
+stable alphabetical family tie break. The inner winning score is a selection
+statistic, not an independent final performance estimate.
 
-## 3. Data Leakage Prevention Protocol
+Two source-only nested designs evaluate the complete selection procedure:
 
-Data leakage represents one of the most prevalent flaws in published clinical machine learning studies. The system enforces strict architectural safeguards:
-1. **Partition Precedence:** The complete dataset ($N = 303$) is split into an $80\%$ Training Set ($N = 242$) and a $20\%$ Untouched Hold-out Test Set ($N = 61$) with target stratification before any imputation, scaling, or transformation.
-2. **Encapsulated Transformers:** Scikit-learn `Pipeline` and `ColumnTransformer` learn statistical parameters (e.g. mean, standard deviation, imputer medians, one-hot category vocabularies) **exclusively on the training folds**.
-3. **Cross-Validation Integrity:** Stratified 5-Fold Cross-Validation applies the unfitted pipeline separately to each fold's training split, preventing validation fold information from influencing feature scaling.
-4. **Single Test Evaluation:** The hold-out test set is evaluated exactly once after model selection and hyperparameter optimization are finalized.
+1. **Stratified split sensitivity:** seeds 17/42/73 create different five-fold
+   outer target-stratified splits. Each outer training population has its own
+   three-fold inner split. Estimator seed stays fixed at 42. This assesses the
+   historical source mixture, allowing training/validation centers to overlap.
+2. **Held-out-source-center sensitivity:** each of four training centers is
+   excluded completely; inner selection leaves out each remaining center in
+   turn. The site memberships stay fixed while supported estimator random states
+   vary over 17/42/73. This assesses a different transfer setting and algorithm
+   sensitivity, not different randomized site splits.
 
----
+Before scoring each outer partition, save its training-only decision, selected
+pipeline and an independently fitted prior DummyClassifier. Dummy is a baseline,
+not a competitor selected as the eighth family. Outer class decisions use native
+`predict`, including SVC's potentially different probability/decision behavior.
+The selected outer model is not refitted on its excluded rows. Each source row
+is outer validation exactly once in each repeat of each scheme.
 
-## 4. Evaluated Machine Learning Algorithms
+Strict checks reject malformed/duplicate/out-of-range positions, incomplete
+partitions, single-class folds, record or exact-feature overlap, forbidden holdout
+IDs, repeated validation coverage and cross-center overlap in grouped designs.
+All seven families use identical validated inner memberships within each search.
 
-The experimental study evaluates seven candidate model families:
+## Metrics and uncertainty
 
-1. **Logistic Regression (Linear Baseline):**
-   - L2-regularized linear model optimizing log-odds.
-   - Serves as the benchmark for interpretability and linear separability.
-2. **K-Nearest Neighbors (KNN - Instance-Based):**
-   - Non-parametric metric distance classifier ($k = 5$, Euclidean distance on standard-scaled features).
-3. **Decision Tree (Rule-Based):**
-   - CART implementation splitting on Gini impurity.
-4. **Random Forest (Bagging Ensemble):**
-   - Ensemble of 100 decorrelated decision trees reducing variance through bootstrap aggregation.
-5. **Support Vector Machine (SVM - Kernel-Based):**
-   - Maximum-margin hyperplane with Radial Basis Function (RBF) and Linear kernels.
-6. **AdaBoost (Adaptive Boosting):**
-   - Sequential boosting algorithm focusing subsequent weak learners on previously misclassified cases.
-7. **Gradient Boosting (GBDT):**
-   - Gradient-descent optimization in functional space building sequential shallow regression trees.
+Record accuracy, balanced accuracy, precision, recall, specificity, F1, ROC-AUC,
+Brier score, log loss and TN/FP/FN/TP. Balanced accuracy gives positive and negative
+classes equal weight. No error-cost interpretation or clinical threshold validity
+is established by this metric choice.
 
----
+Report outer-fold means and population SD within each repeat, then descriptive
+mean/SD/range across the three repeat means. In the site scheme, centers receive
+equal weight. Pooled OOF confusion counts describe all 734 source rows per repeat;
+pooled OOF AUC/probability losses combine separately fitted score scales and are
+secondary. The mean of per-fold AUCs need not equal pooled OOF AUC.
 
-## 5. Evaluation Metrics & Clinical Significance
+Folds and repeats share records and training observations. SD/range are sensitivity
+descriptions, not confidence intervals or significance tests. No best seed is
+chosen, no repeated row is counted as a new patient, and no standard-error claim
+is made by dividing fold SD by the square root of the fold count. Formal
+comparisons and statistically justified interval estimates remain separate work.
 
-Rather than relying solely on accuracy, the evaluation incorporates metrics designed for clinical risk screening:
+Stratified and site designs have different training sizes, prevalence/composition
+and generalization targets; their gap cannot be attributed solely to site shift
+or treated as a paired superiority test. These historical data and earlier
+findings informed the research, so nested splitting does not remove all adaptive
+research-history bias. Methodological background: [scikit-learn nested CV](https://scikit-learn.org/stable/auto_examples/model_selection/plot_nested_cross_validation_iris.html)
+and [cross-validation guidance](https://scikit-learn.org/stable/modules/cross_validation.html).
 
-$$\text{Accuracy} = \frac{TP + TN}{TP + TN + FP + FN}$$
+## Results and deployment distinction
 
-$$\text{Recall (Sensitivity)} = \frac{TP}{TP + FN}$$
+The new review's selected-procedure mean outer AUC is **0.8722** in stratified
+source-mixture validation and **0.7888** in held-out-source-center validation.
+Mean balanced accuracy is **0.8004** and **0.7233**, respectively. See the
+[generated results](../data/reports/evaluation_review_v1/report.md) for ranges,
+dummy comparisons and selection frequencies. These are evaluation-procedure
+estimates, not the deployed pipeline's fresh external performance.
 
-$$\text{Specificity} = \frac{TN}{TN + FP}$$
+The active release's previously reported 184-row holdout accuracy **0.8315** and
+AUC **0.9099** remain historical descriptive metrics. No new score on those 184
+rows or the external cohort is calculated in the weakness-2 review. No active
+model is selected or replaced using the new outer-fold tables.
 
-$$\text{Precision} = \frac{TP}{TP + FP}$$
+## Status and reproducibility
 
-$$F_1\text{-Score} = 2 \cdot \frac{\text{Precision} \cdot \text{Recall}}{\text{Precision} + \text{Recall}}$$
+The procedural part of weakness 2 is addressed: repeated nested selection,
+site-specific assessment, separated split/estimator sensitivity, baseline,
+strict membership checks, frozen artifacts and repeatable evidence. A genuinely
+fresh representative cohort with compatible 13-input definitions remains
+unavailable; scientific/clinical external confirmation is still pending.
 
-$$\text{ROC-AUC} = \int_{0}^{1} \text{TPR}(FPR^{-1}(t)) \, dt$$
+```bash
+MPLCONFIGDIR=/tmp/cardio-mpl .venv/bin/python -m src.models.evaluation_integrity
+MPLCONFIGDIR=/tmp/cardio-mpl LOKY_MAX_CPU_COUNT=2 .venv/bin/python -m src.models.evaluation_review
+MPLCONFIGDIR=/tmp/cardio-mpl .venv/bin/python -m src.models.validate_evaluation_review
+MPLCONFIGDIR=/tmp/cardio-mpl .venv/bin/python -m src.models.plot_evaluation_review
+MPLCONFIGDIR=/tmp/cardio-mpl .venv/bin/python -m pytest tests/
+```
 
-**Clinical Implication:** In cardiovascular screening, **False Negatives (FN)** carry catastrophic clinical risk (a diseased patient is dismissed without treatment), whereas **False Positives (FP)** result in secondary non-invasive follow-up testing. Therefore, **Recall (Sensitivity)** and **ROC-AUC** are prioritized during model selection.
-
----
-
-## 6. Experimental Results Summary
-
-### 5-Fold Stratified Cross-Validation Comparison on Training Set ($N = 242$)
-
-| Model Family | CV Accuracy | CV Precision | CV Recall (Sensitivity) | CV F1-Score | CV ROC-AUC (Mean ± Std) |
-|---|---|---|---|---|---|
-| **Logistic Regression (Tuned)** | **84.30%** | **83.87%** | **83.78%** | **83.35%** | **0.9117 ± 0.0210** |
-| Support Vector Machine (RBF) | 83.05% | 85.34% | 76.52% | 80.41% | 0.8850 ± 0.0160 |
-| AdaBoost | 78.50% | 78.43% | 72.92% | 75.22% | 0.8668 ± 0.0330 |
-| Gradient Boosting | 80.17% | 78.49% | 78.38% | 77.92% | 0.8555 ± 0.0175 |
-| Random Forest | 81.42% | 80.89% | 78.38% | 79.16% | 0.8943 ± 0.0280 |
-| K-Nearest Neighbors | 82.23% | 83.79% | 75.65% | 79.27% | 0.8682 ± 0.0320 |
-| Decision Tree | 73.55% | 70.97% | 72.07% | 71.30% | 0.7335 ± 0.0370 |
-
-### Final Evaluation on Untouched Test Set ($N = 61$)
-
-| Metric | Result | Clinical Interpretation |
-|---|---|---|
-| **Accuracy** | 88.52% | High general agreement across unseen cohort |
-| **Precision** | 83.87% | 26 of 31 positive predictions were true disease cases |
-| **Recall (Sensitivity)** | **92.86%** | Captured 26 of 28 true cardiac patients (only 2 false negatives) |
-| **Specificity** | 84.85% | Correctly identified 28 of 33 disease-free individuals |
-| **F1-Score** | 88.14% | Strong harmonic mean between precision and recall |
-| **ROC-AUC** | **0.9621** | Outstanding discriminative power separating classes |
+Use the pinned dependency lock and source hashes. The review writes separate
+artifacts without changing source data, prior reports or deployment. Regenerate
+plots from saved results; they require no model fitting. The original upgraded
+training/release reproduction remains documented in [multi-center training](multicenter_training.md).
