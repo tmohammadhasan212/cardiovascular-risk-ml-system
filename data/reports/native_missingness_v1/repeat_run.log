@@ -1,0 +1,29 @@
+Outer fold 1/4: cleveland
+  frozen native_hgb/lr0.05/leaves7/min10/l21.0/weightbalanced @ 0.42
+Outer fold 2/4: hungarian
+  frozen incumbent_adaboost @ 0.50
+Outer fold 3/4: switzerland
+  frozen incumbent_adaboost @ 0.50
+Outer fold 4/4: va
+  frozen native_hgb/lr0.05/leaves15/min10/l210.0/weightbalanced @ 0.56
+Nested gate passed: False
+  learning curves: excluded cleveland
+  learning curves: excluded hungarian
+  learning curves: excluded switzerland
+  learning curves: excluded va
+Final source-only selection
+  frozen native_hgb/lr0.05/leaves7/min20/l210.0/weightNone @ 0.53
+{
+  "deltas": {
+    "balanced_accuracy": -0.017322849709213384,
+    "recall": 0.018595041322314154,
+    "specificity": -0.0532407407407407,
+    "accuracy": 0.0034875275495893643,
+    "roc_auc": -0.004819404490060131
+  },
+  "gate_passed": false,
+  "next_action": "pause_same_data_tuning_prioritize_data_and_fresh_validation",
+  "accuracy_ceiling_proven": false,
+  "deployment": "none"
+}
+PASS: portable transformer module preserved every decision, nested evaluation, learning curve and holdout-gate outcome.

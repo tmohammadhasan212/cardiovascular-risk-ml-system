@@ -68,6 +68,13 @@ source-center validation. Its predefined improvement criterion also failed;
 the active model is retained. The 13 reused-holdout false negatives are documented
 after freezing the final research choice.
 
+A [native-missingness study and stopping review](docs/native_missingness_and_stopping.md)
+adds histogram boosting with direct handling of partially missing measurements,
+source-only learning curves and a predeclared holdout gate. The improvement gate
+failed, so the reused holdout was not scored. Further unbounded tuning on the
+same historical data is paused in favor of compatible, more complete data and
+fresh validation; this is not proof of an accuracy ceiling.
+
 ## 1. Project Overview & Research Motivation
 
 Cardiovascular diseases (CVDs) remain the leading cause of mortality worldwide. Early detection of clinical risk factors provides opportunities for preventive care. However, deploying machine learning in healthcare domains presents twin challenges: **predictive reliability** and **model explainability**.

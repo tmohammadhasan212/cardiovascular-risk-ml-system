@@ -2,6 +2,8 @@
 
 import builtins
 import io
+import subprocess
+import sys
 
 import joblib
 import numpy as np
@@ -14,6 +16,18 @@ from src.config import settings
 from src.data.multicenter import model_xy
 from src.models import native_missingness as study
 from src.models.missingness_study import source_partitions
+
+
+def test_empty_guard_is_portable_in_a_fresh_python_process(tmp_path):
+    guard = study.EmptyTrainingColumnGuard().fit([[np.nan, 1.], [np.nan, 2.]])
+    assert type(guard).__module__ == "src.models.native_preprocessing"
+    path = tmp_path / "guard.joblib"
+    joblib.dump(guard, path)
+    subprocess.run([sys.executable, "-c",
+                    "import joblib,numpy as np,sys; g=joblib.load(sys.argv[1]); "
+                    "x=g.transform([[999.,np.nan]]); assert x[0,0]==0 and np.isnan(x[0,1])", str(path)], check=True)
+    with pytest.raises(ValueError, match="width"):
+        guard.transform([[1.]])
 
 
 def test_frozen_native_budget_and_no_early_stopping():

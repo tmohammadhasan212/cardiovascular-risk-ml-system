@@ -6,48 +6,24 @@ from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
-from sklearn.base import BaseEstimator, TransformerMixin, clone
+from sklearn.base import clone
 from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OrdinalEncoder
-from sklearn.utils.validation import check_is_fitted
 from threadpoolctl import threadpool_limits
 
 from src.config import settings
 from src.data.multicenter import model_xy
 from src.models.error_audit import incumbent_template
 from src.models.missingness_study import ROOT, digest, source_partitions
+from src.models.native_preprocessing import EmptyTrainingColumnGuard
 from src.models.selection import make_folds
 from src.models.targeted_study import evaluate, select_pair, site_scores
 
 PROTOCOL = ROOT / "experiments/native_missingness_v1.json"
 REPORTS = ROOT / "data/reports/native_missingness_v1"
 ARTIFACTS = ROOT / "models/native_missingness_v1"
-
-
-class EmptyTrainingColumnGuard(TransformerMixin, BaseEstimator):
-    """Constant fallback only for columns with no observed training values.
-
-    sklearn 1.9.1 binning fails on an all-NaN column. Its held-out values must
-    never determine a replacement. Partially missing columns retain native NaN.
-    """
-
-    def fit(self, X, y=None):
-        values = np.asarray(X, dtype=float)
-        if values.ndim != 2:
-            raise ValueError("Expected a feature matrix")
-        self.n_features_in_ = values.shape[1]
-        self.empty_ = np.isnan(values).all(axis=0)
-        return self
-
-    def transform(self, X):
-        check_is_fitted(self, "empty_")
-        values = np.array(X, dtype=float, copy=True)
-        if values.ndim != 2 or values.shape[1] != self.n_features_in_:
-            raise ValueError("Feature width changed")
-        values[:, self.empty_] = 0.
-        return values
 
 
 def load_protocol():
@@ -281,7 +257,7 @@ def run_study(reports=REPORTS, artifacts=ARTIFACTS):
         holdout = evaluate(bundle, test) if outcome["gate_passed"] else None
         assert sha == digest(artifacts / "final/selection.json")
     source_files = [Path(__file__), ROOT / "src/models/targeted_study.py", ROOT / "src/models/error_audit.py",
-                    ROOT / "src/models/missingness_study.py", ROOT / "src/models/selection.py", ROOT / "src/data/multicenter.py", ROOT / "src/data/preprocessing.py"]
+                    ROOT / "src/models/missingness_study.py", ROOT / "src/models/selection.py", ROOT / "src/data/multicenter.py", ROOT / "src/data/preprocessing.py", ROOT / "src/models/native_preprocessing.py"]
     result = {"protocol": protocol, "training_ids": train.index.tolist(), "holdout_ids": test.index.tolist(),
               "nested_folds": nested, "nested_summary": summary, "primary_outcome": outcome,
               "final_choice": decision["selected"], "holdout_scored": bool(outcome["gate_passed"]), "reused_holdout": holdout,
