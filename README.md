@@ -112,6 +112,13 @@ designs, but the inner-selected procedure fails the predeclared log-loss safegua
 on excluded centers. Threshold/error tradeoffs and reliability plots are retained;
 the active release remains uncalibrated and unchanged.
 
+The [weakness-7 explanation review](docs/explanation_review.md) adds strict
+runtime SHAP validation, reproducible RNG-isolated sampling and no impurity
+fallback. A balanced 32-case source-only panel yields 320 complete explanations;
+full held-out-center permutation importance covers the 734 source cases. Stability,
+beeswarm/waterfall plots and interpretation limits accompany the results.
+Prediction numbers and deployment artifacts remain unchanged.
+
 ## 1. Project Overview & Research Motivation
 
 This project studies binary classification of disease-presence labels recorded in

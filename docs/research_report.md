@@ -133,6 +133,18 @@ status are explicit API fields. Legacy score/tier fields and original history
 values remain compatible; old unverified rows are labelled. See [API](api.md),
 [architecture](architecture.md) and [task migration](problem_definition.md).
 
+The [weakness-7 explanation audit](explanation_review.md) now rejects malformed,
+nonfinite or nonreconstructing explanations at runtime and removes silent
+impurity fallback. Kernel sampling is reproducible with RNG restoration. A
+source-only balanced 32-case held-out-center panel yields 320 validated
+explanations, maximum reconstruction residual 1.11e-16 and median case-median
+top-three overlap 0.75 across reference/mask changes. Reference sensitivity
+exceeds mask-seed sensitivity here. Held-out raw-column permutation covers all
+734 source cases; its AUC-drop ranking correlations with panel SHAP range
+0.2338–0.6853 across centers. The estimands and populations differ; there is no
+causal or clinical explanation guarantee. Encoded-column aggregation preserves
+additivity but does not implement exact dependence-aware group Shapley values.
+
 ## Limitations and next scientific requirement
 
 Historical small cohorts, missing measurements, limited center diversity,

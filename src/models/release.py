@@ -42,8 +42,7 @@ def build_release(destination=RELEASE_DIR):
     # Global summaries explain a deterministic training sample; background uses training only.
     sample = background.sample(n=min(32, len(background)), random_state=42)
     explainer = ModelExplainer(pipeline, background, probability_space=True)
-    explainer.background_transformed = pipeline.named_steps["preprocessor"].transform(sample)
-    importance = explainer.get_global_importance(top_n=50)
+    importance = explainer.get_global_importance(top_n=50, evaluation_data=sample)
     if not importance:
         raise ValueError("Could not compute release SHAP importance")
     destination.mkdir(parents=True, exist_ok=True)

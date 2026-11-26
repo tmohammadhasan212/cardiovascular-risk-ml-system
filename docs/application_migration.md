@@ -109,3 +109,12 @@ the current UCI API at the old model by changing only one artifact path.
 Calibration, statistical model comparisons, missingness sensitivity, fairness,
 and prospective validation remain future research work. This migration connects
 the evaluated model to the local prototype; it establishes no clinical validity.
+
+## Later explanation integrity review
+
+The [weakness-7 review](explanation_review.md) adds strict runtime shape, finite,
+coverage and reconstruction checks, deterministic RNG-isolated Kernel sampling,
+and no silent impurity fallback. The release builder now takes explicit global
+summary evaluation cases separately from its background. Existing release
+artifacts and the historical checks/results above remain preserved; no model
+repackaging or new holdout scoring occurred in that review.

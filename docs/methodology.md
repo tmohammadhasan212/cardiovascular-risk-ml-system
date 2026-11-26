@@ -148,6 +148,22 @@ new-center probabilities. The deployed model and its uncalibrated API status
 remain unchanged. Full memberships, frozen choices, scores, reliability bins,
 threshold scans and reproducibility checks accompany the report.
 
+## Explanation validity and sensitivity
+
+The [weakness-7 audit](explanation_review.md) reuses the four saved fixed-incumbent
+excluded-center pipelines without fitting new models. It measures explanation
+stability on eight balanced excluded cases per center over nine reference/mask
+seed combinations and one higher-budget comparison. Complete contributions
+must reconstruct the model score. Full raw-column permutation on every excluded
+source case supplies a distinct performance-based importance comparison.
+No reused 184-row holdout or external outcomes enter the analysis.
+
+The balanced 32-case panel is not a population importance estimate. Encoded-column
+SHAP contributions summed by measurement are not exact raw-group Shapley values;
+one-hot coalitions and feature dependence remain interpretation limits. Stability
+pairs and permutation-repeat SD are descriptive, not independent uncertainty
+bounds. The release's original training summary remains a separate frozen artifact.
+
 ## Status and reproducibility
 
 The procedural part of weakness 2 is addressed: repeated nested selection,

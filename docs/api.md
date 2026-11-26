@@ -87,8 +87,9 @@ bands; native classifier output is shown separately.
 **model-output units (0–1)**, referenced to 30 rows sampled only from the 734 training
 records. `explanation_base_value` plus all 13 grouped feature contributions
 reconstructs the unrounded model score to numerical tolerance. Contributions are
-associations with the fitted model, not causal or protective effects. Local SHAP
-sampling may cause small attribution differences between calls.
+associations with the fitted model, not causal or protective effects. Identical input and release/configuration now give deterministic local
+contributions using reference/mask seed 42 and 256 kernel samples. Changing the
+reference or sampling configuration can still change explanations.
 
 Use `explanation_score_units=model_output_0_to_1` and attribution
 `score_direction` (`increases_score`, `decreases_score`, `neutral`). Legacy
@@ -132,3 +133,17 @@ CSV keeps the first 20 columns in their existing order, then appends `task_id`,
 is `heart_disease_classifications.csv`. Clients that require an exact column
 count/filename must adapt; existing column meanings/values remain available.
 See [full task contract and limitations](problem_definition.md).
+
+## Explanation integrity update
+
+Runtime checks require finite contributions/reference, complete 13-feature
+coverage and reconstruction of the unrounded model output within 1e-6, including
+rounded wire contributions. Invalid output produces the existing unavailable
+response with empty attributions and null explanation metadata; classification
+and its score remain available. No impurity importance is substituted as SHAP.
+
+The reference remains training-only. Contributions sum encoded-column SHAP by
+original measurement; this preserves additivity but is not exact raw-group or
+causal Shapley estimation. The existing global-importance endpoint retains the
+release's frozen 32-training-case summary. The new held-out-center research
+panel/permutation results are separate [audit artifacts](explanation_review.md).

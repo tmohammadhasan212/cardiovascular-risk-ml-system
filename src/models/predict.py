@@ -84,23 +84,35 @@ class PredictionEngine:
         # Preserve legacy wire values; these are display bands, not clinical tiers.
         risk_tier = LEGACY_TIERS[score_band(prob)]
 
-        # Generate local attributions
+        # Validate the complete grouped explanation before exposing any part.
+        attributions, explanation_base = [], None
         if self.explainer:
-            with self._explanation_lock:
-                encoded = self.explainer.explain_patient(patient_dict, top_n=100)
-            grouped = {}
-            for row in encoded:
-                name = row["base_feature"]
-                grouped[name] = grouped.get(name, 0.0) + row["attribution"]
-            attributions = [{"feature": name, "base_feature": name,
-                             "patient_value": patient_dict[name], "attribution": value,
-                             "abs_attribution": abs(value),
-                             "score_direction": "increases_score" if value > 0 else "decreases_score" if value < 0 else "neutral",
-                             "direction": "increases_risk" if value > 0 else "decreases_risk" if value < 0 else "neutral"}
-                            for name, value in grouped.items()]
-            attributions.sort(key=lambda row: row["abs_attribution"], reverse=True)
-        else:
-            attributions = []
+            try:
+                with self._explanation_lock:
+                    encoded = self.explainer.explain_patient(patient_dict, top_n=100)
+                    grouped = {}
+                    for row in encoded:
+                        name = row["base_feature"]
+                        if name not in settings.ALL_FEATURE_COLUMNS:
+                            raise ValueError("Unexpected explanation feature")
+                        grouped[name] = grouped.get(name, 0.0) + row["attribution"]
+                    if set(grouped) != set(settings.ALL_FEATURE_COLUMNS):
+                        raise ValueError("Incomplete explanation coverage")
+                    values = np.asarray(list(grouped.values()), dtype=float)
+                    base = self.explainer.base_value()
+                    if not np.isfinite(values).all() or abs(base + values.sum() - prob) > 1e-6:
+                        raise ValueError("Grouped explanation reconstruction failed")
+                    attributions = [{"feature": name, "base_feature": name,
+                                     "patient_value": patient_dict[name], "attribution": value,
+                                     "abs_attribution": abs(value),
+                                     "score_direction": "increases_score" if value > 0 else "decreases_score" if value < 0 else "neutral",
+                                     "direction": "increases_risk" if value > 0 else "decreases_risk" if value < 0 else "neutral"}
+                                    for name, value in grouped.items()]
+                    attributions.sort(key=lambda row: row["abs_attribution"], reverse=True)
+                    explanation_base = base
+            except Exception:
+                # Classification remains available; invalid explanations do not.
+                attributions, explanation_base = [], None
 
         return {
             **prediction_semantics(pred, round(prob, 4), risk_tier),
@@ -115,7 +127,7 @@ class PredictionEngine:
             "explanation_method": "Kernel SHAP" if attributions else None,
             "explanation_units": "probability" if attributions else None,
             "explanation_score_units": "model_output_0_to_1" if attributions else None,
-            "explanation_base_value": float(self.explainer.explainer.expected_value) if attributions else None,
+            "explanation_base_value": explanation_base,
             "disclaimer": (
                 "Research classification of historical disease-presence labels. "
                 "The model score is uncalibrated and is not future-event risk or a clinical diagnosis."
