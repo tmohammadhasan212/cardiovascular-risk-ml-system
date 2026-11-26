@@ -41,6 +41,13 @@ AdaBoost release at `models/deployed/multicenter-app-1/`, with a versioned UCI
 input contract and training-only SHAP background. See the
 [application migration](docs/application_migration.md) and [API contract](docs/api.md).
 
+An [external-source acquisition audit](docs/external_data_acquisition.md) adds
+checksum-pinned candidate sources separately: all 270 Statlog rows overlap the
+existing cohort; 303 Z-Alizadeh Sani records have a different predictor schema
+and are retained as candidates, not pooled into training. The active cohort
+therefore remains 918 records. Reproduce with the optional
+`requirements-external-data.txt` and `python -m src.data.external --download`.
+
 ## 1. Project Overview & Research Motivation
 
 Cardiovascular diseases (CVDs) remain the leading cause of mortality worldwide. Early detection of clinical risk factors provides opportunities for preventive care. However, deploying machine learning in healthcare domains presents twin challenges: **predictive reliability** and **model explainability**.
