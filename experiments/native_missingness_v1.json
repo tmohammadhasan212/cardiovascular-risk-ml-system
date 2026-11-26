@@ -347,7 +347,7 @@
   "candidate_count_including_reference": 33,
   "model_threshold_pairs": 693,
   "early_stopping": false,
-  "native_preprocessing": "Numeric passthrough retains NaN; training-fit OrdinalEncoder for approved categorical columns only, unknown and missing -> NaN; explicit categorical mask for HGB; no imputation/scaling/site features.",
+  "native_preprocessing": "Numeric passthrough retains NaN; training-fit OrdinalEncoder for approved categorical columns only, unknown and missing -> NaN; explicit categorical mask for HGB; no imputation/scaling/site features. Exception: columns wholly NaN in training use constant zero at fit/transform, ignoring any held-out values in those columns. Partially missing columns retain NaN. This training-only fallback works around sklearn 1.9.1 all-NaN binning failure.",
   "selection": "Same equal-site OOF feasibility constraints and deterministic balanced-accuracy/recall/AUC tie rules as targeted_error_reduction_v1, jointly selecting among 33 candidates x21 thresholds. Native incumbent @0.5 always feasible.",
   "outer_validation": "Four source-training centers held out in turn; every model/threshold choice repeats strictly inside remaining training centers. Reference specification is refitted in every partition.",
   "primary_gate": {
@@ -380,5 +380,6 @@
   "external_policy": "No external cohort or previous external-performance reports read.",
   "deployment": "Research-only bundles; active release/source cohorts/prior artifacts remain unchanged.",
   "history_limit": "Hypotheses and incumbent specification are informed by previously inspected historical data. Nested center estimates remain exploratory, not prospective independent validation.",
-  "documentation_source": "https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.HistGradientBoostingClassifier.html"
+  "documentation_source": "https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.HistGradientBoostingClassifier.html",
+  "pre_fit_protocol_amendment": "Before production fits: synthetic empty-column test exposed sklearn 1.9.1 binning failure. Added constant all-empty-column fallback; no data-driven model/threshold/grid/gate changes."
 }
