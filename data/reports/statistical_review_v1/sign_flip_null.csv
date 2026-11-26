@@ -1,0 +1,673 @@
+test_id,sign_pattern,null_mean_delta
+held_out_site|balanced_accuracy|AdaBoost|Decision Tree,0,-0.049063274597819895
+held_out_site|balanced_accuracy|AdaBoost|Decision Tree,1,-0.026284348977985206
+held_out_site|balanced_accuracy|AdaBoost|Decision Tree,2,-0.10304054732509249
+held_out_site|balanced_accuracy|AdaBoost|Decision Tree,3,-0.0802616217052578
+held_out_site|balanced_accuracy|AdaBoost|Decision Tree,4,0.04389649551712266
+held_out_site|balanced_accuracy|AdaBoost|Decision Tree,5,0.06667542113695735
+held_out_site|balanced_accuracy|AdaBoost|Decision Tree,6,-0.010080777210149938
+held_out_site|balanced_accuracy|AdaBoost|Decision Tree,7,0.01269814840968475
+held_out_site|balanced_accuracy|AdaBoost|Decision Tree,8,-0.01269814840968475
+held_out_site|balanced_accuracy|AdaBoost|Decision Tree,9,0.010080777210149938
+held_out_site|balanced_accuracy|AdaBoost|Decision Tree,10,-0.06667542113695735
+held_out_site|balanced_accuracy|AdaBoost|Decision Tree,11,-0.04389649551712266
+held_out_site|balanced_accuracy|AdaBoost|Decision Tree,12,0.0802616217052578
+held_out_site|balanced_accuracy|AdaBoost|Decision Tree,13,0.10304054732509249
+held_out_site|balanced_accuracy|AdaBoost|Decision Tree,14,0.026284348977985206
+held_out_site|balanced_accuracy|AdaBoost|Decision Tree,15,0.049063274597819895
+held_out_site|balanced_accuracy|AdaBoost|Gradient Boosting,0,-0.030149245746157433
+held_out_site|balanced_accuracy|AdaBoost|Gradient Boosting,1,-0.005097592853595484
+held_out_site|balanced_accuracy|AdaBoost|Gradient Boosting,2,-0.04151288210979373
+held_out_site|balanced_accuracy|AdaBoost|Gradient Boosting,3,-0.016461229217231782
+held_out_site|balanced_accuracy|AdaBoost|Gradient Boosting,4,0.006693939803924659
+held_out_site|balanced_accuracy|AdaBoost|Gradient Boosting,5,0.03174559269648661
+held_out_site|balanced_accuracy|AdaBoost|Gradient Boosting,6,-0.004669696559711639
+held_out_site|balanced_accuracy|AdaBoost|Gradient Boosting,7,0.02038195633285031
+held_out_site|balanced_accuracy|AdaBoost|Gradient Boosting,8,-0.02038195633285031
+held_out_site|balanced_accuracy|AdaBoost|Gradient Boosting,9,0.004669696559711639
+held_out_site|balanced_accuracy|AdaBoost|Gradient Boosting,10,-0.03174559269648661
+held_out_site|balanced_accuracy|AdaBoost|Gradient Boosting,11,-0.006693939803924659
+held_out_site|balanced_accuracy|AdaBoost|Gradient Boosting,12,0.016461229217231782
+held_out_site|balanced_accuracy|AdaBoost|Gradient Boosting,13,0.04151288210979373
+held_out_site|balanced_accuracy|AdaBoost|Gradient Boosting,14,0.005097592853595484
+held_out_site|balanced_accuracy|AdaBoost|Gradient Boosting,15,0.030149245746157433
+held_out_site|balanced_accuracy|AdaBoost|K-Nearest Neighbors,0,0.006497985599488498
+held_out_site|balanced_accuracy|AdaBoost|K-Nearest Neighbors,1,0.006497985599488498
+held_out_site|balanced_accuracy|AdaBoost|K-Nearest Neighbors,2,-0.0247520144005115
+held_out_site|balanced_accuracy|AdaBoost|K-Nearest Neighbors,3,-0.0247520144005115
+held_out_site|balanced_accuracy|AdaBoost|K-Nearest Neighbors,4,0.015754964253018866
+held_out_site|balanced_accuracy|AdaBoost|K-Nearest Neighbors,5,0.015754964253018866
+held_out_site|balanced_accuracy|AdaBoost|K-Nearest Neighbors,6,-0.015495035746981134
+held_out_site|balanced_accuracy|AdaBoost|K-Nearest Neighbors,7,-0.015495035746981134
+held_out_site|balanced_accuracy|AdaBoost|K-Nearest Neighbors,8,0.015495035746981134
+held_out_site|balanced_accuracy|AdaBoost|K-Nearest Neighbors,9,0.015495035746981134
+held_out_site|balanced_accuracy|AdaBoost|K-Nearest Neighbors,10,-0.015754964253018866
+held_out_site|balanced_accuracy|AdaBoost|K-Nearest Neighbors,11,-0.015754964253018866
+held_out_site|balanced_accuracy|AdaBoost|K-Nearest Neighbors,12,0.0247520144005115
+held_out_site|balanced_accuracy|AdaBoost|K-Nearest Neighbors,13,0.0247520144005115
+held_out_site|balanced_accuracy|AdaBoost|K-Nearest Neighbors,14,-0.006497985599488498
+held_out_site|balanced_accuracy|AdaBoost|K-Nearest Neighbors,15,-0.006497985599488498
+held_out_site|balanced_accuracy|AdaBoost|Logistic Regression,0,-0.004792593236759873
+held_out_site|balanced_accuracy|AdaBoost|Logistic Regression,1,0.0078107125483641016
+held_out_site|balanced_accuracy|AdaBoost|Logistic Regression,2,-0.03604259323675987
+held_out_site|balanced_accuracy|AdaBoost|Logistic Regression,3,-0.0234392874516359
+held_out_site|balanced_accuracy|AdaBoost|Logistic Regression,4,0.017785403479167877
+held_out_site|balanced_accuracy|AdaBoost|Logistic Regression,5,0.030388709264291852
+held_out_site|balanced_accuracy|AdaBoost|Logistic Regression,6,-0.013464596520832123
+held_out_site|balanced_accuracy|AdaBoost|Logistic Regression,7,-0.0008612907357081478
+held_out_site|balanced_accuracy|AdaBoost|Logistic Regression,8,0.0008612907357081478
+held_out_site|balanced_accuracy|AdaBoost|Logistic Regression,9,0.013464596520832123
+held_out_site|balanced_accuracy|AdaBoost|Logistic Regression,10,-0.030388709264291852
+held_out_site|balanced_accuracy|AdaBoost|Logistic Regression,11,-0.017785403479167877
+held_out_site|balanced_accuracy|AdaBoost|Logistic Regression,12,0.0234392874516359
+held_out_site|balanced_accuracy|AdaBoost|Logistic Regression,13,0.03604259323675987
+held_out_site|balanced_accuracy|AdaBoost|Logistic Regression,14,-0.0078107125483641016
+held_out_site|balanced_accuracy|AdaBoost|Logistic Regression,15,0.004792593236759873
+held_out_site|balanced_accuracy|AdaBoost|Random Forest,0,-0.014490662299223633
+held_out_site|balanced_accuracy|AdaBoost|Random Forest,1,0.004982478196644102
+held_out_site|balanced_accuracy|AdaBoost|Random Forest,2,-0.027748238056799324
+held_out_site|balanced_accuracy|AdaBoost|Random Forest,3,-0.008275097560931588
+held_out_site|balanced_accuracy|AdaBoost|Random Forest,4,0.004953782145220853
+held_out_site|balanced_accuracy|AdaBoost|Random Forest,5,0.02442692264108859
+held_out_site|balanced_accuracy|AdaBoost|Random Forest,6,-0.008303793612354837
+held_out_site|balanced_accuracy|AdaBoost|Random Forest,7,0.011169346883512898
+held_out_site|balanced_accuracy|AdaBoost|Random Forest,8,-0.011169346883512898
+held_out_site|balanced_accuracy|AdaBoost|Random Forest,9,0.008303793612354837
+held_out_site|balanced_accuracy|AdaBoost|Random Forest,10,-0.02442692264108859
+held_out_site|balanced_accuracy|AdaBoost|Random Forest,11,-0.004953782145220853
+held_out_site|balanced_accuracy|AdaBoost|Random Forest,12,0.008275097560931588
+held_out_site|balanced_accuracy|AdaBoost|Random Forest,13,0.027748238056799324
+held_out_site|balanced_accuracy|AdaBoost|Random Forest,14,-0.004982478196644102
+held_out_site|balanced_accuracy|AdaBoost|Random Forest,15,0.014490662299223633
+held_out_site|balanced_accuracy|AdaBoost|Support Vector Machine,0,-0.015321193393657867
+held_out_site|balanced_accuracy|AdaBoost|Support Vector Machine,1,0.024348228093945407
+held_out_site|balanced_accuracy|AdaBoost|Support Vector Machine,2,-0.057934829757294165
+held_out_site|balanced_accuracy|AdaBoost|Support Vector Machine,3,-0.01826540826969089
+held_out_site|balanced_accuracy|AdaBoost|Support Vector Machine,4,-0.005284247580849916
+held_out_site|balanced_accuracy|AdaBoost|Support Vector Machine,5,0.03438517390675336
+held_out_site|balanced_accuracy|AdaBoost|Support Vector Machine,6,-0.047897883944486214
+held_out_site|balanced_accuracy|AdaBoost|Support Vector Machine,7,-0.00822846245688294
+held_out_site|balanced_accuracy|AdaBoost|Support Vector Machine,8,0.00822846245688294
+held_out_site|balanced_accuracy|AdaBoost|Support Vector Machine,9,0.047897883944486214
+held_out_site|balanced_accuracy|AdaBoost|Support Vector Machine,10,-0.03438517390675336
+held_out_site|balanced_accuracy|AdaBoost|Support Vector Machine,11,0.005284247580849916
+held_out_site|balanced_accuracy|AdaBoost|Support Vector Machine,12,0.01826540826969089
+held_out_site|balanced_accuracy|AdaBoost|Support Vector Machine,13,0.057934829757294165
+held_out_site|balanced_accuracy|AdaBoost|Support Vector Machine,14,-0.024348228093945407
+held_out_site|balanced_accuracy|AdaBoost|Support Vector Machine,15,0.015321193393657867
+held_out_site|balanced_accuracy|Decision Tree|Gradient Boosting,0,0.018914028851662462
+held_out_site|balanced_accuracy|Decision Tree|Gradient Boosting,1,0.021186756124389722
+held_out_site|balanced_accuracy|Decision Tree|Gradient Boosting,2,0.06152766521529876
+held_out_site|balanced_accuracy|Decision Tree|Gradient Boosting,3,0.06380039248802602
+held_out_site|balanced_accuracy|Decision Tree|Gradient Boosting,4,-0.037202555713198
+held_out_site|balanced_accuracy|Decision Tree|Gradient Boosting,5,-0.03492982844047074
+held_out_site|balanced_accuracy|Decision Tree|Gradient Boosting,6,0.005411080650438299
+held_out_site|balanced_accuracy|Decision Tree|Gradient Boosting,7,0.007683807923165559
+held_out_site|balanced_accuracy|Decision Tree|Gradient Boosting,8,-0.007683807923165559
+held_out_site|balanced_accuracy|Decision Tree|Gradient Boosting,9,-0.005411080650438299
+held_out_site|balanced_accuracy|Decision Tree|Gradient Boosting,10,0.03492982844047074
+held_out_site|balanced_accuracy|Decision Tree|Gradient Boosting,11,0.037202555713198
+held_out_site|balanced_accuracy|Decision Tree|Gradient Boosting,12,-0.06380039248802602
+held_out_site|balanced_accuracy|Decision Tree|Gradient Boosting,13,-0.06152766521529876
+held_out_site|balanced_accuracy|Decision Tree|Gradient Boosting,14,-0.021186756124389722
+held_out_site|balanced_accuracy|Decision Tree|Gradient Boosting,15,-0.018914028851662462
+held_out_site|balanced_accuracy|Decision Tree|K-Nearest Neighbors,0,0.05556126019730839
+held_out_site|balanced_accuracy|Decision Tree|K-Nearest Neighbors,1,0.032782334577473704
+held_out_site|balanced_accuracy|Decision Tree|K-Nearest Neighbors,2,0.07828853292458099
+held_out_site|balanced_accuracy|Decision Tree|K-Nearest Neighbors,3,0.0555096073047463
+held_out_site|balanced_accuracy|Decision Tree|K-Nearest Neighbors,4,-0.028141531264103792
+held_out_site|balanced_accuracy|Decision Tree|K-Nearest Neighbors,5,-0.05092045688393848
+held_out_site|balanced_accuracy|Decision Tree|K-Nearest Neighbors,6,-0.005414258536831196
+held_out_site|balanced_accuracy|Decision Tree|K-Nearest Neighbors,7,-0.028193184156665885
+held_out_site|balanced_accuracy|Decision Tree|K-Nearest Neighbors,8,0.028193184156665885
+held_out_site|balanced_accuracy|Decision Tree|K-Nearest Neighbors,9,0.005414258536831196
+held_out_site|balanced_accuracy|Decision Tree|K-Nearest Neighbors,10,0.05092045688393848
+held_out_site|balanced_accuracy|Decision Tree|K-Nearest Neighbors,11,0.028141531264103792
+held_out_site|balanced_accuracy|Decision Tree|K-Nearest Neighbors,12,-0.0555096073047463
+held_out_site|balanced_accuracy|Decision Tree|K-Nearest Neighbors,13,-0.07828853292458099
+held_out_site|balanced_accuracy|Decision Tree|K-Nearest Neighbors,14,-0.032782334577473704
+held_out_site|balanced_accuracy|Decision Tree|K-Nearest Neighbors,15,-0.05556126019730839
+held_out_site|balanced_accuracy|Decision Tree|Logistic Regression,0,0.04427068136106002
+held_out_site|balanced_accuracy|Decision Tree|Logistic Regression,1,0.03409506152634931
+held_out_site|balanced_accuracy|Decision Tree|Logistic Regression,2,0.06699795408833262
+held_out_site|balanced_accuracy|Decision Tree|Logistic Regression,3,0.0568223342536219
+held_out_site|balanced_accuracy|Decision Tree|Logistic Regression,4,-0.02611109203795478
+held_out_site|balanced_accuracy|Decision Tree|Logistic Regression,5,-0.036286711872665495
+held_out_site|balanced_accuracy|Decision Tree|Logistic Regression,6,-0.0033838193106821846
+held_out_site|balanced_accuracy|Decision Tree|Logistic Regression,7,-0.013559439145392899
+held_out_site|balanced_accuracy|Decision Tree|Logistic Regression,8,0.013559439145392899
+held_out_site|balanced_accuracy|Decision Tree|Logistic Regression,9,0.0033838193106821846
+held_out_site|balanced_accuracy|Decision Tree|Logistic Regression,10,0.036286711872665495
+held_out_site|balanced_accuracy|Decision Tree|Logistic Regression,11,0.02611109203795478
+held_out_site|balanced_accuracy|Decision Tree|Logistic Regression,12,-0.0568223342536219
+held_out_site|balanced_accuracy|Decision Tree|Logistic Regression,13,-0.06699795408833262
+held_out_site|balanced_accuracy|Decision Tree|Logistic Regression,14,-0.03409506152634931
+held_out_site|balanced_accuracy|Decision Tree|Logistic Regression,15,-0.04427068136106002
+held_out_site|balanced_accuracy|Decision Tree|Random Forest,0,0.03457261229859626
+held_out_site|balanced_accuracy|Decision Tree|Random Forest,1,0.03126682717462931
+held_out_site|balanced_accuracy|Decision Tree|Random Forest,2,0.07529230926829317
+held_out_site|balanced_accuracy|Decision Tree|Random Forest,3,0.07198652414432621
+held_out_site|balanced_accuracy|Decision Tree|Random Forest,4,-0.038942713371901805
+held_out_site|balanced_accuracy|Decision Tree|Random Forest,5,-0.04224849849586876
+held_out_site|balanced_accuracy|Decision Tree|Random Forest,6,0.001776983597795101
+held_out_site|balanced_accuracy|Decision Tree|Random Forest,7,-0.0015288015261718524
+held_out_site|balanced_accuracy|Decision Tree|Random Forest,8,0.0015288015261718524
+held_out_site|balanced_accuracy|Decision Tree|Random Forest,9,-0.001776983597795101
+held_out_site|balanced_accuracy|Decision Tree|Random Forest,10,0.04224849849586876
+held_out_site|balanced_accuracy|Decision Tree|Random Forest,11,0.038942713371901805
+held_out_site|balanced_accuracy|Decision Tree|Random Forest,12,-0.07198652414432621
+held_out_site|balanced_accuracy|Decision Tree|Random Forest,13,-0.07529230926829317
+held_out_site|balanced_accuracy|Decision Tree|Random Forest,14,-0.03126682717462931
+held_out_site|balanced_accuracy|Decision Tree|Random Forest,15,-0.03457261229859626
+held_out_site|balanced_accuracy|Decision Tree|Support Vector Machine,0,0.03374208120416203
+held_out_site|balanced_accuracy|Decision Tree|Support Vector Machine,1,0.05063257707193061
+held_out_site|balanced_accuracy|Decision Tree|Support Vector Machine,2,0.045105717567798326
+held_out_site|balanced_accuracy|Decision Tree|Support Vector Machine,3,0.06199621343556691
+held_out_site|balanced_accuracy|Decision Tree|Support Vector Machine,4,-0.049180743097972573
+held_out_site|balanced_accuracy|Decision Tree|Support Vector Machine,5,-0.03229024723020399
+held_out_site|balanced_accuracy|Decision Tree|Support Vector Machine,6,-0.037817106734336275
+held_out_site|balanced_accuracy|Decision Tree|Support Vector Machine,7,-0.02092661086656769
+held_out_site|balanced_accuracy|Decision Tree|Support Vector Machine,8,0.02092661086656769
+held_out_site|balanced_accuracy|Decision Tree|Support Vector Machine,9,0.037817106734336275
+held_out_site|balanced_accuracy|Decision Tree|Support Vector Machine,10,0.03229024723020399
+held_out_site|balanced_accuracy|Decision Tree|Support Vector Machine,11,0.049180743097972573
+held_out_site|balanced_accuracy|Decision Tree|Support Vector Machine,12,-0.06199621343556691
+held_out_site|balanced_accuracy|Decision Tree|Support Vector Machine,13,-0.045105717567798326
+held_out_site|balanced_accuracy|Decision Tree|Support Vector Machine,14,-0.05063257707193061
+held_out_site|balanced_accuracy|Decision Tree|Support Vector Machine,15,-0.03374208120416203
+held_out_site|balanced_accuracy|Gradient Boosting|K-Nearest Neighbors,0,0.03664723134564593
+held_out_site|balanced_accuracy|Gradient Boosting|K-Nearest Neighbors,1,0.011595578453083982
+held_out_site|balanced_accuracy|Gradient Boosting|K-Nearest Neighbors,2,0.01676086770928223
+held_out_site|balanced_accuracy|Gradient Boosting|K-Nearest Neighbors,3,-0.00829078518327972
+held_out_site|balanced_accuracy|Gradient Boosting|K-Nearest Neighbors,4,0.009061024449094207
+held_out_site|balanced_accuracy|Gradient Boosting|K-Nearest Neighbors,5,-0.01599062844346774
+held_out_site|balanced_accuracy|Gradient Boosting|K-Nearest Neighbors,6,-0.010825339187269495
+held_out_site|balanced_accuracy|Gradient Boosting|K-Nearest Neighbors,7,-0.03587699207983144
+held_out_site|balanced_accuracy|Gradient Boosting|K-Nearest Neighbors,8,0.03587699207983144
+held_out_site|balanced_accuracy|Gradient Boosting|K-Nearest Neighbors,9,0.010825339187269495
+held_out_site|balanced_accuracy|Gradient Boosting|K-Nearest Neighbors,10,0.01599062844346774
+held_out_site|balanced_accuracy|Gradient Boosting|K-Nearest Neighbors,11,-0.009061024449094207
+held_out_site|balanced_accuracy|Gradient Boosting|K-Nearest Neighbors,12,0.00829078518327972
+held_out_site|balanced_accuracy|Gradient Boosting|K-Nearest Neighbors,13,-0.01676086770928223
+held_out_site|balanced_accuracy|Gradient Boosting|K-Nearest Neighbors,14,-0.011595578453083982
+held_out_site|balanced_accuracy|Gradient Boosting|K-Nearest Neighbors,15,-0.03664723134564593
+held_out_site|balanced_accuracy|Gradient Boosting|Logistic Regression,0,0.02535665250939756
+held_out_site|balanced_accuracy|Gradient Boosting|Logistic Regression,1,0.012908305401959586
+held_out_site|balanced_accuracy|Gradient Boosting|Logistic Regression,2,0.005470288873033857
+held_out_site|balanced_accuracy|Gradient Boosting|Logistic Regression,3,-0.006978058234404116
+held_out_site|balanced_accuracy|Gradient Boosting|Logistic Regression,4,0.011091463675243218
+held_out_site|balanced_accuracy|Gradient Boosting|Logistic Regression,5,-0.0013568834321947554
+held_out_site|balanced_accuracy|Gradient Boosting|Logistic Regression,6,-0.008794899961120484
+held_out_site|balanced_accuracy|Gradient Boosting|Logistic Regression,7,-0.021243247068558457
+held_out_site|balanced_accuracy|Gradient Boosting|Logistic Regression,8,0.021243247068558457
+held_out_site|balanced_accuracy|Gradient Boosting|Logistic Regression,9,0.008794899961120484
+held_out_site|balanced_accuracy|Gradient Boosting|Logistic Regression,10,0.0013568834321947554
+held_out_site|balanced_accuracy|Gradient Boosting|Logistic Regression,11,-0.011091463675243218
+held_out_site|balanced_accuracy|Gradient Boosting|Logistic Regression,12,0.006978058234404116
+held_out_site|balanced_accuracy|Gradient Boosting|Logistic Regression,13,-0.005470288873033857
+held_out_site|balanced_accuracy|Gradient Boosting|Logistic Regression,14,-0.012908305401959586
+held_out_site|balanced_accuracy|Gradient Boosting|Logistic Regression,15,-0.02535665250939756
+held_out_site|balanced_accuracy|Gradient Boosting|Random Forest,0,0.0156585834469338
+held_out_site|balanced_accuracy|Gradient Boosting|Random Forest,1,0.010080071050239586
+held_out_site|balanced_accuracy|Gradient Boosting|Random Forest,2,0.013764644052994407
+held_out_site|balanced_accuracy|Gradient Boosting|Random Forest,3,0.008186131656300194
+held_out_site|balanced_accuracy|Gradient Boosting|Random Forest,4,-0.001740157658703806
+held_out_site|balanced_accuracy|Gradient Boosting|Random Forest,5,-0.007318670055398019
+held_out_site|balanced_accuracy|Gradient Boosting|Random Forest,6,-0.003634097052643198
+held_out_site|balanced_accuracy|Gradient Boosting|Random Forest,7,-0.009212609449337411
+held_out_site|balanced_accuracy|Gradient Boosting|Random Forest,8,0.009212609449337411
+held_out_site|balanced_accuracy|Gradient Boosting|Random Forest,9,0.003634097052643198
+held_out_site|balanced_accuracy|Gradient Boosting|Random Forest,10,0.007318670055398019
+held_out_site|balanced_accuracy|Gradient Boosting|Random Forest,11,0.001740157658703806
+held_out_site|balanced_accuracy|Gradient Boosting|Random Forest,12,-0.008186131656300194
+held_out_site|balanced_accuracy|Gradient Boosting|Random Forest,13,-0.013764644052994407
+held_out_site|balanced_accuracy|Gradient Boosting|Random Forest,14,-0.010080071050239586
+held_out_site|balanced_accuracy|Gradient Boosting|Random Forest,15,-0.0156585834469338
+held_out_site|balanced_accuracy|Gradient Boosting|Support Vector Machine,0,0.014828052352499566
+held_out_site|balanced_accuracy|Gradient Boosting|Support Vector Machine,1,0.02944582094754089
+held_out_site|balanced_accuracy|Gradient Boosting|Support Vector Machine,2,-0.016421947647500434
+held_out_site|balanced_accuracy|Gradient Boosting|Support Vector Machine,3,-0.0018041790524591095
+held_out_site|balanced_accuracy|Gradient Boosting|Support Vector Machine,4,-0.011978187384774575
+held_out_site|balanced_accuracy|Gradient Boosting|Support Vector Machine,5,0.0026395812102667504
+held_out_site|balanced_accuracy|Gradient Boosting|Support Vector Machine,6,-0.043228187384774575
+held_out_site|balanced_accuracy|Gradient Boosting|Support Vector Machine,7,-0.02861041878973325
+held_out_site|balanced_accuracy|Gradient Boosting|Support Vector Machine,8,0.02861041878973325
+held_out_site|balanced_accuracy|Gradient Boosting|Support Vector Machine,9,0.043228187384774575
+held_out_site|balanced_accuracy|Gradient Boosting|Support Vector Machine,10,-0.0026395812102667504
+held_out_site|balanced_accuracy|Gradient Boosting|Support Vector Machine,11,0.011978187384774575
+held_out_site|balanced_accuracy|Gradient Boosting|Support Vector Machine,12,0.0018041790524591095
+held_out_site|balanced_accuracy|Gradient Boosting|Support Vector Machine,13,0.016421947647500434
+held_out_site|balanced_accuracy|Gradient Boosting|Support Vector Machine,14,-0.02944582094754089
+held_out_site|balanced_accuracy|Gradient Boosting|Support Vector Machine,15,-0.014828052352499566
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Logistic Regression,0,-0.011290578836248372
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Logistic Regression,1,0.0013127269488756033
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Logistic Regression,2,-0.011290578836248372
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Logistic Regression,3,0.0013127269488756033
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Logistic Regression,4,0.002030439226149011
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Logistic Regression,5,0.014633745011272986
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Logistic Regression,6,0.002030439226149011
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Logistic Regression,7,0.014633745011272986
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Logistic Regression,8,-0.014633745011272986
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Logistic Regression,9,-0.002030439226149011
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Logistic Regression,10,-0.014633745011272986
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Logistic Regression,11,-0.002030439226149011
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Logistic Regression,12,-0.0013127269488756033
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Logistic Regression,13,0.011290578836248372
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Logistic Regression,14,-0.0013127269488756033
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Logistic Regression,15,0.011290578836248372
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Random Forest,0,-0.02098864789871213
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Random Forest,1,-0.001515507402844396
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Random Forest,2,-0.002996223656287822
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Random Forest,3,0.016476916839579914
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Random Forest,4,-0.010801182107798013
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Random Forest,5,0.008671958388069723
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Random Forest,6,0.007191242134626297
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Random Forest,7,0.026664382630494032
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Random Forest,8,-0.026664382630494032
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Random Forest,9,-0.007191242134626297
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Random Forest,10,-0.008671958388069723
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Random Forest,11,0.010801182107798013
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Random Forest,12,-0.016476916839579914
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Random Forest,13,0.002996223656287822
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Random Forest,14,0.001515507402844396
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Random Forest,15,0.02098864789871213
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Support Vector Machine,0,-0.021819178993146365
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Support Vector Machine,1,0.017850242494456908
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Support Vector Machine,2,-0.03318281535678266
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Support Vector Machine,3,0.00648660613082061
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Support Vector Machine,4,-0.02103921183386878
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Support Vector Machine,5,0.018630209653734492
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Support Vector Machine,6,-0.03240284819750508
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Support Vector Machine,7,0.007266573290098194
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Support Vector Machine,8,-0.007266573290098194
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Support Vector Machine,9,0.03240284819750508
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Support Vector Machine,10,-0.018630209653734492
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Support Vector Machine,11,0.02103921183386878
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Support Vector Machine,12,-0.00648660613082061
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Support Vector Machine,13,0.03318281535678266
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Support Vector Machine,14,-0.017850242494456908
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Support Vector Machine,15,0.021819178993146365
+held_out_site|balanced_accuracy|Logistic Regression|Random Forest,0,-0.00969806906246376
+held_out_site|balanced_accuracy|Logistic Regression|Random Forest,1,-0.0028282343517199993
+held_out_site|balanced_accuracy|Logistic Regression|Random Forest,2,0.00829435517996055
+held_out_site|balanced_accuracy|Logistic Regression|Random Forest,3,0.01516418989070431
+held_out_site|balanced_accuracy|Logistic Regression|Random Forest,4,-0.012831621333947024
+held_out_site|balanced_accuracy|Logistic Regression|Random Forest,5,-0.0059617866232032635
+held_out_site|balanced_accuracy|Logistic Regression|Random Forest,6,0.0051608029084772855
+held_out_site|balanced_accuracy|Logistic Regression|Random Forest,7,0.012030637619221046
+held_out_site|balanced_accuracy|Logistic Regression|Random Forest,8,-0.012030637619221046
+held_out_site|balanced_accuracy|Logistic Regression|Random Forest,9,-0.0051608029084772855
+held_out_site|balanced_accuracy|Logistic Regression|Random Forest,10,0.0059617866232032635
+held_out_site|balanced_accuracy|Logistic Regression|Random Forest,11,0.012831621333947024
+held_out_site|balanced_accuracy|Logistic Regression|Random Forest,12,-0.01516418989070431
+held_out_site|balanced_accuracy|Logistic Regression|Random Forest,13,-0.00829435517996055
+held_out_site|balanced_accuracy|Logistic Regression|Random Forest,14,0.0028282343517199993
+held_out_site|balanced_accuracy|Logistic Regression|Random Forest,15,0.00969806906246376
+held_out_site|balanced_accuracy|Logistic Regression|Support Vector Machine,0,-0.010528600156897994
+held_out_site|balanced_accuracy|Logistic Regression|Support Vector Machine,1,0.016537515545581305
+held_out_site|balanced_accuracy|Logistic Regression|Support Vector Machine,2,-0.02189223652053429
+held_out_site|balanced_accuracy|Logistic Regression|Support Vector Machine,3,0.005173879181945007
+held_out_site|balanced_accuracy|Logistic Regression|Support Vector Machine,4,-0.023069651060017793
+held_out_site|balanced_accuracy|Logistic Regression|Support Vector Machine,5,0.003996464642461506
+held_out_site|balanced_accuracy|Logistic Regression|Support Vector Machine,6,-0.03443328742365409
+held_out_site|balanced_accuracy|Logistic Regression|Support Vector Machine,7,-0.007367171721174792
+held_out_site|balanced_accuracy|Logistic Regression|Support Vector Machine,8,0.007367171721174792
+held_out_site|balanced_accuracy|Logistic Regression|Support Vector Machine,9,0.03443328742365409
+held_out_site|balanced_accuracy|Logistic Regression|Support Vector Machine,10,-0.003996464642461506
+held_out_site|balanced_accuracy|Logistic Regression|Support Vector Machine,11,0.023069651060017793
+held_out_site|balanced_accuracy|Logistic Regression|Support Vector Machine,12,-0.005173879181945007
+held_out_site|balanced_accuracy|Logistic Regression|Support Vector Machine,13,0.02189223652053429
+held_out_site|balanced_accuracy|Logistic Regression|Support Vector Machine,14,-0.016537515545581305
+held_out_site|balanced_accuracy|Logistic Regression|Support Vector Machine,15,0.010528600156897994
+held_out_site|balanced_accuracy|Random Forest|Support Vector Machine,0,-0.0008305310944342337
+held_out_site|balanced_accuracy|Random Forest|Support Vector Machine,1,0.019365749897301304
+held_out_site|balanced_accuracy|Random Forest|Support Vector Machine,2,-0.03018659170049484
+held_out_site|balanced_accuracy|Random Forest|Support Vector Machine,3,-0.009990310708759303
+held_out_site|balanced_accuracy|Random Forest|Support Vector Machine,4,-0.010238029726070769
+held_out_site|balanced_accuracy|Random Forest|Support Vector Machine,5,0.00995825126566477
+held_out_site|balanced_accuracy|Random Forest|Support Vector Machine,6,-0.039594090332131376
+held_out_site|balanced_accuracy|Random Forest|Support Vector Machine,7,-0.01939780934039584
+held_out_site|balanced_accuracy|Random Forest|Support Vector Machine,8,0.01939780934039584
+held_out_site|balanced_accuracy|Random Forest|Support Vector Machine,9,0.039594090332131376
+held_out_site|balanced_accuracy|Random Forest|Support Vector Machine,10,-0.00995825126566477
+held_out_site|balanced_accuracy|Random Forest|Support Vector Machine,11,0.010238029726070769
+held_out_site|balanced_accuracy|Random Forest|Support Vector Machine,12,0.009990310708759303
+held_out_site|balanced_accuracy|Random Forest|Support Vector Machine,13,0.03018659170049484
+held_out_site|balanced_accuracy|Random Forest|Support Vector Machine,14,-0.019365749897301304
+held_out_site|balanced_accuracy|Random Forest|Support Vector Machine,15,0.0008305310944342337
+held_out_site|roc_auc|AdaBoost|Decision Tree,0,-0.038265188038119125
+held_out_site|roc_auc|AdaBoost|Decision Tree,1,-0.009132956633160438
+held_out_site|roc_auc|AdaBoost|Decision Tree,2,-0.02903223349266454
+held_out_site|roc_auc|AdaBoost|Decision Tree,3,9.999791229414745e-05
+held_out_site|roc_auc|AdaBoost|Decision Tree,4,-0.018766009056181476
+held_out_site|roc_auc|AdaBoost|Decision Tree,5,0.01036622234877721
+held_out_site|roc_auc|AdaBoost|Decision Tree,6,-0.00953305451072689
+held_out_site|roc_auc|AdaBoost|Decision Tree,7,0.019599176894231796
+held_out_site|roc_auc|AdaBoost|Decision Tree,8,-0.019599176894231796
+held_out_site|roc_auc|AdaBoost|Decision Tree,9,0.00953305451072689
+held_out_site|roc_auc|AdaBoost|Decision Tree,10,-0.01036622234877721
+held_out_site|roc_auc|AdaBoost|Decision Tree,11,0.018766009056181476
+held_out_site|roc_auc|AdaBoost|Decision Tree,12,-9.999791229414745e-05
+held_out_site|roc_auc|AdaBoost|Decision Tree,13,0.02903223349266454
+held_out_site|roc_auc|AdaBoost|Decision Tree,14,0.009132956633160438
+held_out_site|roc_auc|AdaBoost|Decision Tree,15,0.038265188038119125
+held_out_site|roc_auc|AdaBoost|Gradient Boosting,0,0.013295289390019005
+held_out_site|roc_auc|AdaBoost|Gradient Boosting,1,0.01966581280599694
+held_out_site|roc_auc|AdaBoost|Gradient Boosting,2,0.006903243935473591
+held_out_site|roc_auc|AdaBoost|Gradient Boosting,3,0.013273767351451526
+held_out_site|roc_auc|AdaBoost|Gradient Boosting,4,0.007096603018918846
+held_out_site|roc_auc|AdaBoost|Gradient Boosting,5,0.013467126434896781
+held_out_site|roc_auc|AdaBoost|Gradient Boosting,6,0.0007045575643734314
+held_out_site|roc_auc|AdaBoost|Gradient Boosting,7,0.007075080980351367
+held_out_site|roc_auc|AdaBoost|Gradient Boosting,8,-0.007075080980351367
+held_out_site|roc_auc|AdaBoost|Gradient Boosting,9,-0.0007045575643734314
+held_out_site|roc_auc|AdaBoost|Gradient Boosting,10,-0.013467126434896781
+held_out_site|roc_auc|AdaBoost|Gradient Boosting,11,-0.007096603018918846
+held_out_site|roc_auc|AdaBoost|Gradient Boosting,12,-0.013273767351451526
+held_out_site|roc_auc|AdaBoost|Gradient Boosting,13,-0.006903243935473591
+held_out_site|roc_auc|AdaBoost|Gradient Boosting,14,-0.01966581280599694
+held_out_site|roc_auc|AdaBoost|Gradient Boosting,15,-0.013295289390019005
+held_out_site|roc_auc|AdaBoost|K-Nearest Neighbors,0,0.010503269523025827
+held_out_site|roc_auc|AdaBoost|K-Nearest Neighbors,1,0.017063186878397696
+held_out_site|roc_auc|AdaBoost|K-Nearest Neighbors,2,0.016895314977571296
+held_out_site|roc_auc|AdaBoost|K-Nearest Neighbors,3,0.023455232332943166
+held_out_site|roc_auc|AdaBoost|K-Nearest Neighbors,4,-0.007394924237236866
+held_out_site|roc_auc|AdaBoost|K-Nearest Neighbors,5,-0.0008350068818649969
+held_out_site|roc_auc|AdaBoost|K-Nearest Neighbors,6,-0.0010028787826913965
+held_out_site|roc_auc|AdaBoost|K-Nearest Neighbors,7,0.005557038572680473
+held_out_site|roc_auc|AdaBoost|K-Nearest Neighbors,8,-0.005557038572680473
+held_out_site|roc_auc|AdaBoost|K-Nearest Neighbors,9,0.0010028787826913965
+held_out_site|roc_auc|AdaBoost|K-Nearest Neighbors,10,0.0008350068818649969
+held_out_site|roc_auc|AdaBoost|K-Nearest Neighbors,11,0.007394924237236866
+held_out_site|roc_auc|AdaBoost|K-Nearest Neighbors,12,-0.023455232332943166
+held_out_site|roc_auc|AdaBoost|K-Nearest Neighbors,13,-0.016895314977571296
+held_out_site|roc_auc|AdaBoost|K-Nearest Neighbors,14,-0.017063186878397696
+held_out_site|roc_auc|AdaBoost|K-Nearest Neighbors,15,-0.010503269523025827
+held_out_site|roc_auc|AdaBoost|Logistic Regression,0,0.014778705199783054
+held_out_site|roc_auc|AdaBoost|Logistic Regression,1,0.01772292007581608
+held_out_site|roc_auc|AdaBoost|Logistic Regression,2,0.025432114290692115
+held_out_site|roc_auc|AdaBoost|Logistic Regression,3,0.02837632916672514
+held_out_site|roc_auc|AdaBoost|Logistic Regression,4,-0.012889603503008357
+held_out_site|roc_auc|AdaBoost|Logistic Regression,5,-0.009945388626975332
+held_out_site|roc_auc|AdaBoost|Logistic Regression,6,-0.002236194412099296
+held_out_site|roc_auc|AdaBoost|Logistic Regression,7,0.0007080204639337284
+held_out_site|roc_auc|AdaBoost|Logistic Regression,8,-0.0007080204639337284
+held_out_site|roc_auc|AdaBoost|Logistic Regression,9,0.002236194412099296
+held_out_site|roc_auc|AdaBoost|Logistic Regression,10,0.009945388626975332
+held_out_site|roc_auc|AdaBoost|Logistic Regression,11,0.012889603503008357
+held_out_site|roc_auc|AdaBoost|Logistic Regression,12,-0.02837632916672514
+held_out_site|roc_auc|AdaBoost|Logistic Regression,13,-0.025432114290692115
+held_out_site|roc_auc|AdaBoost|Logistic Regression,14,-0.01772292007581608
+held_out_site|roc_auc|AdaBoost|Logistic Regression,15,-0.014778705199783054
+held_out_site|roc_auc|AdaBoost|Random Forest,0,0.028373111228372216
+held_out_site|roc_auc|AdaBoost|Random Forest,1,0.03414101756446036
+held_out_site|roc_auc|AdaBoost|Random Forest,2,0.014405308198069233
+held_out_site|roc_auc|AdaBoost|Random Forest,3,0.02017321453415738
+held_out_site|roc_auc|AdaBoost|Random Forest,4,0.0029831276487334857
+held_out_site|roc_auc|AdaBoost|Random Forest,5,0.008751033984821632
+held_out_site|roc_auc|AdaBoost|Random Forest,6,-0.010984675381569498
+held_out_site|roc_auc|AdaBoost|Random Forest,7,-0.005216769045481351
+held_out_site|roc_auc|AdaBoost|Random Forest,8,0.005216769045481351
+held_out_site|roc_auc|AdaBoost|Random Forest,9,0.010984675381569498
+held_out_site|roc_auc|AdaBoost|Random Forest,10,-0.008751033984821632
+held_out_site|roc_auc|AdaBoost|Random Forest,11,-0.0029831276487334857
+held_out_site|roc_auc|AdaBoost|Random Forest,12,-0.02017321453415738
+held_out_site|roc_auc|AdaBoost|Random Forest,13,-0.014405308198069233
+held_out_site|roc_auc|AdaBoost|Random Forest,14,-0.03414101756446036
+held_out_site|roc_auc|AdaBoost|Random Forest,15,-0.028373111228372216
+held_out_site|roc_auc|AdaBoost|Support Vector Machine,0,-0.005821693560979002
+held_out_site|roc_auc|AdaBoost|Support Vector Machine,1,0.0005316122241449395
+held_out_site|roc_auc|AdaBoost|Support Vector Machine,2,-0.01292396628825171
+held_out_site|roc_auc|AdaBoost|Support Vector Machine,3,-0.006570660503127768
+held_out_site|roc_auc|AdaBoost|Support Vector Machine,4,-0.022365207518286023
+held_out_site|roc_auc|AdaBoost|Support Vector Machine,5,-0.01601190173316208
+held_out_site|roc_auc|AdaBoost|Support Vector Machine,6,-0.02946748024555873
+held_out_site|roc_auc|AdaBoost|Support Vector Machine,7,-0.02311417446043479
+held_out_site|roc_auc|AdaBoost|Support Vector Machine,8,0.02311417446043479
+held_out_site|roc_auc|AdaBoost|Support Vector Machine,9,0.02946748024555873
+held_out_site|roc_auc|AdaBoost|Support Vector Machine,10,0.01601190173316208
+held_out_site|roc_auc|AdaBoost|Support Vector Machine,11,0.022365207518286023
+held_out_site|roc_auc|AdaBoost|Support Vector Machine,12,0.006570660503127768
+held_out_site|roc_auc|AdaBoost|Support Vector Machine,13,0.01292396628825171
+held_out_site|roc_auc|AdaBoost|Support Vector Machine,14,-0.0005316122241449395
+held_out_site|roc_auc|AdaBoost|Support Vector Machine,15,0.005821693560979002
+held_out_site|roc_auc|Decision Tree|Gradient Boosting,0,0.05156047742813813
+held_out_site|roc_auc|Decision Tree|Gradient Boosting,1,0.02879876943915738
+held_out_site|roc_auc|Decision Tree|Gradient Boosting,2,0.03593547742813813
+held_out_site|roc_auc|Decision Tree|Gradient Boosting,3,0.013173769439157379
+held_out_site|roc_auc|Decision Tree|Gradient Boosting,4,0.025862612075100322
+held_out_site|roc_auc|Decision Tree|Gradient Boosting,5,0.0031009040861195714
+held_out_site|roc_auc|Decision Tree|Gradient Boosting,6,0.010237612075100322
+held_out_site|roc_auc|Decision Tree|Gradient Boosting,7,-0.012524095913880429
+held_out_site|roc_auc|Decision Tree|Gradient Boosting,8,0.012524095913880429
+held_out_site|roc_auc|Decision Tree|Gradient Boosting,9,-0.010237612075100322
+held_out_site|roc_auc|Decision Tree|Gradient Boosting,10,-0.0031009040861195714
+held_out_site|roc_auc|Decision Tree|Gradient Boosting,11,-0.025862612075100322
+held_out_site|roc_auc|Decision Tree|Gradient Boosting,12,-0.013173769439157379
+held_out_site|roc_auc|Decision Tree|Gradient Boosting,13,-0.03593547742813813
+held_out_site|roc_auc|Decision Tree|Gradient Boosting,14,-0.02879876943915738
+held_out_site|roc_auc|Decision Tree|Gradient Boosting,15,-0.05156047742813813
+held_out_site|roc_auc|Decision Tree|K-Nearest Neighbors,0,0.04876845756114495
+held_out_site|roc_auc|Decision Tree|K-Nearest Neighbors,1,0.026196143511558134
+held_out_site|roc_auc|Decision Tree|K-Nearest Neighbors,2,0.045927548470235835
+held_out_site|roc_auc|Decision Tree|K-Nearest Neighbors,3,0.023355234420649018
+held_out_site|roc_auc|Decision Tree|K-Nearest Neighbors,4,0.01137108481894461
+held_out_site|roc_auc|Decision Tree|K-Nearest Neighbors,5,-0.011201229230642207
+held_out_site|roc_auc|Decision Tree|K-Nearest Neighbors,6,0.008530175728035494
+held_out_site|roc_auc|Decision Tree|K-Nearest Neighbors,7,-0.014042138321551323
+held_out_site|roc_auc|Decision Tree|K-Nearest Neighbors,8,0.014042138321551323
+held_out_site|roc_auc|Decision Tree|K-Nearest Neighbors,9,-0.008530175728035494
+held_out_site|roc_auc|Decision Tree|K-Nearest Neighbors,10,0.011201229230642207
+held_out_site|roc_auc|Decision Tree|K-Nearest Neighbors,11,-0.01137108481894461
+held_out_site|roc_auc|Decision Tree|K-Nearest Neighbors,12,-0.023355234420649018
+held_out_site|roc_auc|Decision Tree|K-Nearest Neighbors,13,-0.045927548470235835
+held_out_site|roc_auc|Decision Tree|K-Nearest Neighbors,14,-0.026196143511558134
+held_out_site|roc_auc|Decision Tree|K-Nearest Neighbors,15,-0.04876845756114495
+held_out_site|roc_auc|Decision Tree|Logistic Regression,0,0.05304389323790218
+held_out_site|roc_auc|Decision Tree|Logistic Regression,1,0.026855876708976517
+held_out_site|roc_auc|Decision Tree|Logistic Regression,2,0.054464347783356654
+held_out_site|roc_auc|Decision Tree|Logistic Regression,3,0.028276331254430992
+held_out_site|roc_auc|Decision Tree|Logistic Regression,4,0.00587640555317312
+held_out_site|roc_auc|Decision Tree|Logistic Regression,5,-0.020311610975752542
+held_out_site|roc_auc|Decision Tree|Logistic Regression,6,0.0072968600986275944
+held_out_site|roc_auc|Decision Tree|Logistic Regression,7,-0.018891156430298067
+held_out_site|roc_auc|Decision Tree|Logistic Regression,8,0.018891156430298067
+held_out_site|roc_auc|Decision Tree|Logistic Regression,9,-0.0072968600986275944
+held_out_site|roc_auc|Decision Tree|Logistic Regression,10,0.020311610975752542
+held_out_site|roc_auc|Decision Tree|Logistic Regression,11,-0.00587640555317312
+held_out_site|roc_auc|Decision Tree|Logistic Regression,12,-0.028276331254430992
+held_out_site|roc_auc|Decision Tree|Logistic Regression,13,-0.054464347783356654
+held_out_site|roc_auc|Decision Tree|Logistic Regression,14,-0.026855876708976517
+held_out_site|roc_auc|Decision Tree|Logistic Regression,15,-0.05304389323790218
+held_out_site|roc_auc|Decision Tree|Random Forest,0,0.06663829926649134
+held_out_site|roc_auc|Decision Tree|Random Forest,1,0.0432739741976208
+held_out_site|roc_auc|Decision Tree|Random Forest,2,0.04343754169073377
+held_out_site|roc_auc|Decision Tree|Random Forest,3,0.020073216621863232
+held_out_site|roc_auc|Decision Tree|Random Forest,4,0.021749136704914962
+held_out_site|roc_auc|Decision Tree|Random Forest,5,-0.0016151883639555775
+held_out_site|roc_auc|Decision Tree|Random Forest,6,-0.001451620870842607
+held_out_site|roc_auc|Decision Tree|Random Forest,7,-0.024815945939713147
+held_out_site|roc_auc|Decision Tree|Random Forest,8,0.024815945939713147
+held_out_site|roc_auc|Decision Tree|Random Forest,9,0.001451620870842607
+held_out_site|roc_auc|Decision Tree|Random Forest,10,0.0016151883639555775
+held_out_site|roc_auc|Decision Tree|Random Forest,11,-0.021749136704914962
+held_out_site|roc_auc|Decision Tree|Random Forest,12,-0.020073216621863232
+held_out_site|roc_auc|Decision Tree|Random Forest,13,-0.04343754169073377
+held_out_site|roc_auc|Decision Tree|Random Forest,14,-0.0432739741976208
+held_out_site|roc_auc|Decision Tree|Random Forest,15,-0.06663829926649134
+held_out_site|roc_auc|Decision Tree|Support Vector Machine,0,0.03244349447714012
+held_out_site|roc_auc|Decision Tree|Support Vector Machine,1,0.009664568857305378
+held_out_site|roc_auc|Decision Tree|Support Vector Machine,2,0.01610826720441283
+held_out_site|roc_auc|Decision Tree|Support Vector Machine,3,-0.006670658415421915
+held_out_site|roc_auc|Decision Tree|Support Vector Machine,4,-0.003599198462104547
+held_out_site|roc_auc|Decision Tree|Support Vector Machine,5,-0.02637812408193929
+held_out_site|roc_auc|Decision Tree|Support Vector Machine,6,-0.01993442573483184
+held_out_site|roc_auc|Decision Tree|Support Vector Machine,7,-0.042713351354666584
+held_out_site|roc_auc|Decision Tree|Support Vector Machine,8,0.042713351354666584
+held_out_site|roc_auc|Decision Tree|Support Vector Machine,9,0.01993442573483184
+held_out_site|roc_auc|Decision Tree|Support Vector Machine,10,0.02637812408193929
+held_out_site|roc_auc|Decision Tree|Support Vector Machine,11,0.003599198462104547
+held_out_site|roc_auc|Decision Tree|Support Vector Machine,12,0.006670658415421915
+held_out_site|roc_auc|Decision Tree|Support Vector Machine,13,-0.01610826720441283
+held_out_site|roc_auc|Decision Tree|Support Vector Machine,14,-0.009664568857305378
+held_out_site|roc_auc|Decision Tree|Support Vector Machine,15,-0.03244349447714012
+held_out_site|roc_auc|Gradient Boosting|K-Nearest Neighbors,0,-0.0027920198669931784
+held_out_site|roc_auc|Gradient Boosting|K-Nearest Neighbors,1,-0.0026026259275992447
+held_out_site|roc_auc|Gradient Boosting|K-Nearest Neighbors,2,0.009992071042097705
+held_out_site|roc_auc|Gradient Boosting|K-Nearest Neighbors,3,0.01018146498149164
+held_out_site|roc_auc|Gradient Boosting|K-Nearest Neighbors,4,-0.014491527256155712
+held_out_site|roc_auc|Gradient Boosting|K-Nearest Neighbors,5,-0.014302133316761778
+held_out_site|roc_auc|Gradient Boosting|K-Nearest Neighbors,6,-0.001707436347064828
+held_out_site|roc_auc|Gradient Boosting|K-Nearest Neighbors,7,-0.0015180424076708943
+held_out_site|roc_auc|Gradient Boosting|K-Nearest Neighbors,8,0.0015180424076708943
+held_out_site|roc_auc|Gradient Boosting|K-Nearest Neighbors,9,0.001707436347064828
+held_out_site|roc_auc|Gradient Boosting|K-Nearest Neighbors,10,0.014302133316761778
+held_out_site|roc_auc|Gradient Boosting|K-Nearest Neighbors,11,0.014491527256155712
+held_out_site|roc_auc|Gradient Boosting|K-Nearest Neighbors,12,-0.01018146498149164
+held_out_site|roc_auc|Gradient Boosting|K-Nearest Neighbors,13,-0.009992071042097705
+held_out_site|roc_auc|Gradient Boosting|K-Nearest Neighbors,14,0.0026026259275992447
+held_out_site|roc_auc|Gradient Boosting|K-Nearest Neighbors,15,0.0027920198669931784
+held_out_site|roc_auc|Gradient Boosting|Logistic Regression,0,0.0014834158097640493
+held_out_site|roc_auc|Gradient Boosting|Logistic Regression,1,-0.0019428927301808618
+held_out_site|roc_auc|Gradient Boosting|Logistic Regression,2,0.018528870355218524
+held_out_site|roc_auc|Gradient Boosting|Logistic Regression,3,0.015102561815273613
+held_out_site|roc_auc|Gradient Boosting|Logistic Regression,4,-0.019986206521927202
+held_out_site|roc_auc|Gradient Boosting|Logistic Regression,5,-0.023412515061872113
+held_out_site|roc_auc|Gradient Boosting|Logistic Regression,6,-0.0029407519764727275
+held_out_site|roc_auc|Gradient Boosting|Logistic Regression,7,-0.006367060516417639
+held_out_site|roc_auc|Gradient Boosting|Logistic Regression,8,0.006367060516417639
+held_out_site|roc_auc|Gradient Boosting|Logistic Regression,9,0.0029407519764727275
+held_out_site|roc_auc|Gradient Boosting|Logistic Regression,10,0.023412515061872113
+held_out_site|roc_auc|Gradient Boosting|Logistic Regression,11,0.019986206521927202
+held_out_site|roc_auc|Gradient Boosting|Logistic Regression,12,-0.015102561815273613
+held_out_site|roc_auc|Gradient Boosting|Logistic Regression,13,-0.018528870355218524
+held_out_site|roc_auc|Gradient Boosting|Logistic Regression,14,0.0019428927301808618
+held_out_site|roc_auc|Gradient Boosting|Logistic Regression,15,-0.0014834158097640493
+held_out_site|roc_auc|Gradient Boosting|Random Forest,0,0.015077821838353211
+held_out_site|roc_auc|Gradient Boosting|Random Forest,1,0.014475204758463422
+held_out_site|roc_auc|Gradient Boosting|Random Forest,2,0.007502064262595642
+held_out_site|roc_auc|Gradient Boosting|Random Forest,3,0.0068994471827058534
+held_out_site|roc_auc|Gradient Boosting|Random Forest,4,-0.00411347537018536
+held_out_site|roc_auc|Gradient Boosting|Random Forest,5,-0.004716092450075149
+held_out_site|roc_auc|Gradient Boosting|Random Forest,6,-0.011689232945942929
+held_out_site|roc_auc|Gradient Boosting|Random Forest,7,-0.012291850025832718
+held_out_site|roc_auc|Gradient Boosting|Random Forest,8,0.012291850025832718
+held_out_site|roc_auc|Gradient Boosting|Random Forest,9,0.011689232945942929
+held_out_site|roc_auc|Gradient Boosting|Random Forest,10,0.004716092450075149
+held_out_site|roc_auc|Gradient Boosting|Random Forest,11,0.00411347537018536
+held_out_site|roc_auc|Gradient Boosting|Random Forest,12,-0.0068994471827058534
+held_out_site|roc_auc|Gradient Boosting|Random Forest,13,-0.007502064262595642
+held_out_site|roc_auc|Gradient Boosting|Random Forest,14,-0.014475204758463422
+held_out_site|roc_auc|Gradient Boosting|Random Forest,15,-0.015077821838353211
+held_out_site|roc_auc|Gradient Boosting|Support Vector Machine,0,-0.019116982950998007
+held_out_site|roc_auc|Gradient Boosting|Support Vector Machine,1,-0.019134200581852
+held_out_site|roc_auc|Gradient Boosting|Support Vector Machine,2,-0.0198272102237253
+held_out_site|roc_auc|Gradient Boosting|Support Vector Machine,3,-0.019844427854579294
+held_out_site|roc_auc|Gradient Boosting|Support Vector Machine,4,-0.02946181053720487
+held_out_site|roc_auc|Gradient Boosting|Support Vector Machine,5,-0.029479028168058863
+held_out_site|roc_auc|Gradient Boosting|Support Vector Machine,6,-0.030172037809932162
+held_out_site|roc_auc|Gradient Boosting|Support Vector Machine,7,-0.030189255440786156
+held_out_site|roc_auc|Gradient Boosting|Support Vector Machine,8,0.030189255440786156
+held_out_site|roc_auc|Gradient Boosting|Support Vector Machine,9,0.030172037809932162
+held_out_site|roc_auc|Gradient Boosting|Support Vector Machine,10,0.029479028168058863
+held_out_site|roc_auc|Gradient Boosting|Support Vector Machine,11,0.02946181053720487
+held_out_site|roc_auc|Gradient Boosting|Support Vector Machine,12,0.019844427854579294
+held_out_site|roc_auc|Gradient Boosting|Support Vector Machine,13,0.0198272102237253
+held_out_site|roc_auc|Gradient Boosting|Support Vector Machine,14,0.019134200581852
+held_out_site|roc_auc|Gradient Boosting|Support Vector Machine,15,0.019116982950998007
+held_out_site|roc_auc|K-Nearest Neighbors|Logistic Regression,0,0.004275435676757228
+held_out_site|roc_auc|K-Nearest Neighbors|Logistic Regression,1,0.0006597331974183829
+held_out_site|roc_auc|K-Nearest Neighbors|Logistic Regression,2,0.008536799313120819
+held_out_site|roc_auc|K-Nearest Neighbors|Logistic Regression,3,0.004921096833781974
+held_out_site|roc_auc|K-Nearest Neighbors|Logistic Regression,4,-0.0054946792657714905
+held_out_site|roc_auc|K-Nearest Neighbors|Logistic Regression,5,-0.009110381745110335
+held_out_site|roc_auc|K-Nearest Neighbors|Logistic Regression,6,-0.0012333156294078995
+held_out_site|roc_auc|K-Nearest Neighbors|Logistic Regression,7,-0.004849018108746744
+held_out_site|roc_auc|K-Nearest Neighbors|Logistic Regression,8,0.004849018108746744
+held_out_site|roc_auc|K-Nearest Neighbors|Logistic Regression,9,0.0012333156294078995
+held_out_site|roc_auc|K-Nearest Neighbors|Logistic Regression,10,0.009110381745110335
+held_out_site|roc_auc|K-Nearest Neighbors|Logistic Regression,11,0.0054946792657714905
+held_out_site|roc_auc|K-Nearest Neighbors|Logistic Regression,12,-0.004921096833781974
+held_out_site|roc_auc|K-Nearest Neighbors|Logistic Regression,13,-0.008536799313120819
+held_out_site|roc_auc|K-Nearest Neighbors|Logistic Regression,14,-0.0006597331974183829
+held_out_site|roc_auc|K-Nearest Neighbors|Logistic Regression,15,-0.004275435676757228
+held_out_site|roc_auc|K-Nearest Neighbors|Random Forest,0,0.01786984170534639
+held_out_site|roc_auc|K-Nearest Neighbors|Random Forest,1,0.017077830686062667
+held_out_site|roc_auc|K-Nearest Neighbors|Random Forest,2,-0.002490006779502063
+held_out_site|roc_auc|K-Nearest Neighbors|Random Forest,3,-0.0032820177987857857
+held_out_site|roc_auc|K-Nearest Neighbors|Random Forest,4,0.010378051885970352
+held_out_site|roc_auc|K-Nearest Neighbors|Random Forest,5,0.00958604086668663
+held_out_site|roc_auc|K-Nearest Neighbors|Random Forest,6,-0.009981796598878101
+held_out_site|roc_auc|K-Nearest Neighbors|Random Forest,7,-0.010773807618161824
+held_out_site|roc_auc|K-Nearest Neighbors|Random Forest,8,0.010773807618161824
+held_out_site|roc_auc|K-Nearest Neighbors|Random Forest,9,0.009981796598878101
+held_out_site|roc_auc|K-Nearest Neighbors|Random Forest,10,-0.00958604086668663
+held_out_site|roc_auc|K-Nearest Neighbors|Random Forest,11,-0.010378051885970352
+held_out_site|roc_auc|K-Nearest Neighbors|Random Forest,12,0.0032820177987857857
+held_out_site|roc_auc|K-Nearest Neighbors|Random Forest,13,0.002490006779502063
+held_out_site|roc_auc|K-Nearest Neighbors|Random Forest,14,-0.017077830686062667
+held_out_site|roc_auc|K-Nearest Neighbors|Random Forest,15,-0.01786984170534639
+held_out_site|roc_auc|K-Nearest Neighbors|Support Vector Machine,0,-0.01632496308400483
+held_out_site|roc_auc|K-Nearest Neighbors|Support Vector Machine,1,-0.016531574654252756
+held_out_site|roc_auc|K-Nearest Neighbors|Support Vector Machine,2,-0.029819281265823006
+held_out_site|roc_auc|K-Nearest Neighbors|Support Vector Machine,3,-0.030025892836070933
+held_out_site|roc_auc|K-Nearest Neighbors|Support Vector Machine,4,-0.014970283281049157
+held_out_site|roc_auc|K-Nearest Neighbors|Support Vector Machine,5,-0.015176894851297085
+held_out_site|roc_auc|K-Nearest Neighbors|Support Vector Machine,6,-0.028464601462867334
+held_out_site|roc_auc|K-Nearest Neighbors|Support Vector Machine,7,-0.02867121303311526
+held_out_site|roc_auc|K-Nearest Neighbors|Support Vector Machine,8,0.02867121303311526
+held_out_site|roc_auc|K-Nearest Neighbors|Support Vector Machine,9,0.028464601462867334
+held_out_site|roc_auc|K-Nearest Neighbors|Support Vector Machine,10,0.015176894851297085
+held_out_site|roc_auc|K-Nearest Neighbors|Support Vector Machine,11,0.014970283281049157
+held_out_site|roc_auc|K-Nearest Neighbors|Support Vector Machine,12,0.030025892836070933
+held_out_site|roc_auc|K-Nearest Neighbors|Support Vector Machine,13,0.029819281265823006
+held_out_site|roc_auc|K-Nearest Neighbors|Support Vector Machine,14,0.016531574654252756
+held_out_site|roc_auc|K-Nearest Neighbors|Support Vector Machine,15,0.01632496308400483
+held_out_site|roc_auc|Logistic Regression|Random Forest,0,0.013594406028589162
+held_out_site|roc_auc|Logistic Regression|Random Forest,1,0.016418097488644284
+held_out_site|roc_auc|Logistic Regression|Random Forest,2,-0.011026806092622882
+held_out_site|roc_auc|Logistic Regression|Random Forest,3,-0.00820311463256776
+held_out_site|roc_auc|Logistic Regression|Random Forest,4,0.015872731151741842
+held_out_site|roc_auc|Logistic Regression|Random Forest,5,0.018696422611796965
+held_out_site|roc_auc|Logistic Regression|Random Forest,6,-0.008748480969470201
+held_out_site|roc_auc|Logistic Regression|Random Forest,7,-0.005924789509415079
+held_out_site|roc_auc|Logistic Regression|Random Forest,8,0.005924789509415079
+held_out_site|roc_auc|Logistic Regression|Random Forest,9,0.008748480969470201
+held_out_site|roc_auc|Logistic Regression|Random Forest,10,-0.018696422611796965
+held_out_site|roc_auc|Logistic Regression|Random Forest,11,-0.015872731151741842
+held_out_site|roc_auc|Logistic Regression|Random Forest,12,0.00820311463256776
+held_out_site|roc_auc|Logistic Regression|Random Forest,13,0.011026806092622882
+held_out_site|roc_auc|Logistic Regression|Random Forest,14,-0.016418097488644284
+held_out_site|roc_auc|Logistic Regression|Random Forest,15,-0.013594406028589162
+held_out_site|roc_auc|Logistic Regression|Support Vector Machine,0,-0.020600398760762056
+held_out_site|roc_auc|Logistic Regression|Support Vector Machine,1,-0.01719130785167114
+held_out_site|roc_auc|Logistic Regression|Support Vector Machine,2,-0.038356080578943824
+held_out_site|roc_auc|Logistic Regression|Support Vector Machine,3,-0.03494698966985291
+held_out_site|roc_auc|Logistic Regression|Support Vector Machine,4,-0.009475604015277667
+held_out_site|roc_auc|Logistic Regression|Support Vector Machine,5,-0.0060665131061867494
+held_out_site|roc_auc|Logistic Regression|Support Vector Machine,6,-0.027231285833459434
+held_out_site|roc_auc|Logistic Regression|Support Vector Machine,7,-0.023822194924368517
+held_out_site|roc_auc|Logistic Regression|Support Vector Machine,8,0.023822194924368517
+held_out_site|roc_auc|Logistic Regression|Support Vector Machine,9,0.027231285833459434
+held_out_site|roc_auc|Logistic Regression|Support Vector Machine,10,0.0060665131061867494
+held_out_site|roc_auc|Logistic Regression|Support Vector Machine,11,0.009475604015277667
+held_out_site|roc_auc|Logistic Regression|Support Vector Machine,12,0.03494698966985291
+held_out_site|roc_auc|Logistic Regression|Support Vector Machine,13,0.038356080578943824
+held_out_site|roc_auc|Logistic Regression|Support Vector Machine,14,0.01719130785167114
+held_out_site|roc_auc|Logistic Regression|Support Vector Machine,15,0.020600398760762056
+held_out_site|roc_auc|Random Forest|Support Vector Machine,0,-0.03419480478935122
+held_out_site|roc_auc|Random Forest|Support Vector Machine,1,-0.033609405340315424
+held_out_site|roc_auc|Random Forest|Support Vector Machine,2,-0.027329274486320942
+held_out_site|roc_auc|Random Forest|Support Vector Machine,3,-0.026743875037285147
+held_out_site|roc_auc|Random Forest|Support Vector Machine,4,-0.02534833516701951
+held_out_site|roc_auc|Random Forest|Support Vector Machine,5,-0.024762935717983714
+held_out_site|roc_auc|Random Forest|Support Vector Machine,6,-0.018482804863989233
+held_out_site|roc_auc|Random Forest|Support Vector Machine,7,-0.017897405414953438
+held_out_site|roc_auc|Random Forest|Support Vector Machine,8,0.017897405414953438
+held_out_site|roc_auc|Random Forest|Support Vector Machine,9,0.018482804863989233
+held_out_site|roc_auc|Random Forest|Support Vector Machine,10,0.024762935717983714
+held_out_site|roc_auc|Random Forest|Support Vector Machine,11,0.02534833516701951
+held_out_site|roc_auc|Random Forest|Support Vector Machine,12,0.026743875037285147
+held_out_site|roc_auc|Random Forest|Support Vector Machine,13,0.027329274486320942
+held_out_site|roc_auc|Random Forest|Support Vector Machine,14,0.033609405340315424
+held_out_site|roc_auc|Random Forest|Support Vector Machine,15,0.03419480478935122

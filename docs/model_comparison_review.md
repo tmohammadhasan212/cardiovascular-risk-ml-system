@@ -4,6 +4,11 @@
 benchmark. Equal optimization adequacy, equal CPU effort or globally best
 algorithm performance is not established.** The active model is preserved.
 
+The later [weakness-4 statistical review](statistical_review.md) adds conditional
+intervals and assumption-dependent paired tests to these saved results. The
+point estimates and descriptive limits of this parent comparison are preserved;
+new statistics do not create fresh independent validation.
+
 The original problem was comparing untuned model defaults and then tuning only
 the winning family. The multicenter pipeline already replaced this with tuning
 all seven families on shared folds. This review audits those controls and adds

@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "tests_passed": 166,
+  "source_records": 734,
+  "resamples_reproduced": 2000,
+  "entire_bootstrap_metric_cube_reproduced": true,
+  "conditional_metric_intervals": 144,
+  "conditional_pair_intervals": 378,
+  "paired_tests_independently_verified": 84,
+  "holm_family_size": 84,
+  "center_units_per_test": 4,
+  "complete_rerun_reproduced": true,
+  "models_fit": 0,
+  "holdout_scored": false,
+  "external_scored": false,
+  "protected_paths_unchanged_from_git": true,
+  "validation_source_sha256": "32c29e6e133e5944af94629b80923ec414263232708b434beb5d42a9c8af9b26",
+  "summary": {
+    "source_records": 734,
+    "resamples": 2000,
+    "metric_intervals": 144,
+    "paired_conditional_intervals": 378,
+    "paired_tests": 84,
+    "site_holm_rejections": 0,
+    "source_holm_rejections": 6
+  }
+}

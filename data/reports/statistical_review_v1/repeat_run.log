@@ -1,0 +1,12 @@
+  paired case resampling completed: held_out_site
+  paired case resampling completed: stratified_split
+{
+  "source_records": 734,
+  "resamples": 2000,
+  "metric_intervals": 144,
+  "paired_conditional_intervals": 378,
+  "paired_tests": 84,
+  "site_holm_rejections": 0,
+  "source_holm_rejections": 6
+}
+PASS: complete statistical rerun reproduced all weights, metric draws, effect estimates, intervals and adjusted tests exactly; archive byte timestamps are not compared.

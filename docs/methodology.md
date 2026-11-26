@@ -81,8 +81,19 @@ secondary. The mean of per-fold AUCs need not equal pooled OOF AUC.
 Folds and repeats share records and training observations. SD/range are sensitivity
 descriptions, not confidence intervals or significance tests. No best seed is
 chosen, no repeated row is counted as a new patient, and no standard-error claim
-is made by dividing fold SD by the square root of the fold count. Formal
-comparisons and statistically justified interval estimates remain separate work.
+is made by dividing fold SD by the square root of the fold count.
+
+The [weakness-4 statistical layer](statistical_review.md) now adds 2,000 shared
+record-weight resamples, nominal conditional case-resampling intervals and all
+paired effects. It also reports approximate Nadeau–Bengio corrected source-fold
+tests/intervals and four-center sign-flip sensitivity, with a single Holm family
+covering 84 comparisons. These methods have different uncertainty scopes:
+fixed-prediction percentiles omit refitting/site-sampling variance; corrected-t
+intervals need working assumptions; four centers cannot reach two-sided p<0.05
+with the 16-pattern sign-flip test. Shared training can violate sign assumptions.
+Holm does not repair invalid input p-values, and pointwise intervals are not
+simultaneous confidence bounds. Unconditional pipeline/new-center coverage and
+fresh representative validation remain unestablished.
 
 Stratified and site designs have different training sizes, prevalence/composition
 and generalization targets; their gap cannot be attributed solely to site shift

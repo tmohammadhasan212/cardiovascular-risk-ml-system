@@ -91,6 +91,14 @@ and timing limits are explicit. This completes a controlled fixed-grid compariso
 equal CPU effort or equal optimization adequacy is not claimed, and no new
 deployment winner is selected from the outer tables.
 
+The [weakness-4 statistical review](docs/statistical_review.md) analyzes saved
+OOF predictions without refitting: 2,000 paired record resamples, conditional
+metric/effect intervals, approximate overlap-corrected source comparisons and
+four-center sign-flip sensitivity with one Holm family. Six adjusted AUC
+differences concern the decision-tree procedure in the mixed-source design;
+none establish a new-center winner. Conditional intervals are not unconditional
+pipeline confidence bounds, and the active model remains unchanged.
+
 ## 1. Project Overview & Research Motivation
 
 Cardiovascular diseases (CVDs) remain the leading cause of mortality worldwide. Early detection of clinical risk factors provides opportunities for preventive care. However, deploying machine learning in healthcare domains presents twin challenges: **predictive reliability** and **model explainability**.

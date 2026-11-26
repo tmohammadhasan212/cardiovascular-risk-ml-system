@@ -1,0 +1,169 @@
+test_id,site,seed_averaged_delta
+held_out_site|balanced_accuracy|AdaBoost|Decision Tree,cleveland,0.07273025237627029
+held_out_site|balanced_accuracy|AdaBoost|Decision Tree,hungarian,0.1859195402298851
+held_out_site|balanced_accuracy|AdaBoost|Decision Tree,switzerland,-0.10795454545454519
+held_out_site|balanced_accuracy|AdaBoost|Decision Tree,va,0.04555785123966938
+held_out_site|balanced_accuracy|AdaBoost|Gradient Boosting,cleveland,0.019534578826614246
+held_out_site|balanced_accuracy|AdaBoost|Gradient Boosting,hungarian,0.07368637110016418
+held_out_site|balanced_accuracy|AdaBoost|Gradient Boosting,switzerland,-0.022727272727272596
+held_out_site|balanced_accuracy|AdaBoost|Gradient Boosting,va,0.0501033057851239
+held_out_site|balanced_accuracy|AdaBoost|K-Nearest Neighbors,cleveland,0.01799410029498527
+held_out_site|balanced_accuracy|AdaBoost|K-Nearest Neighbors,hungarian,0.018513957307060736
+held_out_site|balanced_accuracy|AdaBoost|K-Nearest Neighbors,switzerland,-0.0625
+held_out_site|balanced_accuracy|AdaBoost|K-Nearest Neighbors,va,0.0
+held_out_site|balanced_accuracy|AdaBoost|Logistic Regression,cleveland,0.011307767944936042
+held_out_site|balanced_accuracy|AdaBoost|Logistic Regression,hungarian,0.0451559934318555
+held_out_site|balanced_accuracy|AdaBoost|Logistic Regression,switzerland,-0.0625
+held_out_site|balanced_accuracy|AdaBoost|Logistic Regression,va,0.02520661157024795
+held_out_site|balanced_accuracy|AdaBoost|Random Forest,cleveland,0.00664263083142147
+held_out_site|balanced_accuracy|AdaBoost|Random Forest,hungarian,0.03888888888888897
+held_out_site|balanced_accuracy|AdaBoost|Random Forest,switzerland,-0.02651515151515138
+held_out_site|balanced_accuracy|AdaBoost|Random Forest,va,0.03894628099173547
+held_out_site|balanced_accuracy|AdaBoost|Support Vector Machine,cleveland,0.047099311701081614
+held_out_site|balanced_accuracy|AdaBoost|Support Vector Machine,hungarian,0.020073891625615903
+held_out_site|balanced_accuracy|AdaBoost|Support Vector Machine,switzerland,-0.0852272727272726
+held_out_site|balanced_accuracy|AdaBoost|Support Vector Machine,va,0.07933884297520655
+held_out_site|balanced_accuracy|Decision Tree|Gradient Boosting,cleveland,-0.05319567354965604
+held_out_site|balanced_accuracy|Decision Tree|Gradient Boosting,hungarian,-0.11223316912972092
+held_out_site|balanced_accuracy|Decision Tree|Gradient Boosting,switzerland,0.0852272727272726
+held_out_site|balanced_accuracy|Decision Tree|Gradient Boosting,va,0.004545454545454519
+held_out_site|balanced_accuracy|Decision Tree|K-Nearest Neighbors,cleveland,-0.05473615208128502
+held_out_site|balanced_accuracy|Decision Tree|K-Nearest Neighbors,hungarian,-0.16740558292282437
+held_out_site|balanced_accuracy|Decision Tree|K-Nearest Neighbors,switzerland,0.04545454545454519
+held_out_site|balanced_accuracy|Decision Tree|K-Nearest Neighbors,va,-0.04555785123966938
+held_out_site|balanced_accuracy|Decision Tree|Logistic Regression,cleveland,-0.061422484431334246
+held_out_site|balanced_accuracy|Decision Tree|Logistic Regression,hungarian,-0.1407635467980296
+held_out_site|balanced_accuracy|Decision Tree|Logistic Regression,switzerland,0.04545454545454519
+held_out_site|balanced_accuracy|Decision Tree|Logistic Regression,va,-0.020351239669421428
+held_out_site|balanced_accuracy|Decision Tree|Random Forest,cleveland,-0.06608762154484882
+held_out_site|balanced_accuracy|Decision Tree|Random Forest,hungarian,-0.14703065134099613
+held_out_site|balanced_accuracy|Decision Tree|Random Forest,switzerland,0.08143939393939381
+held_out_site|balanced_accuracy|Decision Tree|Random Forest,va,-0.006611570247933907
+held_out_site|balanced_accuracy|Decision Tree|Support Vector Machine,cleveland,-0.025630940675188674
+held_out_site|balanced_accuracy|Decision Tree|Support Vector Machine,hungarian,-0.1658456486042692
+held_out_site|balanced_accuracy|Decision Tree|Support Vector Machine,switzerland,0.022727272727272596
+held_out_site|balanced_accuracy|Decision Tree|Support Vector Machine,va,0.03378099173553717
+held_out_site|balanced_accuracy|Gradient Boosting|K-Nearest Neighbors,cleveland,-0.0015404785316289749
+held_out_site|balanced_accuracy|Gradient Boosting|K-Nearest Neighbors,hungarian,-0.05517241379310345
+held_out_site|balanced_accuracy|Gradient Boosting|K-Nearest Neighbors,switzerland,-0.039772727272727404
+held_out_site|balanced_accuracy|Gradient Boosting|K-Nearest Neighbors,va,-0.0501033057851239
+held_out_site|balanced_accuracy|Gradient Boosting|Logistic Regression,cleveland,-0.008226810881678204
+held_out_site|balanced_accuracy|Gradient Boosting|Logistic Regression,hungarian,-0.028530377668308682
+held_out_site|balanced_accuracy|Gradient Boosting|Logistic Regression,switzerland,-0.039772727272727404
+held_out_site|balanced_accuracy|Gradient Boosting|Logistic Regression,va,-0.024896694214875947
+held_out_site|balanced_accuracy|Gradient Boosting|Random Forest,cleveland,-0.012891947995192776
+held_out_site|balanced_accuracy|Gradient Boosting|Random Forest,hungarian,-0.03479748221127521
+held_out_site|balanced_accuracy|Gradient Boosting|Random Forest,switzerland,-0.0037878787878787845
+held_out_site|balanced_accuracy|Gradient Boosting|Random Forest,va,-0.011157024793388426
+held_out_site|balanced_accuracy|Gradient Boosting|Support Vector Machine,cleveland,0.027564732874467368
+held_out_site|balanced_accuracy|Gradient Boosting|Support Vector Machine,hungarian,-0.05361247947454828
+held_out_site|balanced_accuracy|Gradient Boosting|Support Vector Machine,switzerland,-0.0625
+held_out_site|balanced_accuracy|Gradient Boosting|Support Vector Machine,va,0.02923553719008265
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Logistic Regression,cleveland,-0.006686332350049229
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Logistic Regression,hungarian,0.026642036124794766
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Logistic Regression,switzerland,0.0
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Logistic Regression,va,0.02520661157024795
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Random Forest,cleveland,-0.011351469463563801
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Random Forest,hungarian,0.020374931581828237
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Random Forest,switzerland,0.03598484848484862
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Random Forest,va,0.03894628099173547
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Support Vector Machine,cleveland,0.029105211406096343
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Support Vector Machine,hungarian,0.0015599343185551673
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Support Vector Machine,switzerland,-0.022727272727272596
+held_out_site|balanced_accuracy|K-Nearest Neighbors|Support Vector Machine,va,0.07933884297520655
+held_out_site|balanced_accuracy|Logistic Regression|Random Forest,cleveland,-0.0046651371135145725
+held_out_site|balanced_accuracy|Logistic Regression|Random Forest,hungarian,-0.006267104542966528
+held_out_site|balanced_accuracy|Logistic Regression|Random Forest,switzerland,0.03598484848484862
+held_out_site|balanced_accuracy|Logistic Regression|Random Forest,va,0.013739669421487521
+held_out_site|balanced_accuracy|Logistic Regression|Support Vector Machine,cleveland,0.03579154375614557
+held_out_site|balanced_accuracy|Logistic Regression|Support Vector Machine,hungarian,-0.0250821018062396
+held_out_site|balanced_accuracy|Logistic Regression|Support Vector Machine,switzerland,-0.022727272727272596
+held_out_site|balanced_accuracy|Logistic Regression|Support Vector Machine,va,0.0541322314049586
+held_out_site|balanced_accuracy|Random Forest|Support Vector Machine,cleveland,0.040456680869660144
+held_out_site|balanced_accuracy|Random Forest|Support Vector Machine,hungarian,-0.01881499726327307
+held_out_site|balanced_accuracy|Random Forest|Support Vector Machine,switzerland,-0.058712121212121215
+held_out_site|balanced_accuracy|Random Forest|Support Vector Machine,va,0.040392561983471076
+held_out_site|roc_auc|AdaBoost|Decision Tree,cleveland,0.03733202228777466
+held_out_site|roc_auc|AdaBoost|Decision Tree,hungarian,0.038998357963875296
+held_out_site|roc_auc|AdaBoost|Decision Tree,switzerland,0.01846590909090917
+held_out_site|roc_auc|AdaBoost|Decision Tree,va,0.05826446280991737
+held_out_site|roc_auc|AdaBoost|Gradient Boosting,cleveland,-0.040740740740740744
+held_out_site|roc_auc|AdaBoost|Gradient Boosting,hungarian,-0.012397372742200319
+held_out_site|roc_auc|AdaBoost|Gradient Boosting,switzerland,-0.012784090909090828
+held_out_site|roc_auc|AdaBoost|Gradient Boosting,va,0.012741046831955871
+held_out_site|roc_auc|AdaBoost|K-Nearest Neighbors,cleveland,-0.0321206161914126
+held_out_site|roc_auc|AdaBoost|K-Nearest Neighbors,hungarian,-0.035796387520525386
+held_out_site|roc_auc|AdaBoost|K-Nearest Neighbors,switzerland,0.01278409090909094
+held_out_site|roc_auc|AdaBoost|K-Nearest Neighbors,va,0.013119834710743739
+held_out_site|roc_auc|AdaBoost|Logistic Regression,cleveland,-0.030973451327433565
+held_out_site|roc_auc|AdaBoost|Logistic Regression,hungarian,-0.05533661740558282
+held_out_site|roc_auc|AdaBoost|Logistic Regression,switzerland,0.02130681818181812
+held_out_site|roc_auc|AdaBoost|Logistic Regression,va,0.005888429752066049
+held_out_site|roc_auc|AdaBoost|Random Forest,cleveland,-0.04631268436578173
+held_out_site|roc_auc|AdaBoost|Random Forest,hungarian,-0.05077996715927746
+held_out_site|roc_auc|AdaBoost|Random Forest,switzerland,-0.027935606060605966
+held_out_site|roc_auc|AdaBoost|Random Forest,va,0.011535812672176293
+held_out_site|roc_auc|AdaBoost|Support Vector Machine,cleveland,0.05787173604282758
+held_out_site|roc_auc|AdaBoost|Support Vector Machine,hungarian,-0.03308702791461404
+held_out_site|roc_auc|AdaBoost|Support Vector Machine,switzerland,-0.014204545454545414
+held_out_site|roc_auc|AdaBoost|Support Vector Machine,va,0.012706611570247883
+held_out_site|roc_auc|Decision Tree|Gradient Boosting,cleveland,-0.0780727630285154
+held_out_site|roc_auc|Decision Tree|Gradient Boosting,hungarian,-0.051395730706075615
+held_out_site|roc_auc|Decision Tree|Gradient Boosting,switzerland,-0.03125
+held_out_site|roc_auc|Decision Tree|Gradient Boosting,va,-0.0455234159779615
+held_out_site|roc_auc|Decision Tree|K-Nearest Neighbors,cleveland,-0.06945263847918726
+held_out_site|roc_auc|Decision Tree|K-Nearest Neighbors,hungarian,-0.07479474548440068
+held_out_site|roc_auc|Decision Tree|K-Nearest Neighbors,switzerland,-0.005681818181818232
+held_out_site|roc_auc|Decision Tree|K-Nearest Neighbors,va,-0.045144628099173634
+held_out_site|roc_auc|Decision Tree|Logistic Regression,cleveland,-0.06830547361520822
+held_out_site|roc_auc|Decision Tree|Logistic Regression,hungarian,-0.09433497536945812
+held_out_site|roc_auc|Decision Tree|Logistic Regression,switzerland,0.0028409090909089496
+held_out_site|roc_auc|Decision Tree|Logistic Regression,va,-0.05237603305785132
+held_out_site|roc_auc|Decision Tree|Random Forest,cleveland,-0.08364470665355639
+held_out_site|roc_auc|Decision Tree|Random Forest,hungarian,-0.08977832512315276
+held_out_site|roc_auc|Decision Tree|Random Forest,switzerland,-0.04640151515151514
+held_out_site|roc_auc|Decision Tree|Random Forest,va,-0.04672865013774108
+held_out_site|roc_auc|Decision Tree|Support Vector Machine,cleveland,0.020539713755052924
+held_out_site|roc_auc|Decision Tree|Support Vector Machine,hungarian,-0.07208538587848934
+held_out_site|roc_auc|Decision Tree|Support Vector Machine,switzerland,-0.032670454545454586
+held_out_site|roc_auc|Decision Tree|Support Vector Machine,va,-0.04555785123966949
+held_out_site|roc_auc|Gradient Boosting|K-Nearest Neighbors,cleveland,0.008620124549328145
+held_out_site|roc_auc|Gradient Boosting|K-Nearest Neighbors,hungarian,-0.023399014778325067
+held_out_site|roc_auc|Gradient Boosting|K-Nearest Neighbors,switzerland,0.025568181818181768
+held_out_site|roc_auc|Gradient Boosting|K-Nearest Neighbors,va,0.00037878787878786735
+held_out_site|roc_auc|Gradient Boosting|Logistic Regression,cleveland,0.009767289413307179
+held_out_site|roc_auc|Gradient Boosting|Logistic Regression,hungarian,-0.0429392446633825
+held_out_site|roc_auc|Gradient Boosting|Logistic Regression,switzerland,0.03409090909090895
+held_out_site|roc_auc|Gradient Boosting|Logistic Regression,va,-0.006852617079889822
+held_out_site|roc_auc|Gradient Boosting|Random Forest,cleveland,-0.005571943625040987
+held_out_site|roc_auc|Gradient Boosting|Random Forest,hungarian,-0.03838259441707714
+held_out_site|roc_auc|Gradient Boosting|Random Forest,switzerland,-0.015151515151515138
+held_out_site|roc_auc|Gradient Boosting|Random Forest,va,-0.001205234159779578
+held_out_site|roc_auc|Gradient Boosting|Support Vector Machine,cleveland,0.09861247678356833
+held_out_site|roc_auc|Gradient Boosting|Support Vector Machine,hungarian,-0.020689655172413723
+held_out_site|roc_auc|Gradient Boosting|Support Vector Machine,switzerland,-0.0014204545454545858
+held_out_site|roc_auc|Gradient Boosting|Support Vector Machine,va,-3.443526170798794e-05
+held_out_site|roc_auc|K-Nearest Neighbors|Logistic Regression,cleveland,0.0011471648639790333
+held_out_site|roc_auc|K-Nearest Neighbors|Logistic Regression,hungarian,-0.019540229885057436
+held_out_site|roc_auc|K-Nearest Neighbors|Logistic Regression,switzerland,0.008522727272727182
+held_out_site|roc_auc|K-Nearest Neighbors|Logistic Regression,va,-0.00723140495867769
+held_out_site|roc_auc|K-Nearest Neighbors|Random Forest,cleveland,-0.014192068174369132
+held_out_site|roc_auc|K-Nearest Neighbors|Random Forest,hungarian,-0.014983579638752076
+held_out_site|roc_auc|K-Nearest Neighbors|Random Forest,switzerland,-0.040719696969696906
+held_out_site|roc_auc|K-Nearest Neighbors|Random Forest,va,-0.0015840220385674453
+held_out_site|roc_auc|K-Nearest Neighbors|Support Vector Machine,cleveland,0.08999235223424018
+held_out_site|roc_auc|K-Nearest Neighbors|Support Vector Machine,hungarian,0.0027093596059113434
+held_out_site|roc_auc|K-Nearest Neighbors|Support Vector Machine,switzerland,-0.026988636363636354
+held_out_site|roc_auc|K-Nearest Neighbors|Support Vector Machine,va,-0.0004132231404958553
+held_out_site|roc_auc|Logistic Regression|Random Forest,cleveland,-0.015339233038348166
+held_out_site|roc_auc|Logistic Regression|Random Forest,hungarian,0.00455665024630536
+held_out_site|roc_auc|Logistic Regression|Random Forest,switzerland,-0.04924242424242409
+held_out_site|roc_auc|Logistic Regression|Random Forest,va,0.005647382920110244
+held_out_site|roc_auc|Logistic Regression|Support Vector Machine,cleveland,0.08884518737026115
+held_out_site|roc_auc|Logistic Regression|Support Vector Machine,hungarian,0.02224958949096878
+held_out_site|roc_auc|Logistic Regression|Support Vector Machine,switzerland,-0.035511363636363535
+held_out_site|roc_auc|Logistic Regression|Support Vector Machine,va,0.006818181818181834
+held_out_site|roc_auc|Random Forest|Support Vector Machine,cleveland,0.10418442040860931
+held_out_site|roc_auc|Random Forest|Support Vector Machine,hungarian,0.01769293924466342
+held_out_site|roc_auc|Random Forest|Support Vector Machine,switzerland,0.013731060606060552
+held_out_site|roc_auc|Random Forest|Support Vector Machine,va,0.00117079889807159
