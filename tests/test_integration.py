@@ -3,7 +3,8 @@
 import pytest
 
 
-def test_full_clinical_lifecycle(client):
+def test_full_clinical_lifecycle(operator_client):
+    client = operator_client
     """Verify complete end-to-end user journey across all system components."""
     # 1. Healthcheck
     health = client.get("/health")
@@ -35,7 +36,7 @@ def test_full_clinical_lifecycle(client):
         "ca": 0,
         "thal": 3,
     }
-    low_res = client.post("/api/v1/predict", json=low_risk_patient)
+    low_res = client.post("/api/v1/predict?persist=true", json=low_risk_patient)
     assert low_res.status_code == 200
     low_data = low_res.json()
     assert low_data["prediction"] == 0
@@ -61,7 +62,7 @@ def test_full_clinical_lifecycle(client):
         "ca": 2,
         "thal": 7,
     }
-    high_res = client.post("/api/v1/predict", json=high_risk_patient)
+    high_res = client.post("/api/v1/predict?persist=true", json=high_risk_patient)
     assert high_res.status_code == 200
     high_data = high_res.json()
     assert high_data["prediction"] == 1

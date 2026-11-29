@@ -1,3 +1,5 @@
+let historyAccessKey = "";
+
 /**
  * Client application for the heart-disease classification research demo.
  * Coordinates UI tabs, prediction requests, SHAP visualizations, history, and analytics.
@@ -120,13 +122,16 @@ async function submitPrediction() {
   errorBox.hidden = true;
   document.getElementById("prediction-result-card").style.display = "none";
   try {
-    const response = await fetch("/api/v1/predict", {
+    const save = document.getElementById("save-prediction")?.checked ?? false;
+    if (save && !historyAccessKey) throw new Error("Unlock private history before saving.");
+    const response = await fetch(save ? "/api/v1/predict?persist=true" : "/api/v1/predict", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...(save ? historyHeaders() : {}) },
       body: JSON.stringify(payload),
     });
 
     if (!response.ok) {
+      if (response.status === 401 || response.status === 403) lockHistory();
       const err = await response.json();
       throw new Error(Array.isArray(err.detail) ? err.detail.map(e => `${e.loc.at(-1)}: ${e.msg}`).join("; ") : err.detail || "Prediction request failed.");
     }
@@ -248,35 +253,100 @@ function getFeatureDisplayName(name) {
 }
 
 // ================= History Tab =================
-function initHistoryTab() {
-  const riskFilter = document.getElementById("history-risk-filter");
-  const refreshBtn = document.getElementById("btn-refresh-history");
+function historyHeaders() {
+  return { Authorization: `Bearer ${historyAccessKey}` };
+}
 
-  riskFilter.addEventListener("change", () => loadHistory());
-  refreshBtn.addEventListener("click", () => loadHistory());
+function historyError(message) {
+  const error = document.getElementById("history-error");
+  error.textContent = message;
+  error.hidden = false;
+}
+
+function lockHistory() {
+  historyAccessKey = "";
+  document.getElementById("history-private").hidden = true;
+  document.getElementById("history-table-body").replaceChildren();
+  for (const id of ["stat-total-count", "stat-low-risk", "stat-high-risk"]) document.getElementById(id).textContent = "0";
+  document.getElementById("stat-avg-risk").textContent = "0.0 / 100";
+  const form = document.getElementById("history-unlock-form");
+  if (form) {
+    form.hidden = false;
+    document.getElementById("history-access-key").value = "";
+    document.getElementById("history-lock").hidden = true;
+    document.getElementById("history-status").textContent = "Private history is locked. An operator access key is required.";
+  }
+  const save = document.getElementById("save-prediction");
+  if (save) { save.checked = false; save.disabled = true; }
+}
+
+function initHistoryTab() {
+  document.getElementById("history-risk-filter").addEventListener("change", loadHistory);
+  document.getElementById("btn-refresh-history").addEventListener("click", loadHistory);
+  document.getElementById("history-lock")?.addEventListener("click", lockHistory);
+  document.getElementById("history-export").addEventListener("click", exportHistory);
+  document.getElementById("history-unlock-form")?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const input = document.getElementById("history-access-key");
+    historyAccessKey = input.value.trim();
+    input.value = "";
+    const button = document.getElementById("history-unlock");
+    button.disabled = true;
+    try { await loadHistory(); }
+    finally { button.disabled = false; }
+  });
+  window.addEventListener("pagehide", lockHistory);
 }
 
 async function loadHistory() {
+  if (!historyAccessKey || document.getElementById("history-tab").dataset.enabled !== "true") return;
+  const key = historyAccessKey;
   const filter = document.getElementById("history-risk-filter").value;
   let url = "/api/v1/history?limit=100";
-  if (filter) {
-    url += `&score_band=${encodeURIComponent(filter)}`;
-  }
-
+  if (filter) url += `&score_band=${encodeURIComponent(filter)}`;
   try {
-    const [histResp, statsResp] = await Promise.all([
-      fetch(url),
-      fetch("/api/v1/history/stats"),
-    ]);
-
-    const histData = await histResp.json();
-    const statsData = await statsResp.json();
-
+    const responses = await Promise.all([fetch(url, { headers: historyHeaders(), cache: "no-store" }),
+      fetch("/api/v1/history/stats", { headers: historyHeaders(), cache: "no-store" })]);
+    if (key !== historyAccessKey) return;
+    if (responses.some(r => !r.ok)) {
+      const denied = responses.some(r => [401,403].includes(r.status));
+      lockHistory();
+      historyError(denied ? "History could not be unlocked. Check the access key and try again." : "History could not be loaded. Unlock to retry.");
+      return;
+    }
+    const [histData, statsData] = await Promise.all(responses.map(r => r.json()));
+    if (key !== historyAccessKey) return;
+    document.getElementById("history-error").hidden = true;
+    document.getElementById("history-private").hidden = false;
+    document.getElementById("history-unlock-form").hidden = true;
+    document.getElementById("history-lock").hidden = false;
+    document.getElementById("history-status").textContent = "Private history is unlocked for this page. Lock or reload to clear access.";
+    document.getElementById("save-prediction").disabled = false;
     renderHistoryStats(statsData);
     renderHistoryTable(histData.items);
-  } catch (err) {
-    console.error("Failed to load history:", err);
+  } catch (_) {
+    if (key !== historyAccessKey) return;
+    lockHistory();
+    historyError("History could not be loaded. Check the connection and unlock to retry.");
   }
+}
+
+async function exportHistory(event) {
+  event.preventDefault();
+  if (!historyAccessKey) { historyError("Unlock private history before exporting."); return; }
+  const key = historyAccessKey;
+  try {
+    const response = await fetch("/api/v1/history/export/csv", { headers: historyHeaders(), cache: "no-store" });
+    if (key !== historyAccessKey) return;
+    if (!response.ok) { if ([401,403].includes(response.status)) lockHistory(); throw new Error(); }
+    const blob = await response.blob();
+    if (key !== historyAccessKey) return;
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url; link.download = "heart_disease_classifications.csv";
+    document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  } catch (_) { historyError("Export could not be completed. Unlock history and retry."); }
 }
 
 function renderHistoryStats(stats) {
@@ -303,35 +373,35 @@ function renderHistoryTable(records) {
     const band = r.score_band ?? r.risk_tier;
     const badgeClass = ["low", "Low Risk"].includes(band) ? "risk-low" : ["middle", "Moderate Risk"].includes(band) ? "risk-moderate" : ["high", "High Risk"].includes(band) ? "risk-high" : "";
 
-    tr.innerHTML = `
-      <td><strong>#${r.id}</strong></td>
-      <td>${dateFormatted}</td>
-      <td>${r.patient_data.age} y/o (${r.patient_data.sex === 1 ? 'M' : 'F'})</td>
-      <td>${r.patient_data.trestbps} mm Hg / ${r.patient_data.chol} mg/dl</td>
-      <td>${classificationLabel(r)}</td>
-      <td><strong>${formatModelScore(r.model_score ?? r.probability)}</strong></td>
-      <td><span class="risk-badge ${badgeClass}" style="padding:0.15rem 0.6rem; font-size:0.75rem;">${scoreBandLabel(band)}</span></td>
-      <td>
-        <button class="btn-danger-sm" onclick="deleteRecord(${r.id})">Delete</button>
-      </td>
-    `;
-    const modelCell = document.createElement("td");
-    modelCell.textContent = `${r.model_version} / ${r.input_schema_version}`;
-    tr.insertBefore(modelCell, tr.lastElementChild);
+    const values = [`#${r.id}`, dateFormatted,
+      `${r.patient_data.age} y/o (${r.patient_data.sex === 1 ? 'M' : 'F'})`,
+      `${r.patient_data.trestbps} mm Hg / ${r.patient_data.chol} mg/dl`,
+      classificationLabel(r), formatModelScore(r.model_score ?? r.probability),
+      scoreBandLabel(band), `${r.model_version} / ${r.input_schema_version}`];
+    values.forEach((value, index) => {
+      const td = document.createElement("td");
+      td.textContent = value;
+      if (index === 6) { const badge = document.createElement("span"); badge.className = `risk-badge ${badgeClass}`; badge.textContent = value; td.replaceChildren(badge); }
+      tr.appendChild(td);
+    });
+    const actions = document.createElement("td");
+    const remove = document.createElement("button");
+    remove.type = "button"; remove.className = "btn-danger-sm"; remove.textContent = "Delete";
+    remove.addEventListener("click", () => deleteRecord(r.id));
+    actions.appendChild(remove); tr.appendChild(actions);
     tbody.appendChild(tr);
   });
 }
 
 async function deleteRecord(id) {
-  if (!confirm(`Delete assessment record #${id}?`)) return;
+  if (!historyAccessKey || !confirm(`Delete stored record #${id}? This cannot be undone.`)) return;
+  const key = historyAccessKey;
   try {
-    const res = await fetch(`/api/v1/history/${id}`, { method: "DELETE" });
-    if (res.ok) {
-      loadHistory();
-    }
-  } catch (err) {
-    alert("Delete failed: " + err.message);
-  }
+    const response = await fetch(`/api/v1/history/${encodeURIComponent(id)}`, { method: "DELETE", headers: historyHeaders() });
+    if (key !== historyAccessKey) return;
+    if (!response.ok) { if ([401,403].includes(response.status)) lockHistory(); throw new Error(); }
+    await loadHistory();
+  } catch (_) { historyError("Delete could not be completed. Unlock history and retry."); }
 }
 
 // ================= Analytics Tab =================

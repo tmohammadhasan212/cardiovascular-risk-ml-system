@@ -5,19 +5,26 @@ services:
       dockerfile: Dockerfile
     container_name: cardio_ml_app
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     environment:
-      - APP_NAME=Cardiovascular Risk ML System
-      - APP_ENV=production
-      - DATABASE_URL=sqlite:///./cardio_risk.db
-      - MODEL_PATH=models/deployed/multicenter-app-1/model.joblib
-      - METADATA_PATH=models/deployed/multicenter-app-1/metadata.json
+      APP_NAME: Explainable Heart Disease Classification
+      APP_ENV: production
+      DEBUG: "false"
+      HISTORY_ENABLED: ${HISTORY_ENABLED:-false}
+      HISTORY_API_KEY: ${HISTORY_API_KEY:-}
+      DATABASE_URL: sqlite:////app/private/history.db
+      CORS_ORIGINS: ${CORS_ORIGINS:-[]}
+      MODEL_PATH: models/deployed/multicenter-app-1/model.joblib
+      METADATA_PATH: models/deployed/multicenter-app-1/metadata.json
     volumes:
-      - ./data:/app/data
-      - ./models:/app/models
+      - ./models/deployed:/app/models/deployed:ro
+      - private_history:/app/private
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
       interval: 30s
       timeout: 5s
       retries: 3
+
+volumes:
+  private_history:

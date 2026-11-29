@@ -189,5 +189,5 @@ class HealthResponseSchema(BaseModel):
 
     status: str
     model_loaded: bool
-    database_connected: bool
+    database_connected: Optional[bool]
     version: str

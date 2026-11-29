@@ -10,6 +10,15 @@
 
 ---
 
+## Private history and demo defaults
+
+Application 2.2.0 does not save submissions by default. Use synthetic examples.
+Private history requires explicit server configuration and operator authorization;
+each save additionally requires `persist=true` or the unlocked dashboard's save
+checkbox. Existing history is preserved and inaccessible while disabled.
+See [security/privacy setup and limits](docs/security_privacy.md). The interface
+and scientific model outputs keep the same13-input research contract.
+
 ## Multi-center research extension (Phase 1)
 
 The original application and its Cleveland model artifacts are retained. A separate
@@ -177,7 +186,7 @@ The original Word thesis/builder remain [explicitly historical](thesis/README.md
 - **Data-Intensive Web Backend**:
   - FastAPI REST API with Pydantic v2 validation.
   - SQLAlchemy ORM with dual-database support: zero-configuration **SQLite** for instant local development and **PostgreSQL** for containerized deployments.
-  - Prediction history tracking, filtering, deletion, and CSV export.
+  - Opt-in operator-protected history, filtering, deletion and authenticated CSV export.
 - **Interactive Web Interface**: Clean single-page application with clinical form presets, separate native class and model-score gauge, SHAP attribution visualizations, prediction history, and scientific analytics dashboard.
 
 ---
@@ -352,13 +361,13 @@ Open your browser at:
 
 ## 6. Running with Docker Compose
 
-To run the application with PostgreSQL:
+To run the local research demo with SQLite and an optional private-history volume:
 
 ```bash
 docker compose up --build
 ```
 
-Access the service at [http://localhost:8000](http://localhost:8000).
+Access the service at [http://localhost:8000](http://localhost:8000). Compose binds the host port to loopback and disables storage by default; see the [private-history guide](docs/security_privacy.md).
 
 ---
 

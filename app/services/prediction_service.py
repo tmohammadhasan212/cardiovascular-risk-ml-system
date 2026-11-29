@@ -19,7 +19,7 @@ class PredictionService:
         self,
         db: Session,
         patient_input: PatientInputSchema,
-        persist: bool = True,
+        persist: bool = False,
     ) -> Dict[str, Any]:
         """Run patient prediction, compute SHAP attributions, and persist record."""
         patient_dict = patient_input.to_features_dict()
@@ -48,14 +48,24 @@ class PredictionService:
         self,
         db: Session,
         patients: List[PatientInputSchema],
-        persist: bool = True,
+        persist: bool = False,
     ) -> List[Dict[str, Any]]:
         """Run batch inference for multiple patient records."""
-        results = []
-        for patient in patients:
-            res = self.process_patient_prediction(db=db, patient_input=patient, persist=persist)
-            results.append(res)
+        results = [self.process_patient_prediction(db, patient, persist=False) for patient in patients]
+        if persist:
+            try:
+                records = [PredictionRepository.create_prediction(
+                    db, patient.to_features_dict(), result, commit=False
+                ) for patient, result in zip(patients, results)]
+                db.commit()
+                for record, result in zip(records, results):
+                    result["id"] = record.id
+                    result["created_at"] = record.created_at.isoformat() if record.created_at else None
+            except Exception:
+                db.rollback()
+                raise
         return results
+
 
 
 prediction_service = PredictionService()

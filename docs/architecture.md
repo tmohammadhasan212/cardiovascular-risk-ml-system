@@ -71,3 +71,12 @@ See [methodology](methodology.md) and [release migration](application_migration.
 Tests use isolated databases. The task-definition validator checks three
 synthetic examples and preserved artifact hashes without scoring research
 holdouts or changing the user's history. Prior reports remain frozen evidence.
+
+## Privacy boundary (application 2.2.0)
+
+Inference is public and non-persistent by default. Router-level authorization
+protects every history operation and explicit persistence. Private-mode startup
+requires a server key; history is one operator workspace. Batch saves use one
+transaction. The browser keeps access in page memory and clears private history
+on lock/reload. Default demo mode never initializes or queries history tables.
+See [security/privacy architecture and operational limits](security_privacy.md).

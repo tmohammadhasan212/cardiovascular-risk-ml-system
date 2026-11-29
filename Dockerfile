@@ -18,11 +18,18 @@ COPY requirements-phase1.lock.txt .
 RUN pip install --no-cache-dir --upgrade pip && \
     pip install --no-cache-dir -r requirements-phase1.lock.txt
 
-# Copy project files
-COPY . .
+# Copy only serving code and deployed research artifacts, never workspace history.
+COPY app ./app
+COPY src ./src
+COPY models/deployed ./models/deployed
 
 # Preload font cache and verify setup
 RUN python -c "import sklearn, shap, fastapi, sqlalchemy; print('Container dependencies verified.')"
+
+# Serve without root privileges; private history has its own writable directory.
+RUN useradd --system --uid 10001 --create-home cardio && \
+    mkdir -p /app/private && chown cardio:cardio /app/private && chmod 700 /app/private
+USER cardio
 
 # Expose API port
 EXPOSE 8000

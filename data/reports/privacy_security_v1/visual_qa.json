@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "inspection_rounds": 2,
+  "surfaces": [
+    "desktop 1280x900",
+    "mobile 390x844"
+  ],
+  "database_scope": "Temporary synthetic databases outside the repository",
+  "checks": [
+    "Default demonstration computes a result with private history disabled",
+    "Wrong operator key rejected",
+    "Authorized operator unlocks empty history",
+    "Explicitly selecting save stores one synthetic Sample A result",
+    "Lock clears visible rows, input credential and save selection",
+    "Reload returns history to locked state",
+    "New access controls reach 44px minimum height",
+    "Viewport restored after checks"
+  ],
+  "browser_delete_clicked": false,
+  "csv_download_browser_tested": false,
+  "delete_and_csv_authorization": "Covered by API tests",
+  "real_credentials_used": false,
+  "screenshots_saved": false
+}

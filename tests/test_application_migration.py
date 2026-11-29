@@ -29,7 +29,9 @@ def payload():
 def test_legacy_and_invalid_inputs_are_rejected(client, payload, field, value):
     payload[field] = value
     assert client.post("/api/v1/predict", json=payload).status_code == 422
-    assert client.get("/api/v1/history").json()["total"] == 0
+    assert client.get("/api/v1/history").status_code == 403
+    with TestingSessionLocal() as db:
+        assert PredictionRepository.get_total_count(db) == 0
 
 
 def test_explicit_schema_version_is_required_even_for_overlapping_codes(client, payload):
@@ -37,8 +39,9 @@ def test_explicit_schema_version_is_required_even_for_overlapping_codes(client, 
     assert client.post("/api/v1/predict", json=payload).status_code == 422
 
 
-def test_active_prediction_and_probability_space_shap_match_saved_model(client, payload):
-    response = client.post("/api/v1/predict", json=payload)
+def test_active_prediction_and_probability_space_shap_match_saved_model(operator_client, payload):
+    client = operator_client
+    response = client.post("/api/v1/predict?persist=true", json=payload)
     assert response.status_code == 200
     result = response.json()
     engine = get_prediction_engine()
@@ -103,17 +106,18 @@ def test_explanation_failure_is_explicit_without_fake_attributions(client, paylo
     assert result["explanation_status"] == "unavailable"
     assert result["feature_attributions"] == []
     assert result["explanation_base_value"] is None
-    assert result["id"] is not None
+    assert result["id"] is None
 
 
-def test_legacy_history_is_preserved_and_exports_encoding_version(client, payload):
+def test_legacy_history_is_preserved_and_exports_encoding_version(operator_client, payload):
+    client = operator_client
     old = {k: v for k, v in payload.items() if k != "input_schema_version"}
     old.update(cp=0, slope=0, thal=1)
     with TestingSessionLocal() as db:
         legacy = PredictionRepository.create_prediction(db, old, {
             "prediction": 0, "probability": .2, "risk_tier": "Low Risk", "model_version": "1.0.0"})
         legacy_id = legacy.id
-    assert client.post("/api/v1/predict", json=payload).status_code == 200
+    assert client.post("/api/v1/predict?persist=true", json=payload).status_code == 200
     legacy = client.get(f"/api/v1/history/{legacy_id}").json()
     assert legacy["patient_data"]["cp"] == 0 and legacy["patient_data"]["thal"] == 1
     assert legacy["input_schema_version"] == "legacy-unverified"

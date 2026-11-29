@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "application_version": "2.2.0",
+  "checks": {
+    "default_demo_history_forbidden": true,
+    "disabled_explicit_save_forbidden": true,
+    "anonymous_history_rejected": true,
+    "key_alone_does_not_save": true,
+    "explicit_authorized_save": true,
+    "authorized_history": true,
+    "anonymous_csv_rejected": true,
+    "authorized_csv": true,
+    "private_response_not_cached": true
+  },
+  "synthetic_numeric_examples_unchanged": [
+    {
+      "prediction": 0,
+      "model_score": 0.2165,
+      "not_stored": true
+    },
+    {
+      "prediction": 1,
+      "model_score": 0.8252,
+      "not_stored": true
+    },
+    {
+      "prediction": 1,
+      "model_score": 0.6925,
+      "not_stored": true
+    }
+  ],
+  "protected_historical_files_unchanged": 469,
+  "user_history_read_or_modified": false,
+  "new_research_holdout_scoring": false,
+  "database_scope": "In-memory validation database only",
+  "docker_compose_configuration": "validated with docker-compose config --quiet",
+  "docker_image_build_run": "not performed; local Docker/Colima daemon unavailable"
+}

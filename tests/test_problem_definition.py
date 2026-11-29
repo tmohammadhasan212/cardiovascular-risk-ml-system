@@ -35,11 +35,12 @@ def test_problem_contract_has_recorded_label_mapping_and_no_future_horizon(clien
     info=client.get('/api/v1/analytics/model-info').json()
     assert info['problem_definition']==data
 
-def test_prediction_aliases_preserve_numeric_baseline_and_score_directions(client):
+def test_prediction_aliases_preserve_numeric_baseline_and_score_directions(operator_client):
+    client=operator_client
     baseline=json.loads(BASELINE.read_text())
     engine=get_prediction_engine()
     for row in baseline['examples']:
-        response=client.post('/api/v1/predict',json={'input_schema_version':'uci-heart-v1',**row['inputs']})
+        response=client.post('/api/v1/predict?persist=true',json={'input_schema_version':'uci-heart-v1',**row['inputs']})
         assert response.status_code==200
         r=response.json()
         assert r['prediction']==row['prediction']
@@ -57,10 +58,11 @@ def test_prediction_aliases_preserve_numeric_baseline_and_score_directions(clien
         assert stored['prediction_label']==r['prediction_label']
         assert engine.metadata['model_version']=='multicenter-app-1'
 
-def test_new_history_filter_and_csv_append_canonical_fields(client):
+def test_new_history_filter_and_csv_append_canonical_fields(operator_client):
+    client=operator_client
     rows=json.loads(BASELINE.read_text())['examples']
     for row in rows[:2]:
-        assert client.post('/api/v1/predict',json={'input_schema_version':'uci-heart-v1',**row['inputs']}).status_code==200
+        assert client.post('/api/v1/predict?persist=true',json={'input_schema_version':'uci-heart-v1',**row['inputs']}).status_code==200
     canonical=client.get('/api/v1/history?score_band=low').json()
     legacy=client.get('/api/v1/history?risk_tier=Low%20Risk').json()
     assert canonical==legacy and canonical['total']==1

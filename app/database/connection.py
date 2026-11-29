@@ -15,6 +15,7 @@ engine = create_engine(
     settings.DATABASE_URL,
     connect_args=connect_args,
     echo=False,
+    hide_parameters=True,
     future=True,
 )
 

@@ -10,7 +10,7 @@ def test_health_endpoint(client):
     data = response.json()
     assert data["status"] == "ok"
     assert data["model_loaded"] is True
-    assert data["database_connected"] is True
+    assert data["database_connected"] is None
 
 
 def test_index_dashboard_view(client):
@@ -50,7 +50,7 @@ def test_predict_patient_valid(client):
     assert data["risk_tier"] in ("Low Risk", "Moderate Risk", "High Risk")
     assert isinstance(data["feature_attributions"], list)
     assert len(data["feature_attributions"]) > 0
-    assert data["id"] is not None
+    assert data["id"] is None
 
 
 def test_predict_patient_invalid_ranges(client):
@@ -122,7 +122,8 @@ def test_batch_prediction(client):
     assert data[0]["probability"] < data[1]["probability"]
 
 
-def test_history_flow_and_export(client):
+def test_history_flow_and_export(operator_client):
+    client = operator_client
     """Verify prediction creation, history pagination, single record lookup, and CSV export."""
     payload = {
         "input_schema_version": "uci-heart-v1",
@@ -141,7 +142,7 @@ def test_history_flow_and_export(client):
         "thal": 3,
     }
 
-    post_resp = client.post("/api/v1/predict", json=payload)
+    post_resp = client.post("/api/v1/predict?persist=true", json=payload)
     assert post_resp.status_code == 200
     record_id = post_resp.json()["id"]
 

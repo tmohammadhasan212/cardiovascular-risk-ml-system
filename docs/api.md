@@ -1,4 +1,4 @@
-# REST API: Explainable Heart Disease Classification (application 2.1.0)
+# REST API: Explainable Heart Disease Classification (application 2.2.0)
 
 The application serves the packaged AdaBoost model `multicenter-app-1`. It was
 selected using the 734-record combined training partition and evaluated on 184
@@ -54,8 +54,8 @@ not imply support for missing values in the application's persistence schema.
 | Method | Endpoint | Purpose |
 | --- | --- | --- |
 | GET | `/health` | Model readiness and application version |
-| POST | `/api/v1/predict` | Prediction, SHAP explanation, and history write |
-| POST | `/api/v1/predict/batch?persist=false` | Sequential array prediction; optional history writes (default true) |
+| POST | `/api/v1/predict` | Public non-persisting prediction; explicit authorized save available |
+| POST | `/api/v1/predict/batch?persist=false` | Sequential array prediction; optional authorized history writes (default false) |
 | GET | `/api/v1/history` | Paginated history (`skip`, `limit`, optional `score_band`; deprecated `risk_tier`) |
 | GET | `/api/v1/history/stats` | Aggregate stored-score statistics across versions |
 | GET | `/api/v1/history/{id}` | Original input values and model/encoding version |
@@ -76,7 +76,7 @@ Responses include `task_id=uci-heart-presence-v1`, `prediction` (0 disease absen
 personal disease probability. Native class is not derived from rounded score.
 The UI displays model score / 100. Responses retain deprecated `probability`
 (rounded uncalibrated model score), `risk_tier`, `model_name`, `model_version`,
-`input_schema_version`, explanation fields, and stored `id`/`created_at`.
+`input_schema_version`, explanation fields, and `id`/`created_at` (null unless explicitly saved).
 
 The legacy field name `risk_tier` retains strings `Low Risk`, `Moderate Risk`,
 `High Risk` for history/filter compatibility. They represent display score bands
@@ -147,3 +147,19 @@ original measurement; this preserves additivity but is not exact raw-group or
 causal Shapley estimation. The existing global-importance endpoint retains the
 release's frozen 32-training-case summary. The new held-out-center research
 panel/permutation results are separate [audit artifacts](explanation_review.md).
+
+## Privacy migration (2.2.0)
+
+Both prediction endpoints now default to `persist=false`. To store a result,
+private history must be explicitly enabled on the server and the caller must
+send `Authorization: Bearer <operator-key>` plus `persist=true`. Merely supplying
+a key never enables storage. Non-stored predictions return null ID/timestamp.
+Every `/api/v1/history` endpoint, including stats, CSV and deletion, requires
+operator authorization; disabled history returns403 and missing/wrong credentials
+return401 when enabled. This is one operator workspace, not per-patient accounts.
+
+Batch size defaults to1–20. Authorized batch saves are atomic. Validation details
+omit raw inputs; server failures omit private diagnostics. CORS defaults off,
+and private responses are not cached. `/health` reports a real database check in
+private mode, null when storage is disabled, and503 for failed readiness.
+See [configuration, compatibility and limits](security_privacy.md).

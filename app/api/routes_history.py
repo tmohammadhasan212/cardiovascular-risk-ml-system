@@ -12,8 +12,9 @@ from app.database.connection import get_db
 from app.database.repository import PredictionRepository
 from app.schemas.prediction import PredictionHistoryResponseSchema
 from src.problem_definition import LEGACY_TIERS
+from app.security import require_history_access
 
-router = APIRouter(prefix="/api/v1/history", tags=["History"])
+router = APIRouter(prefix="/api/v1/history", tags=["History"], dependencies=[Depends(require_history_access)])
 
 
 @router.get(

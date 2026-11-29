@@ -1,0 +1,14 @@
+{
+  "compose_configuration": "passed: docker-compose config --quiet",
+  "image_build": "not performed",
+  "container_runtime": "not tested",
+  "reason": "Local Docker/Colima daemon unavailable",
+  "reviewed_configuration": [
+    "Loopback host port",
+    "Default disabled history",
+    "Dedicated private volume",
+    "Read-only deployed model mount",
+    "Non-root process",
+    "Serving-code-only image copy"
+  ]
+}

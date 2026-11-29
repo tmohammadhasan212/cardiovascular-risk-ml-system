@@ -524,3 +524,7 @@ canvas { max-width: 100%; height: auto; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Hidden private controls must remain hidden regardless of component layout. */
+[hidden] { display: none !important; }
+#history-unlock, #history-lock { min-height: 44px; }

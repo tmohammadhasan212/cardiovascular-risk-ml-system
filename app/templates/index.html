@@ -24,7 +24,7 @@
         <button class="tab-btn active" data-tab="assessment-tab">Classification Demo</button>
         <button class="tab-btn" data-tab="history-tab">Classification History</button>
         <button class="tab-btn" data-tab="analytics-tab">Research & Analytics</button>
-        <a href="/docs" target="_blank" class="tab-btn" style="text-decoration:none;">API Docs ↗</a>
+        <a href="/docs" target="_blank" rel="noopener" class="tab-btn" style="text-decoration:none;">API Docs ↗</a>
       </nav>
     </div>
   </header>
@@ -38,6 +38,7 @@
       </div>
     </div>
 
+    <p id="privacy-summary" class="form-help">Use synthetic research examples. {% if history_enabled %}Results are not saved unless you unlock private history and choose to save.{% else %}Demo mode: entries are processed for this request and are not saved. Private history is disabled.{% endif %}</p>
     <p id="task-summary" class="form-help">{{ problem_definition.short_description }} No future-event horizon is defined.</p>
     <p id="active-model-summary" class="model-context" role="status">Loading active classifier…</p>
     <!-- TAB 1: Assessment Form & Results -->
@@ -56,6 +57,9 @@
 
           <p class="form-help">All 13 recorded measurements are required, including diagnostic-test findings. Unknown measurements cannot be entered as zero. Negative ST depression is supported.</p>
           <form id="patient-form">
+            {% if history_enabled %}
+            <p class="form-help"><label><input type="checkbox" id="save-prediction" disabled> Save this result to private history</label><br>Unlock private history to enable saving. Saving is optional for each request.</p>
+            {% endif %}
             <!-- Section 1: Demographics -->
             <div class="form-section-title">1. Patient Demographics</div>
             <div class="form-row">
@@ -222,7 +226,21 @@
     </section>
 
     <!-- TAB 2: History Tab -->
-    <section id="history-tab" class="tab-panel">
+    <section id="history-tab" class="tab-panel" data-enabled="{{ 'true' if history_enabled else 'false' }}">
+      <p id="history-status" role="status" class="form-help">{% if history_enabled %}Private history is locked. An operator access key is required.{% else %}History is disabled for this demo. New entries are not stored, and existing records are not accessible here.{% endif %}</p>
+      <p id="history-error" class="inline-error" role="alert" hidden></p>
+      {% if history_enabled %}
+      <form id="history-unlock-form" class="form-row">
+        <div class="form-group">
+          <label for="history-access-key">History access key</label>
+          <input type="password" id="history-access-key" class="form-control" autocomplete="off" spellcheck="false" required>
+          <p class="form-help">Kept only in this page's memory until you lock or reload. All stored records belong to this private operator workspace.</p>
+        </div>
+        <button type="submit" class="btn-secondary" id="history-unlock">Unlock history</button>
+      </form>
+      <button type="button" class="btn-secondary" id="history-lock" hidden>Lock history</button>
+      {% endif %}
+      <div id="history-private" hidden>
       <p class="form-help">History preserves recorded values and model versions. Older unverified records are labelled explicitly. Scores across versions are not directly comparable; the mean is a stored-score summary.</p>
       <!-- Summary Cards -->
       <div class="stats-grid">
@@ -258,7 +276,7 @@
             <button id="btn-refresh-history" class="btn-secondary">Refresh</button>
           </div>
           <div>
-            <a href="/api/v1/history/export/csv" class="btn-secondary" style="text-decoration:none; display:inline-block;">Export to CSV 📥</a>
+            <a href="#" id="history-export" class="btn-secondary" style="text-decoration:none; display:inline-block;">Export to CSV 📥</a>
           </div>
         </div>
 
@@ -282,6 +300,7 @@
             </tbody>
           </table>
         </div>
+      </div>
       </div>
     </section>
 
