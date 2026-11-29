@@ -14,7 +14,9 @@
 
 Automated checks are defined in [CI and local quality gates](docs/ci.md): tests,
 research-document consistency, tracked-file secret checks and Docker smoke tests.
-Hosted execution and required merge checks need GitHub activation; see that guide.
+Origin is connected and hosted checks are active on the review branch. The main
+branch requires `CI required`; see that guide and
+[pull request 1](https://github.com/tmohammadhasan212/cardiovascular-risk-ml-system/pull/1).
 
 ## Private history and demo defaults
 

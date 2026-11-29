@@ -99,8 +99,15 @@ def test_all_models_freeze_before_scoring_and_parent_controls_reproduce(case,tmp
         values,frozen,sha,models_sha=review.run_partition(source,validation,f,d,p,tmp_path)
     assert len(seen)==len(values)==8
     assert frozen['selected_by_training_cv']==f['selected_family']
-    assert values[f['selected_family']]==f['evaluations']['selected']
-    assert values[review.DUMMY]==f['evaluations']['dummy']
+    # Frozen results were produced on another BLAS/CPU platform. Keep native
+    # decisions/memberships exact and use the production replay tolerance only
+    # for floating-point outputs (observed x86/arm drift is about 1e-14).
+    for family,stage in [(f['selected_family'],'selected'),(review.DUMMY,'dummy')]:
+        actual,expected=values[family],f['evaluations'][stage]
+        review.check_close(actual,expected)
+        assert [{k:v for k,v in row.items() if k!='probability'} for row in actual['predictions']]==[
+            {k:v for k,v in row.items() if k!='probability'} for row in expected['predictions']]
+        assert actual['metrics']['confusion_matrix']==expected['metrics']['confusion_matrix']
     assert review.digest(tmp_path/'comparison.json')==sha and review.digest(tmp_path/'all_families.joblib')==models_sha
     restored=joblib.load(tmp_path/'all_families.joblib')
     with threadpool_limits(limits=1):

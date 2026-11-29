@@ -68,14 +68,27 @@ and real-scanner behavior. These are test cases, not research sample counts.
 
 ## Hosted activation and merge enforcement
 
-This workspace currently has **no Git remote**. A hosted Actions run cannot
-start until these commits are pushed to the intended GitHub repository. No push,
-GitHub settings change or hosted-run success is claimed by the local validation.
+Origin is now connected to
+[tmohammadhasan212/cardiovascular-risk-ml-system](https://github.com/tmohammadhasan212/cardiovascular-risk-ml-system).
+The reviewed changes are published on `codex/research-integrity-ci` in
+[pull request 1](https://github.com/tmohammadhasan212/cardiovascular-risk-ml-system/pull/1).
+Hosted push and pull-request runs are active; see the
+[Actions results](https://github.com/tmohammadhasan212/cardiovascular-risk-ml-system/actions).
+The workflow reaches the default branch when this PR is merged.
 
-After connecting/pushing and obtaining the first successful run, configure the
-default branch's protection/ruleset to require the **CI required** status check
-from GitHub Actions. Defining a workflow alone does not prevent merging a failed
-pull request. This repository setting remains a separate activation step.
+The `main` branch now requires the **CI required** check from the GitHub Actions
+app (15368), with strict up-to-date checking and administrator enforcement.
+Force pushes and deletion are disabled. No mandatory outside review or auto-merge
+was introduced. This prevents the repository's ordinary merge path from accepting
+failed checks; settings remain editable by the repository administrator.
+
+The first hosted Linux run found an exact-float comparison in a reproduction
+test. The test now uses the existing 1e-12 absolute replay tolerance while keeping
+native decisions, record memberships and confusion counts exact; serialized
+same-platform replay remains exact. No model or scientific output was changed.
+Artifact upload explicitly includes the hidden `.ci-output/` directory, whose
+contents are restricted to generated diagnostics. Later run results remain
+linked from Actions rather than represented as an unchanging local status.
 
 References: [GitHub workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax),
 [required status checks](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches),
