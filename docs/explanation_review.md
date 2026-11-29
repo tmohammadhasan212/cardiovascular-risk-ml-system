@@ -1,5 +1,9 @@
 # Weakness 7 — validated explanations and source-only stability audit
 
+> Evidence checkpoint: test counts and preserved-file counts on this page refer
+> to this study’s saved run, not the latest project suite. See the
+> [current documentation audit](documentation_audit.md) for cross-study status.
+
 The active explanation path now rejects invalid outputs, uses deterministic
 sampling without leaving NumPy's RNG changed, and never presents impurity
 importance as SHAP. The audit adds held-out-center explanations, stability

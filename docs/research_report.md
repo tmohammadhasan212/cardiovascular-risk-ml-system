@@ -3,6 +3,8 @@
 Current scientific report — retrospective UCI benchmark and research web system.
 This report supersedes the original Cleveland-only thesis narrative for current
 results. Detailed immutable experiment outputs remain linked below.
+The [cross-study numerical reconciliation](documentation_audit.md) distinguishes
+three-repeat summaries, matched single-seed studies and historical release metrics.
 
 ## Research problem
 
@@ -141,6 +143,11 @@ FastAPI serves the packaged 13-input pipeline with training-only SHAP background
 Local Kernel SHAP contributions reconstruct the unrounded model output relative
 to the training reference; the global summary uses training records. Contributions
 are model associations, not causal determinants or protective effects.
+
+Application 2.2.0 does not save submissions by default. History reads/exports
+and explicit saves require configured operator authorization; see the
+[privacy contract](security_privacy.md). This access change does not change
+the model or scientific evidence.
 
 The interface presents the native class and an uncalibrated **model score / 100**
 separately. Display bands use historical 0.35/0.65 cutoffs without clinical

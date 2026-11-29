@@ -1,0 +1,429 @@
+{
+  "status": "passed",
+  "method": "Saved-result aggregation and exact published-table comparisons; no fitting or inference",
+  "reviewed_markdown_files": 56,
+  "table_checks": [
+    {
+      "document": "docs/diagnostic_feature_review.md",
+      "row": "| Source mixture | basic_6 |",
+      "numeric_cells": 5
+    },
+    {
+      "document": "docs/diagnostic_feature_review.md",
+      "row": "| Source mixture | resting_ecg_7 |",
+      "numeric_cells": 5
+    },
+    {
+      "document": "docs/diagnostic_feature_review.md",
+      "row": "| Source mixture | exercise_11 |",
+      "numeric_cells": 5
+    },
+    {
+      "document": "docs/diagnostic_feature_review.md",
+      "row": "| Source mixture | full_13 |",
+      "numeric_cells": 5
+    },
+    {
+      "document": "docs/diagnostic_feature_review.md",
+      "row": "| Excluded center | basic_6 |",
+      "numeric_cells": 5
+    },
+    {
+      "document": "docs/diagnostic_feature_review.md",
+      "row": "| Excluded center | resting_ecg_7 |",
+      "numeric_cells": 5
+    },
+    {
+      "document": "docs/diagnostic_feature_review.md",
+      "row": "| Excluded center | exercise_11 |",
+      "numeric_cells": 5
+    },
+    {
+      "document": "docs/diagnostic_feature_review.md",
+      "row": "| Excluded center | full_13 |",
+      "numeric_cells": 5
+    },
+    {
+      "document": "docs/feature_engineering_review.md",
+      "row": "| Source mixture | Retuned raw |",
+      "numeric_cells": 4
+    },
+    {
+      "document": "docs/feature_engineering_review.md",
+      "row": "| Source mixture | Retuned all four |",
+      "numeric_cells": 4
+    },
+    {
+      "document": "docs/feature_engineering_review.md",
+      "row": "| Source mixture | Inner joint selection |",
+      "numeric_cells": 4
+    },
+    {
+      "document": "docs/feature_engineering_review.md",
+      "row": "| Source mixture | Fixed AdaBoost raw |",
+      "numeric_cells": 4
+    },
+    {
+      "document": "docs/feature_engineering_review.md",
+      "row": "| Source mixture | Fixed AdaBoost all four |",
+      "numeric_cells": 4
+    },
+    {
+      "document": "docs/feature_engineering_review.md",
+      "row": "| Excluded center | Retuned raw |",
+      "numeric_cells": 4
+    },
+    {
+      "document": "docs/feature_engineering_review.md",
+      "row": "| Excluded center | Retuned all four |",
+      "numeric_cells": 4
+    },
+    {
+      "document": "docs/feature_engineering_review.md",
+      "row": "| Excluded center | Inner joint selection |",
+      "numeric_cells": 4
+    },
+    {
+      "document": "docs/feature_engineering_review.md",
+      "row": "| Excluded center | Fixed AdaBoost raw |",
+      "numeric_cells": 4
+    },
+    {
+      "document": "docs/feature_engineering_review.md",
+      "row": "| Excluded center | Fixed AdaBoost all four |",
+      "numeric_cells": 4
+    },
+    {
+      "document": "docs/calibration_review.md",
+      "row": "| Source mixture | Raw incumbent |",
+      "numeric_cells": 3
+    },
+    {
+      "document": "docs/calibration_review.md",
+      "row": "| Source mixture | Fixed Sigmoid |",
+      "numeric_cells": 3
+    },
+    {
+      "document": "docs/calibration_review.md",
+      "row": "| Source mixture | Fixed Isotonic |",
+      "numeric_cells": 3
+    },
+    {
+      "document": "docs/calibration_review.md",
+      "row": "| Source mixture | Inner-selected procedure |",
+      "numeric_cells": 3
+    },
+    {
+      "document": "docs/calibration_review.md",
+      "row": "| Excluded source center | Raw incumbent |",
+      "numeric_cells": 3
+    },
+    {
+      "document": "docs/calibration_review.md",
+      "row": "| Excluded source center | Fixed Sigmoid |",
+      "numeric_cells": 3
+    },
+    {
+      "document": "docs/calibration_review.md",
+      "row": "| Excluded source center | Fixed Isotonic |",
+      "numeric_cells": 3
+    },
+    {
+      "document": "docs/calibration_review.md",
+      "row": "| Excluded source center | Inner-selected procedure |",
+      "numeric_cells": 3
+    },
+    {
+      "document": "docs/model_comparison_review.md",
+      "row": "| AdaBoost |",
+      "numeric_cells": 4
+    },
+    {
+      "document": "docs/model_comparison_review.md",
+      "row": "| Decision tree |",
+      "numeric_cells": 4
+    },
+    {
+      "document": "docs/model_comparison_review.md",
+      "row": "| Gradient boosting |",
+      "numeric_cells": 4
+    },
+    {
+      "document": "docs/model_comparison_review.md",
+      "row": "| KNN |",
+      "numeric_cells": 4
+    },
+    {
+      "document": "docs/model_comparison_review.md",
+      "row": "| Logistic regression |",
+      "numeric_cells": 4
+    },
+    {
+      "document": "docs/model_comparison_review.md",
+      "row": "| Random forest |",
+      "numeric_cells": 4
+    },
+    {
+      "document": "docs/model_comparison_review.md",
+      "row": "| SVM |",
+      "numeric_cells": 4
+    },
+    {
+      "document": "docs/model_comparison_review.md",
+      "row": "| Dummy prior |",
+      "numeric_cells": 4
+    },
+    {
+      "document": "docs/explanation_review.md",
+      "row": "| cleveland |",
+      "numeric_cells": 2
+    },
+    {
+      "document": "docs/explanation_review.md",
+      "row": "| hungarian |",
+      "numeric_cells": 2
+    },
+    {
+      "document": "docs/explanation_review.md",
+      "row": "| switzerland |",
+      "numeric_cells": 2
+    },
+    {
+      "document": "docs/explanation_review.md",
+      "row": "| va |",
+      "numeric_cells": 2
+    },
+    {
+      "document": "docs/fairness_review.md",
+      "row": "| Sex code 0 |",
+      "numeric_cells": 6
+    },
+    {
+      "document": "docs/fairness_review.md",
+      "row": "| Sex code 1 |",
+      "numeric_cells": 6
+    },
+    {
+      "document": "docs/fairness_review.md",
+      "row": "| Age <50 |",
+      "numeric_cells": 6
+    },
+    {
+      "document": "docs/fairness_review.md",
+      "row": "| Age 50\u201359 |",
+      "numeric_cells": 6
+    },
+    {
+      "document": "docs/fairness_review.md",
+      "row": "| Age >=60 |",
+      "numeric_cells": 6
+    },
+    {
+      "document": "docs/calibration_review.md",
+      "row": "Source mixture/Raw native",
+      "numeric_cells": 3
+    },
+    {
+      "document": "docs/calibration_review.md",
+      "row": "Source mixture/Fixed Sigmoid at 0.5",
+      "numeric_cells": 3
+    },
+    {
+      "document": "docs/calibration_review.md",
+      "row": "Source mixture/Selected method at 0.5",
+      "numeric_cells": 3
+    },
+    {
+      "document": "docs/calibration_review.md",
+      "row": "Source mixture/Selected + inner threshold",
+      "numeric_cells": 3
+    },
+    {
+      "document": "docs/calibration_review.md",
+      "row": "Excluded source center/Raw native",
+      "numeric_cells": 3
+    },
+    {
+      "document": "docs/calibration_review.md",
+      "row": "Excluded source center/Fixed Sigmoid at 0.5",
+      "numeric_cells": 3
+    },
+    {
+      "document": "docs/calibration_review.md",
+      "row": "Excluded source center/Selected method at 0.5",
+      "numeric_cells": 3
+    },
+    {
+      "document": "docs/calibration_review.md",
+      "row": "Excluded source center/Selected + inner threshold",
+      "numeric_cells": 3
+    },
+    {
+      "document": "docs/research_report.md",
+      "row": "stratified source mixture",
+      "numeric_cells": 2
+    },
+    {
+      "document": "docs/research_report.md",
+      "row": "excluded source center",
+      "numeric_cells": 2
+    },
+    {
+      "document": "docs/research_report.md",
+      "row": "historical active release",
+      "numeric_cells": 2
+    },
+    {
+      "document": "docs/statistical_review.md",
+      "row": "Stratified mixture/AUC",
+      "numeric_cells": 3
+    },
+    {
+      "document": "docs/statistical_review.md",
+      "row": "Stratified mixture/Balanced accuracy",
+      "numeric_cells": 3
+    },
+    {
+      "document": "docs/statistical_review.md",
+      "row": "Excluded center/AUC",
+      "numeric_cells": 3
+    },
+    {
+      "document": "docs/statistical_review.md",
+      "row": "Excluded center/Balanced accuracy",
+      "numeric_cells": 3
+    }
+  ],
+  "numeric_table_cells_checked": 216,
+  "generated_reports": [
+    {
+      "study": "evaluation_review_v1",
+      "report_identical": true,
+      "csv_tables_reproduced": 7
+    },
+    {
+      "study": "model_comparison_review_v1",
+      "report_identical": true,
+      "csv_tables_reproduced": 9
+    },
+    {
+      "study": "statistical_review_v1",
+      "report_identical": true,
+      "csv_tables_reproduced": 0
+    },
+    {
+      "study": "calibration_review_v1",
+      "report_identical": true,
+      "csv_tables_reproduced": 7
+    },
+    {
+      "study": "feature_engineering_review_v1",
+      "report_identical": true,
+      "csv_tables_reproduced": 7
+    },
+    {
+      "study": "missingness_error_reduction_v1",
+      "report_identical": true,
+      "csv_tables_reproduced": 3
+    },
+    {
+      "study": "targeted_error_reduction_v1",
+      "report_identical": true,
+      "csv_tables_reproduced": 3
+    },
+    {
+      "study": "native_missingness_v1",
+      "report_identical": true,
+      "csv_tables_reproduced": 3
+    },
+    {
+      "study": "shared_features_external_v1",
+      "report_identical": true,
+      "csv_tables_reproduced": 3
+    },
+    {
+      "study": "fairness_review_v1",
+      "report_identical": true,
+      "csv_tables_reproduced": 0,
+      "scope": "Report formatting from saved CSVs; underlying fairness resampling not rerun"
+    },
+    {
+      "study": "diagnostic_feature_review_v1",
+      "report_identical": true,
+      "csv_tables_reproduced": 0,
+      "scope": "Report formatting from saved CSVs; underlying fairness resampling not rerun"
+    }
+  ],
+  "protected_historical_files_unchanged": 469,
+  "active_release": {
+    "model_name": "AdaBoost",
+    "model_version": "multicenter-app-1",
+    "raw_samples": 920,
+    "eligible_samples": 918,
+    "training_samples": 734,
+    "test_samples": 184,
+    "sites": 4
+  },
+  "new_holdout_or_external_scoring": false,
+  "model_training": false,
+  "audit_source_sha256": "0f1a01edaa3f82c3203ef085bc6eb90918162037ef85e57b1f06f7a2a5ad1ac6",
+  "manual_review_scope": "Population/estimand labels, study-specific historical test counts, completion language, privacy and SHAP runtime descriptions; see report.md",
+  "document_hashes": {
+    "README.md": "3f29a48c79a5c6ee9b31d77763138d38f3e28f613da07689ad0adda8f4e31a2a",
+    "CONTEXT.md": "0f2cfee004b16633b00f735afc35f87d814bf7c111aafec42e28ce5c6e1217b4",
+    "data/README.md": "e6eb7da7a3ddf6a1aeeedc25b2f52e2f238076d43b2cc90e0293fc8876f1007e",
+    "Bachelor_Final_Project_Specification.md": "8e54959e585a167b7894fb8f7f0c7674cc2354ed8103608252046b8754ab0ce8",
+    "docs/api.md": "a50c886bd12ae818e950fd225b2d0adfd9eeae97b5f84975c9736997fda25172",
+    "docs/application_migration.md": "bfd8da0b98b7ae1cf73d90f76b51df9292abac76edf62f9beb6c0b85bf9aafc5",
+    "docs/architecture.md": "dfc995905a5bf7c7af526868b0c84ac601ca5c16d236ece1b6530ca4c649613a",
+    "docs/archive/data_dictionary_original.md": "26197b89a5f1a66d03aeea7bf14082a8de780b4d1bcaabca736b4ea08bd03ac4",
+    "docs/archive/methodology_original.md": "01134c624c379d025ec1146778cc705a8ab47ce7837ff7a8789453e786d1e1d7",
+    "docs/calibration_review.md": "130ce4ad66ac39df7b92a48b155849faab2befb4dd8ba29076d8ea95b2f6319b",
+    "docs/diagnostic_feature_review.md": "838c658c45f3c0c0d5861b0c798adb360934fde15d3459b214de6dadae2787af",
+    "docs/documentation_audit.md": "5970c0379baa73fe41e1430cf1fa77a3381c45d5c663c1ead104c7e1a930d05c",
+    "docs/evaluation_review.md": "553c05835883bd9d4691827cb1ef3dc36490869a58c25ac9508037d3bc4fbfcf",
+    "docs/explanation_review.md": "4fb37d45ca61661135d417fc8a8391718744ec4698ea0b26386e7adabecbcf4f",
+    "docs/external_data_acquisition.md": "412eb4299103071372831b0be93ce7c61f0dd4e64b5dd32388c75560bb8ccf7b",
+    "docs/fairness_review.md": "c88c5a0a5e520b7576c832ad6e42647c6ec5cdf167be47dd4d3396e976b74a0b",
+    "docs/feature_engineering_review.md": "7fcc7f1a217a86d963126087209ece6dc828eda08e3f8cc9acf97fe97ea324c9",
+    "docs/methodology.md": "f21e8822de86b5dced5b017e160d15428d00b0cf3e887c73aeadc0479f3c2b3a",
+    "docs/missingness_error_reduction.md": "1a7712037b399682a0aff6e1b2e78b2d2978a0a9a69fb0522e0e849667ddcd1a",
+    "docs/model_comparison_review.md": "4804baf6b6ba8f68f37ed4ef3a0e59045079a0080723359937bcc2e2996db730",
+    "docs/multicenter_training.md": "2ea9d3b577ad669dce3ec9c1566b4e7a3a0931cb5bd17a0e3d8088ef1fc6fe29",
+    "docs/multicenter_training_validation.md": "40f6edc49ad12bccdb81b353d6a3504973b154f80c91586402b6dadf932a5694",
+    "docs/native_missingness_and_stopping.md": "3b9e4945c5d71c85d798f1d00d79e65d6c400fa18f55afe5f3e14913bd8a8767",
+    "docs/phase_01_data_upgrade.md": "37f613d4a7b4a571b0e559489baf38a36e9ad9415a8da475715414b044fb2bfd",
+    "docs/phase_01_validation.md": "5c96c0da580e989e848943dd9180e08c7571301821c4296989da42d03f860094",
+    "docs/problem_definition.md": "c42445f4d000e699a184ebc16d566582c45ef87a0914fe336400e63c2768da2f",
+    "docs/research_report.md": "8c773f098cc7f7012e94ebc37d6c0b1901a954a04824bcf3aa066825505b5dd6",
+    "docs/security_privacy.md": "dd789fedcd04072d1ea45889feb33076864b40dfdddd1709262204b9a233a004",
+    "docs/shared_features_external_validation.md": "352349374b24f16efc53cc0e1d240d3e56be7f9caca97c256dbce35fd12b2775",
+    "docs/statistical_review.md": "2d04f4abba7fcd1ad01371b3f30b29b9fee4962c3ef229750664d660756ceaf3",
+    "docs/targeted_error_reduction.md": "1fdceb0bc51657802ef3a62fc2941b156b7648f8378847d87fc5d60bcfb94144",
+    "thesis/README.md": "19c9dd0fc8399c4fc9a0efad85a5b173f69bbd56c7de4f693c4518e3fec52aed",
+    "thesis/archive/thesis_structure_and_draft_original.md": "ecb82986696411fddb2ca7e390034c4e2c231d2e021eff590b4595ea098537a0",
+    "thesis/thesis_structure_and_draft.md": "61e489e7288d7eb6dbc0c10fabb0e42b1bc9ac72abf82f82981cd7f0b783be8d",
+    "data/reports/calibration_review_v1/README.md": "ea858dfb05a7bbf780e4a09f8bcdb7e5fd7f74c6db61e382cf3c525231bb3151",
+    "data/reports/calibration_review_v1/report.md": "fdc11e0da83e50600e4d55f8380e83f1dbdd77aa7f232a1b12acc796fd3bcb74",
+    "data/reports/data_quality.md": "363eb6aa1cc7de37b151b1cf955bc7aa42493ad17b0d5f36efa51d88ef472eef",
+    "data/reports/diagnostic_feature_review_v1/README.md": "e383d64bd6018cd22201ed23c60525f7373a48f945ac1000f7b5a6df64e60370",
+    "data/reports/diagnostic_feature_review_v1/report.md": "2876b682f23c21a08485d7c9e8fd687ad2fff856bb5d89ddd499d26180b58673",
+    "data/reports/documentation_audit_v1/report.md": "45160a3b6897b9ca8992a65f866af98fa4fb166cbf94d0882d4454ddb9d86b13",
+    "data/reports/evaluation_review_v1/report.md": "4430d8986cb876ef44cc031346b29f78a9ac434f827cb116853a85a377764eaa",
+    "data/reports/explanation_review_v1/README.md": "232a3a419933ebadff96a919e433825509b82dc0d0305ca776d9ddd2500d267e",
+    "data/reports/external_data/audit.md": "aef3d421423fbc41c6874a0b45cf60c3161bf371d1eb50fd4708bf314948d1f7",
+    "data/reports/fairness_review_v1/README.md": "44556b1e27427778aa8e71c6142de11405d033f11a279e9a3f18dd7589b3bc1e",
+    "data/reports/fairness_review_v1/report.md": "a85542f7506ed322bc65c14a53e5c8fc1b3e8f666a24b5da9c4f1e3e4c2d9b69",
+    "data/reports/feature_engineering_review_v1/README.md": "6e24bf81a4b9ac224d0efa0883d3f3d2623ca2be7ae449da0a060bcae0980e52",
+    "data/reports/feature_engineering_review_v1/report.md": "d9d219da24df40832e4040defc69de279cef76ef4384dc16b473fc4d8e2dd34a",
+    "data/reports/missingness_error_reduction_v1/report.md": "9308c5eaf7104584d907ec5a2e32ffa7cc365e4e62ffc55815d3a7581d987f83",
+    "data/reports/model_comparison_review_v1/report.md": "98da91086821f85f1ca3300139c36ada9893d8f4b5ac135761b84602860fbeeb",
+    "data/reports/model_selection/comparison.md": "d411806e97952cf5c3ecc109df0f3e9116fe7f2710be6a582385c50d9f3b351a",
+    "data/reports/native_missingness_v1/report.md": "3073d638cdc8acc36303d68596021ce471f39744ef926521eda29fdfa3336d9c",
+    "data/reports/privacy_security_v1/README.md": "3726f7e4b314492520ab13adb661bd7ea3d3c8cbd2e76dee9f1b106877cd191a",
+    "data/reports/problem_definition_v1/README.md": "6ad5bec4714de42664195e018d5d9cf83589ec86effb9dbcf4fed9db63f2b820",
+    "data/reports/shared_features_external_v1/report.md": "10a25731e0465f7bcde386d349171938ff1b6f7216d50f7a4c2b3afede71ba9e",
+    "data/reports/statistical_review_v1/report.md": "2ee6e5dbe0736116c06cfcb56df42dc3b4cccfaa7665d60b958996205dbabab4",
+    "data/reports/targeted_error_reduction_v1/report.md": "07ed6bfb9a94a8b03321d465335cdfe152f0c539a4d8fc749847414b8a61a2c1"
+  }
+}

@@ -17,7 +17,7 @@ Private history requires explicit server configuration and operator authorizatio
 each save additionally requires `persist=true` or the unlocked dashboard's save
 checkbox. Existing history is preserved and inaccessible while disabled.
 See [security/privacy setup and limits](docs/security_privacy.md). The interface
-and scientific model outputs keep the same13-input research contract.
+and scientific model outputs keep the same 13-input research contract.
 
 ## Multi-center research extension (Phase 1)
 
@@ -144,6 +144,10 @@ compares 6/7/11/13-input scenarios on identical nested folds, with retuned and
 fixed-incumbent controls. The basic6 research gate fails overall; the active
 13-input model and uncalibrated API remain unchanged.
 
+For the reconciled ten-study result index and population-specific numbers, see
+[the documentation audit](docs/documentation_audit.md). Study test counts are
+historical snapshots; the latest full suite recorded **260 passing tests**.
+
 ## 1. Project Overview & Research Motivation
 
 This project studies binary classification of disease-presence labels recorded in
@@ -185,7 +189,7 @@ The original Word thesis/builder remain [explicitly historical](thesis/README.md
   - *Local Patient Attribution*: Grouped model-output contributions showing how recorded inputs raise or lower the score relative to a training-only reference.
 - **Data-Intensive Web Backend**:
   - FastAPI REST API with Pydantic v2 validation.
-  - SQLAlchemy ORM with dual-database support: zero-configuration **SQLite** for instant local development and **PostgreSQL** for containerized deployments.
+  - SQLAlchemy ORM with optional private history. Local and bundled Docker deployments use **SQLite**; other database backends require their own driver, configuration and verification.
   - Opt-in operator-protected history, filtering, deletion and authenticated CSV export.
 - **Interactive Web Interface**: Clean single-page application with clinical form presets, separate native class and model-score gauge, SHAP attribution visualizations, prediction history, and scientific analytics dashboard.
 
@@ -285,7 +289,7 @@ cardiovascular-risk-ml-system/
 ├── notebooks/                      # Exploratory data analysis & experiments
 ├── Bachelor_Final_Project_Specification.md  # Original specification with historical-status notice
 ├── Dockerfile                      # Research application container image
-├── docker-compose.yml              # Container orchestration (API + PostgreSQL)
+├── docker-compose.yml              # Local API container + private SQLite volume
 ├── pyproject.toml                  # Build metadata & dependency definitions
 ├── requirements.txt                # Dependency ranges; tested pins in requirements-phase1.lock.txt
 └── README.md                       # Main documentation

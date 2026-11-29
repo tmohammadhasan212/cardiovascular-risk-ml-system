@@ -1,8 +1,10 @@
 # Weakness 5 — explicit disease-presence classification task
 
 The current project title is **Explainable Heart Disease Classification**. The
-canonical task identifier is `uci-heart-presence-v1`; application version 2.1.0
-adds explicit output semantics while retaining the `uci-heart-v1` input contract.
+canonical task identifier is `uci-heart-presence-v1`. Application 2.1.0 introduced
+explicit output semantics while retaining the `uci-heart-v1` input contract.
+Current application 2.2.0 preserves those semantics and adds optional private
+history; see [privacy configuration](security_privacy.md).
 Repository/package names and existing database identifiers remain stable.
 
 ## Target, question and intended use

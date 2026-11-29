@@ -1,5 +1,9 @@
 # Weakness 2 — evaluation audit and stability
 
+> Evidence checkpoint: test counts and preserved-file counts on this page refer
+> to this study’s saved run, not the latest project suite. See the
+> [current documentation audit](documentation_audit.md) for cross-study status.
+
 **The technical evaluation workflow is now addressed. Fresh representative
 validation of the active 13-feature model remains pending compatible data.**
 This step improves how performance is measured and documented; it does not

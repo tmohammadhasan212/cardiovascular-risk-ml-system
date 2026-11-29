@@ -1,5 +1,9 @@
 # Weakness 10 — diagnostic information-availability comparison
 
+> Evidence checkpoint: test counts and preserved-file counts on this page refer
+> to this study’s saved run, not the latest project suite. See the
+> [current documentation audit](documentation_audit.md) for cross-study status.
+
 The missing basic-versus-full comparison is delivered with intermediate input
 tiers, paired nested evaluation, fixed-model controls and source missingness.
 The basic-six candidate **fails the overall predeclared research gate**, so no

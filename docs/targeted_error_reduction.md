@@ -1,5 +1,8 @@
 # Targeted error analysis and source-only model selection
 
+> Evidence checkpoint: test counts on this page refer to this study’s saved run.
+> See the [current documentation audit](documentation_audit.md) for current status.
+
 This experiment implements the next step after the unsuccessful broad
 missingness study: inspect incumbent errors, form a limited source-only
 hypothesis, include the exact incumbent configuration, and evaluate a targeted

@@ -1,0 +1,79 @@
+{
+  "status": "passed",
+  "method": "Saved-result aggregation and exact published-table comparisons; no fitting or inference",
+  "reviewed_markdown_files": 56,
+  "numeric_table_cells_checked": 216,
+  "generated_reports": [
+    {
+      "study": "evaluation_review_v1",
+      "report_identical": true,
+      "csv_tables_reproduced": 7
+    },
+    {
+      "study": "model_comparison_review_v1",
+      "report_identical": true,
+      "csv_tables_reproduced": 9
+    },
+    {
+      "study": "statistical_review_v1",
+      "report_identical": true,
+      "csv_tables_reproduced": 0
+    },
+    {
+      "study": "calibration_review_v1",
+      "report_identical": true,
+      "csv_tables_reproduced": 7
+    },
+    {
+      "study": "feature_engineering_review_v1",
+      "report_identical": true,
+      "csv_tables_reproduced": 7
+    },
+    {
+      "study": "missingness_error_reduction_v1",
+      "report_identical": true,
+      "csv_tables_reproduced": 3
+    },
+    {
+      "study": "targeted_error_reduction_v1",
+      "report_identical": true,
+      "csv_tables_reproduced": 3
+    },
+    {
+      "study": "native_missingness_v1",
+      "report_identical": true,
+      "csv_tables_reproduced": 3
+    },
+    {
+      "study": "shared_features_external_v1",
+      "report_identical": true,
+      "csv_tables_reproduced": 3
+    },
+    {
+      "study": "fairness_review_v1",
+      "report_identical": true,
+      "csv_tables_reproduced": 0,
+      "scope": "Report formatting from saved CSVs; underlying fairness resampling not rerun"
+    },
+    {
+      "study": "diagnostic_feature_review_v1",
+      "report_identical": true,
+      "csv_tables_reproduced": 0,
+      "scope": "Report formatting from saved CSVs; underlying fairness resampling not rerun"
+    }
+  ],
+  "protected_historical_files_unchanged": 469,
+  "active_release": {
+    "model_name": "AdaBoost",
+    "model_version": "multicenter-app-1",
+    "raw_samples": 920,
+    "eligible_samples": 918,
+    "training_samples": 734,
+    "test_samples": 184,
+    "sites": 4
+  },
+  "new_holdout_or_external_scoring": false,
+  "model_training": false,
+  "audit_source_sha256": "0f1a01edaa3f82c3203ef085bc6eb90918162037ef85e57b1f06f7a2a5ad1ac6",
+  "manual_review_scope": "Population/estimand labels, study-specific historical test counts, completion language, privacy and SHAP runtime descriptions; see report.md"
+}

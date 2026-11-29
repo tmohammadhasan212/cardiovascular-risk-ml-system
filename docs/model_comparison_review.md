@@ -1,5 +1,9 @@
 # Weakness 3 — controlled comparison of all seven algorithms
 
+> Evidence checkpoint: test counts and preserved-file counts on this page refer
+> to this study’s saved run, not the latest project suite. See the
+> [current documentation audit](documentation_audit.md) for cross-study status.
+
 **The procedural comparison gap is addressed for the declared fixed-grid
 benchmark. Equal optimization adequacy, equal CPU effort or globally best
 algorithm performance is not established.** The active model is preserved.

@@ -1,5 +1,9 @@
 # Weakness 8 — nested feature engineering and ablation study
 
+> Evidence checkpoint: test counts and preserved-file counts on this page refer
+> to this study’s saved run, not the latest project suite. See the
+> [current documentation audit](documentation_audit.md) for cross-study status.
+
 The feature-engineering investigation is implemented and complete. It evaluates
 the original 13 measurements, all four existing derived candidates and four
 leave-one-derived-feature-out variants. The predeclared complete selection

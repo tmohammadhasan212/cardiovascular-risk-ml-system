@@ -55,13 +55,16 @@ The explainer uses 256 kernel samples, aggregates encoded-column contributions
 back to all 13 source features, and returns the reference score and units.
 Reference score plus all contributions reconstructs the model probability within
 numerical tolerance. A lock protects the shared mutable explainer during requests.
-Sampling can vary individual contributions slightly between calls.
+The later weakness-7 runtime fixes the reference/mask seeds and restores RNG
+state; repeated identical requests are reproducible. Deliberately changing
+reference rows or sampling settings can change contributions.
 
 Global importance is mean absolute grouped SHAP across a fixed sample of 32
 training records, with the same training-only reference. It is precomputed during
 packaging. The app labels the method, units, and summary sample size. Explanation
 failure produces an explicit unavailable status and empty contributions, never a
-fabricated fallback explanation. The score may still be persisted and displayed.
+fabricated fallback explanation. The score may still be displayed; persistence
+now additionally requires explicit authorized opt-in under application 2.2.0.
 
 The analytics tab shows active combined-test metrics, the seven-family training
 comparison, nested selection estimates, and four separately selected held-out-site
@@ -69,7 +72,13 @@ experiments. The site table explicitly identifies its scope; it does not attribu
 Random Forest/Logistic Regression site results to active AdaBoost. Historical
 benchmark limitations and uncalibrated scores are visible in the UI.
 
-## Verification
+## Verification at the migration checkpoint
+
+The counts and browser behavior below record the migration version, not the
+current suite or access policy. The latest full suite has 260 passing tests;
+application 2.2.0 requires operator authorization for history access and explicit
+opt-in for saves. Docker
+was subsequently built and checked; see [the documentation audit](documentation_audit.md).
 
 - Full suite: **66 passed**, with three pre-existing SHAP plotting deprecation warnings.
 - New tests: version discrimination, invalid categories, negative oldpeak,
@@ -106,9 +115,11 @@ create a separate checkout: `git worktree add /tmp/cardio-pre-migration 9489e21`
 Its original dependency/runtime instructions and UI contract apply. Do not point
 the current UCI API at the old model by changing only one artifact path.
 
-Calibration, statistical model comparisons, missingness sensitivity, fairness,
-and prospective validation remain future research work. This migration connects
-the evaluated model to the local prototype; it establishes no clinical validity.
+At the time of this migration, calibration, statistical comparisons,
+missingness sensitivity and demographic assessment were later research tasks.
+Those investigations are now documented in the [current scientific report](research_report.md),
+including failed adoption gates and remaining disparities. Fresh representative
+validation remains pending. The migration establishes no clinical validity.
 
 ## Later explanation integrity review
 

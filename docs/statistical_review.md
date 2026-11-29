@@ -1,5 +1,9 @@
 # Weakness 4 — exploratory uncertainty and paired statistical comparisons
 
+> Evidence checkpoint: test counts and preserved-file counts on this page refer
+> to this study’s saved run, not the latest project suite. See the
+> [current documentation audit](documentation_audit.md) for cross-study status.
+
 **The technical statistical layer is delivered, with explicit limits.** It adds
 conditional metric/effect intervals, overlap-corrected source-mixture sensitivity,
 four-center sign-flip sensitivity and a single multiple-comparison correction.

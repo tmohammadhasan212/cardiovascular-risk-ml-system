@@ -105,12 +105,15 @@ The downloaded folder is a ZIP snapshot without `.git`; there is no original
 commit to tag or branch from. `data/reports/original_snapshot.json` records SHA-256
 hashes of every supplied project file before edits. The existing Cleveland CSV,
 serialized model, metadata, notebooks, and thesis are retained. The old training
-CLI still targets Cleveland; the new CLI writes only separate research reports.
+CLI preserves the Cleveland reproduction path; multi-center training is selected
+explicitly with `--dataset multicenter`. Research outputs remain separate.
 Do not describe new data results as the deployed model's performance.
 `data/reports/original_project.tar.gz` contains all 60 original files for recovery.
 
 The legacy loading path gains strict target validation but preserves its original
 feature encodings and split for valid data. Duplicate handling for new experiments
 lives in the multi-center path. This phase adds data infrastructure and fixed
-reference experiments; nested cross-validation, seven-model retuning, calibration,
-fairness analysis, and any API/UI encoding migration remain separate work.
+reference experiments. Subsequent nested evaluation, seven-family retuning,
+calibration, demographic assessment and API/UI migration are now documented in
+the [current report](research_report.md). This phase-specific protocol and its
+original results remain historical evidence.

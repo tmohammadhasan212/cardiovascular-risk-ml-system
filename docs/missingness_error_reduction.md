@@ -1,5 +1,8 @@
 # Source-only missingness and error-reduction study
 
+> Evidence checkpoint: test counts on this page refer to this study’s saved run.
+> See the [current documentation audit](documentation_audit.md) for current status.
+
 The pre-evaluation protocol was committed as **925da74**, in
 `experiments/missingness_error_reduction_v1.json`. This is a fixed in-repository
 research protocol, not a formal preregistration. It addresses preprocessing,

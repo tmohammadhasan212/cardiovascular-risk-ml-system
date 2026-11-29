@@ -17,11 +17,13 @@ flowchart TD
     Score --> Response[Explicit task semantics and compatible legacy aliases]
     SHAP --> Response
     Response --> UI
-    Service --> DB[(Prediction history)]
+    Service --> Save{Explicit save + authorized operator?}
+    Save -->|History enabled| DB[(Private prediction history)]
     DB --> History[Versioned history, filters and CSV]
 ```
 
-`app/main.py` initializes database tables and loads the release during startup.
+`app/main.py` loads the release during startup and initializes database tables
+only when private history is enabled.
 `src/models/predict.py` validates registered model semantics, expected predictors,
 input contract, artifact hashes and training-only explanation background. The
 active path is `models/deployed/multicenter-app-1/`, containing `model.joblib`,
@@ -47,7 +49,10 @@ models. It does not present those sources as a fresh clinical validation.
 
 ## Persistence and compatibility
 
-SQLAlchemy supports SQLite locally and PostgreSQL via configured `DATABASE_URL`.
+SQLite is the configured local and bundled Docker backend. Operator-mode
+container persistence and volume permissions remain untested. SQLAlchemy can target
+other backends through `DATABASE_URL`, but a compatible driver and separate
+backend validation are required; PostgreSQL is not provided by Compose.
 `PredictionRecord` retains its 13 measurement columns, `prediction`, `probability`,
 `risk_tier`, `model_version`, ID and timestamp. No column migration or historical
 row rewrite accompanies the semantic update. Existing database filenames remain

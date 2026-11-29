@@ -1,5 +1,8 @@
 # Native missingness experiment and stopping decision
 
+> Evidence checkpoint: test counts on this page refer to this study’s saved run.
+> See the [current documentation audit](documentation_audit.md) for current status.
+
 **Decision: pause further unbounded model/threshold tuning on the same historical
 data. Preserve the active model and prioritize more complete, compatible data
 and fresh representative validation. This does not prove an accuracy ceiling.**

@@ -155,11 +155,11 @@ private history must be explicitly enabled on the server and the caller must
 send `Authorization: Bearer <operator-key>` plus `persist=true`. Merely supplying
 a key never enables storage. Non-stored predictions return null ID/timestamp.
 Every `/api/v1/history` endpoint, including stats, CSV and deletion, requires
-operator authorization; disabled history returns403 and missing/wrong credentials
-return401 when enabled. This is one operator workspace, not per-patient accounts.
+operator authorization; disabled history returns 403 and missing/wrong credentials
+return 401 when enabled. This is one operator workspace, not per-patient accounts.
 
-Batch size defaults to1–20. Authorized batch saves are atomic. Validation details
+Batch size defaults to 1–20. Authorized batch saves are atomic. Validation details
 omit raw inputs; server failures omit private diagnostics. CORS defaults off,
 and private responses are not cached. `/health` reports a real database check in
-private mode, null when storage is disabled, and503 for failed readiness.
+private mode, null when storage is disabled, and 503 for failed readiness.
 See [configuration, compatibility and limits](security_privacy.md).

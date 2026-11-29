@@ -1,5 +1,9 @@
 # Weakness 6 — calibration and threshold analysis
 
+> Evidence checkpoint: test counts and preserved-file counts on this page refer
+> to this study’s saved run, not the latest project suite. See the
+> [current documentation audit](documentation_audit.md) for cross-study status.
+
 The **assessment workflow is complete**, with a mixed result. Fixed Sigmoid
 improves Brier score and log loss in both historical designs. The predeclared
 inner-selected calibration procedure **fails the overall acceptance gate** due

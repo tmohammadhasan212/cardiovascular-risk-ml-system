@@ -1,5 +1,9 @@
 # Three-feature exploratory external assessment
 
+> Evidence checkpoint: test counts and preserved-file counts on this page refer
+> to this study’s saved run, not the latest project suite. See the
+> [current documentation audit](documentation_audit.md) for cross-study status.
+
 This experiment evaluates a **new research model** using only age, sex and
 binary fasting blood glucose. It is not validation of the deployed 13-feature
 AdaBoost model and does not change the application, its artifacts, or its training

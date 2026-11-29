@@ -1,5 +1,8 @@
 # Independent data acquisition: screening and compatibility
 
+> Evidence checkpoint: test counts on this page refer to this study’s saved run.
+> See the [current documentation audit](documentation_audit.md) for current status.
+
 This page records the acquisition/audit step. The subsequent
 [three-feature exploratory external assessment](shared_features_external_validation.md)
 now evaluates the frozen source-trained reduced model on these candidate records;
@@ -117,8 +120,10 @@ The acquired 303-record candidate currently does not meet that gate. A separate
 reduced-feature protocol is another valid research direction: predeclare the
 shared predictors and measurement assumptions, tune only on the existing source
 training data, and reserve this candidate for external evaluation. Such a model
-would be a new research experiment, not validation of the active 13-feature
-AdaBoost artifact. No external model performance was computed in this step.
+is a separate research experiment, not validation of the active 13-feature
+AdaBoost artifact. The subsequent [age/sex/fbs experiment](shared_features_external_validation.md)
+has now been completed under its own protocol. No external model performance
+was computed during this acquisition checkpoint.
 
 Do not inflate sample size using copies, repeated rows, the extended version of
 the same cohort, or synthetic samples counted as independent real patients.

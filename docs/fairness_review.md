@@ -1,5 +1,9 @@
 # Weakness 9 — demographic performance and disparity assessment
 
+> Evidence checkpoint: test counts and preserved-file counts on this page refer
+> to this study’s saved run, not the latest project suite. See the
+> [current documentation audit](documentation_audit.md) for cross-study status.
+
 The missing demographic-analysis workflow is delivered: sex, age, intersections,
 center-conditioned slices, denominators, sparse-cell flags, uncertainty and
 predeclared contrasts. **Measured disparities remain; fairness is not certified

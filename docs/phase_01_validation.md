@@ -49,4 +49,4 @@ The lower AUC on some held-out centers shows that a strong Cleveland holdout sco
 
 ## Remaining scope
 
-The data foundation and fixed reference runs are complete. The sample remains small and historical. Model selection with appropriate training-only validation, calibration, missingness sensitivity analysis, fairness, and migration of API/UI feature encodings remain future work. No Git commit or tag was created because the supplied ZIP contained no Git repository; the original files are preserved in the recovery archive.
+At this historical checkpoint, model selection, calibration, missingness sensitivity, demographic assessment and API/UI migration were later tasks. They have since been investigated; see the [current scientific report](research_report.md) and [ten-study reconciliation](documentation_audit.md). The sample remains small and historical, adoption gates did not justify replacing the current model, and fresh representative validation remains pending. The supplied ZIP originally had no Git repository; a local repository was subsequently initialized (see [migration provenance](application_migration.md)). Original files remain in the recovery archive.

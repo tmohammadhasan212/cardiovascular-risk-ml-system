@@ -125,8 +125,10 @@ are reused research benchmarks, not new prospective or pristine validation data.
 Do not compare the new scores to the original Cleveland model as evidence of
 improvement: the populations, training sizes, tuning protocols, and missingness
 differ. Particularly few negative Swiss records make its specificity and AUC
-unstable. Statistical superiority, probability calibration, missingness sensitivity,
-fairness, and clinical utility require additional analysis.
+unstable. Later statistical, calibration, missingness and demographic
+investigations are linked in the [current report](research_report.md). They do
+not establish universal superiority, validated personal probabilities, certified
+fairness or clinical utility.
 
 This training command does not promote artifacts or refit on the whole cohort.
 The subsequent [application migration](application_migration.md) packages the

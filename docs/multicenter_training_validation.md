@@ -42,8 +42,9 @@ environment. Three SHAP plotting deprecation warnings appeared in the test suite
 There were no failed fits or failed tests.
 
 See [the training protocol](multicenter_training.md) for limitations. Calibration,
-statistical comparisons, missingness sensitivity, and fairness remain separate
-tasks. This historical training run did not update the deployed model; the
+statistical comparisons, missingness sensitivity and demographic assessment were
+subsequently investigated in separate [studies](research_report.md); they are
+not results of this historical training run. This historical training run did not update the deployed model; the
 subsequent [application migration](application_migration.md) now serves its
 separately packaged combined winner.
 
