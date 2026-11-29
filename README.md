@@ -126,6 +126,15 @@ with a fixed-incumbent control and inner joint feature/model choice. Missing-age
 flags are corrected. The joint procedure fails its predefined improvement gate;
 the active 13-input model remains unchanged.
 
+The [weakness-9 demographic review](docs/fairness_review.md) adds exhaustive
+sex/age/center intersections, explicit denominators/sparse cells and 2,000 shared
+conditional case-resampling draws on existing full-input OOF predictions.
+Observed disparities remain; fairness or causal discrimination is not certified.
+The [weakness-10 diagnostic-input study](docs/diagnostic_feature_review.md)
+compares 6/7/11/13-input scenarios on identical nested folds, with retuned and
+fixed-incumbent controls. The basic6 research gate fails overall; the active
+13-input model and uncalibrated API remain unchanged.
+
 ## 1. Project Overview & Research Motivation
 
 This project studies binary classification of disease-presence labels recorded in

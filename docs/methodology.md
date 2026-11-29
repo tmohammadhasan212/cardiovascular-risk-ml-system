@@ -180,6 +180,24 @@ conditional procedure/representation contrasts, not causal feature effects.
 No post-hoc outer-table winner is deployed, and no reused 184-row holdout or
 external outcomes are scored. The active pipeline keeps its 13 original inputs.
 
+## Demographic assessment and diagnostic-input scenarios
+
+The [weakness-9 review](fairness_review.md) disaggregates existing fixed/raw and
+selected/raw OOF predictions by sex, age, intersections and source center. It
+retains empty/one-class cells and valid denominators. Shared case-weight draws
+condition on observed center/target/sex/age counts; percentile bands do not
+include refitting, new-center or adaptive-history uncertainty. No fairness
+certification, causal conclusion or demographic threshold adjustment is made.
+
+The [weakness-10 study](diagnostic_feature_review.md) compares six basic recorded
+inputs, seven including rest ECG, eleven including exercise findings and all
+thirteen. Full-input decisions/models are reused from weakness8; reduced tiers
+have matching inner seven-family grids and fixed-incumbent controls. All tiers
+use the same cases, train-only transforms and native decisions. The basic6
+candidacy tolerance fails overall. Neither measurement chronology nor clinical
+screening benefit is established. No reused holdout or external outcomes enter
+these analyses and the active release remains unchanged.
+
 ## Status and reproducibility
 
 The procedural part of weakness 2 is addressed: repeated nested selection,

@@ -161,6 +161,26 @@ exceeds mask-seed sensitivity here. Held-out raw-column permutation covers all
 causal or clinical explanation guarantee. Encoded-column aggregation preserves
 additivity but does not implement exact dependence-aware group Shapley values.
 
+## Demographic disparities and information availability
+
+The [weakness-9 assessment](fairness_review.md) adds sex/age/intersection and
+center-specific metrics to saved full-input OOF predictions. Explicit sparse
+cells and conditional case-resampling intervals expose limited support.
+Excluded-center fixed-incumbent recall is 0.7381 for recorded sex0 versus 0.8269
+for sex1; specificity is 0.8103 versus 0.5991. These describe source-case
+performance differences, not causal discrimination or certified fairness.
+Shared fitting, fixed stratum counts, historical labels and center composition
+limit the interval interpretation.
+
+The [weakness-10 comparison](diagnostic_feature_review.md) tests 6/7/11/13-input
+information scenarios on the same nested folds. Basic6 selected-procedure
+mixture balanced accuracy is 0.7729 versus full13 0.8069, with AUC 0.8358 versus
+0.8701. Excluded-center losses are smaller, but the basic6 candidacy gate fails
+overall. Advanced-input value is not monotone across every metric or center;
+paired fixed/retuned controls and missingness are reported. No measurement-timing,
+clinical screening or prospective validity claim follows. The active 13-input
+release and uncalibrated score interpretation remain unchanged.
+
 ## Limitations and next scientific requirement
 
 Historical small cohorts, missing measurements, limited center diversity,

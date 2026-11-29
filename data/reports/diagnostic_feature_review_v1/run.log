@@ -1,0 +1,62 @@
+Matplotlib is building the font cache; this may take a moment.
+stratified_split fold 1: three reduced tiers; full13 reused
+  basic_6: Random Forest
+  resting_ecg_7: Random Forest
+  exercise_11: Random Forest
+stratified_split fold 2: three reduced tiers; full13 reused
+  basic_6: Logistic Regression
+  resting_ecg_7: Logistic Regression
+  exercise_11: Logistic Regression
+stratified_split fold 3: three reduced tiers; full13 reused
+  basic_6: Random Forest
+  resting_ecg_7: Random Forest
+  exercise_11: Random Forest
+stratified_split fold 4: three reduced tiers; full13 reused
+  basic_6: AdaBoost
+  resting_ecg_7: AdaBoost
+  exercise_11: Logistic Regression
+stratified_split fold 5: three reduced tiers; full13 reused
+  basic_6: Random Forest
+  resting_ecg_7: Random Forest
+  exercise_11: Random Forest
+held_out_site fold 1: three reduced tiers; full13 reused
+  basic_6: AdaBoost
+  resting_ecg_7: AdaBoost
+  exercise_11: Random Forest
+held_out_site fold 2: three reduced tiers; full13 reused
+  basic_6: K-Nearest Neighbors
+  resting_ecg_7: K-Nearest Neighbors
+  exercise_11: AdaBoost
+held_out_site fold 3: three reduced tiers; full13 reused
+  basic_6: Random Forest
+  resting_ecg_7: Random Forest
+  exercise_11: Logistic Regression
+held_out_site fold 4: three reduced tiers; full13 reused
+  basic_6: Support Vector Machine
+  resting_ecg_7: AdaBoost
+  exercise_11: Logistic Regression
+{
+  "passed": false,
+  "designs": [
+    {
+      "scheme": "held_out_site",
+      "basic_minus_full": {
+        "balanced_accuracy": -0.009860212629513865,
+        "roc_auc": -0.011536373274520617,
+        "recall": 0.0017275313182393282
+      },
+      "passed": true
+    },
+    {
+      "scheme": "stratified_split",
+      "basic_minus_full": {
+        "balanced_accuracy": -0.03409030896835774,
+        "roc_auc": -0.034308837804772896,
+        "recall": -0.01960252935862683
+      },
+      "passed": false
+    }
+  ],
+  "deployment_changed": false,
+  "screening_validity_established": false
+}
