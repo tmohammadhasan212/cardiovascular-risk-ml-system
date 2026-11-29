@@ -1,5 +1,6 @@
 """Replay privacy boundaries on synthetic examples and an isolated memory store."""
 
+import argparse
 import json
 from pathlib import Path
 import secrets
@@ -20,7 +21,7 @@ from src.models.missingness_study import ROOT,digest
 REPORTS=ROOT/'data/reports/privacy_security_v1'
 
 
-def main():
+def main(output_dir=REPORTS):
     plan=json.loads((ROOT/'experiments/diagnostic_feature_review_v1.json').read_text())
     for name,expected in plan['preserved_files'].items():
         if digest(ROOT/name)!=expected:raise ValueError(f'Historical artifact changed: {name}')
@@ -66,7 +67,7 @@ def main():
         if previous_override is None:app.dependency_overrides.pop(get_db,None)
         else:app.dependency_overrides[get_db]=previous_override
         memory.dispose()
-    REPORTS.mkdir(parents=True,exist_ok=True)
+    output_dir.mkdir(parents=True,exist_ok=True)
     sources=['src/config.py','app/security.py','app/main.py','app/api/routes_prediction.py','app/api/routes_history.py',
              'app/database/repository.py','app/database/connection.py','app/services/prediction_service.py',
              'app/schemas/prediction.py','app/templates/index.html','app/static/js/app.js','app/static/css/styles.css',
@@ -80,9 +81,12 @@ def main():
               'source_hashes':{name:digest(ROOT/name) for name in sources},
               'docker_compose_configuration':'validated with docker-compose config --quiet',
               'docker_image_build_run':'Separate execution evidence: data/reports/privacy_security_v1/docker_runtime.json (not rerun by this validator)'}
-    (REPORTS/'validation.json').write_text(json.dumps(evidence,indent=2)+'\n')
-    (REPORTS/'openapi.json').write_text(json.dumps(schema,indent=2)+'\n')
+    (output_dir/'validation.json').write_text(json.dumps(evidence,indent=2)+'\n')
+    (output_dir/'openapi.json').write_text(json.dumps(schema,indent=2)+'\n')
     print(json.dumps({k:v for k,v in evidence.items() if k!='source_hashes'},indent=2))
 
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--output-dir',type=Path,default=REPORTS)
+    main(parser.parse_args().output_dir)

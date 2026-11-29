@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "image": "cardio-ci:local",
+  "checks": {
+    "demo_numeric_example_1": true,
+    "demo_numeric_example_2": true,
+    "demo_numeric_example_3": true,
+    "demo_private_boundary_and_nonroot": true,
+    "operator_authorization_and_explicit_saves": true,
+    "named_volume_permissions_and_persistence_across_recreation": true
+  },
+  "scope": "Synthetic profiles; disposable Docker named volume; no host history mounts",
+  "cleanup_errors": []
+}

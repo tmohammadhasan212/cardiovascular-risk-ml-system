@@ -71,3 +71,7 @@ Thumbs.db
 /private/
 /exports/
 /heart_disease_classifications.csv
+
+# Local CI tools and transient run reports
+/.ci-tools/
+/.ci-output/

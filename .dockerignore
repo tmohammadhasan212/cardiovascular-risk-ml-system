@@ -1,4 +1,6 @@
 .git/
+.ci-tools/
+.ci-output/
 .venv/
 venv/
 __pycache__/

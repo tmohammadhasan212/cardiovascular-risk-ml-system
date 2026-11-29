@@ -10,6 +10,12 @@
 
 ---
 
+## Automated checks
+
+Automated checks are defined in [CI and local quality gates](docs/ci.md): tests,
+research-document consistency, tracked-file secret checks and Docker smoke tests.
+Hosted execution and required merge checks need GitHub activation; see that guide.
+
 ## Private history and demo defaults
 
 Application 2.2.0 does not save submissions by default. Use synthetic examples.

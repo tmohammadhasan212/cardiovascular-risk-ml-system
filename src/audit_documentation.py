@@ -1,5 +1,6 @@
 """Check published numbers against saved results without fitting or inference."""
 
+import argparse
 import hashlib
 import importlib
 import json
@@ -197,7 +198,7 @@ def replay_reports():
     return matches
 
 
-def main():
+def main(output_dir=REPORTS):
     checks.clear()
     verify_tables()
     replay = replay_reports()
@@ -220,10 +221,12 @@ def main():
                 'audit_source_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                 'manual_review_scope': 'Population/estimand labels, study-specific historical test counts, completion language, privacy and SHAP runtime descriptions; see report.md',
                 'document_hashes': {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in docs}}
-    REPORTS.mkdir(parents=True, exist_ok=True)
-    (REPORTS / 'validation.json').write_text(json.dumps(evidence, indent=2) + '\n')
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / 'validation.json').write_text(json.dumps(evidence, indent=2) + '\n')
     print(json.dumps({k: v for k, v in evidence.items() if k not in ['document_hashes', 'table_checks']}, indent=2))
 
 
 if __name__ == '__main__':
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--output-dir', type=Path, default=REPORTS)
+    main(parser.parse_args().output_dir)
