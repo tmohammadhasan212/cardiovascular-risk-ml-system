@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "date": "2026-11-29",
+  "docker_engine": "29.5.2",
+  "image": "sha256:4c72549b5e11b6e9deef3814474bf97e7996b98e33e2e333de05e738219d0e26",
+  "image_build": "passed",
+  "container_runtime": "passed",
+  "health": {
+    "status": "ok",
+    "model_loaded": true,
+    "database_connected": null,
+    "version": "2.2.0"
+  },
+  "synthetic_examples": [
+    {
+      "prediction": 0,
+      "model_score": 0.2165,
+      "not_stored": true
+    },
+    {
+      "prediction": 1,
+      "model_score": 0.8252,
+      "not_stored": true
+    },
+    {
+      "prediction": 1,
+      "model_score": 0.6925,
+      "not_stored": true
+    }
+  ],
+  "history_disabled_http_status": 403,
+  "disabled_explicit_save_http_status": 403,
+  "inside_container": {
+    "uid": 10001,
+    "cache_writable": true,
+    "history_database_exists": false,
+    "workspace_env_exists": false
+  },
+  "scope": "Default demo mode on loopback port 8768, no host data or history mounts",
+  "operator_mode_container_tested": false
+}

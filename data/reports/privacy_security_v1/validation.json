@@ -46,15 +46,15 @@
     "app/templates/index.html": "6b3c7bb812ed5602ad8109d82bea31bd16f786eeeb845a8a7e238349549363fe",
     "app/static/js/app.js": "3fd239bf8c19c70c9265efb20faab878ea70d88c4ad9fd1aa38c0e062beeaad7",
     "app/static/css/styles.css": "93a534ac5a937b3a8d53d597f418d28b2dc933eb417bb51fd5e8c3d21d1915f7",
-    "Dockerfile": "ed1547bbc42ee7cd505d8d151a9da233f55e8178e05cfd614dbe6931aed9946b",
+    "Dockerfile": "dae165d83d360fec20a44f92355b81b99d29b1b57d727fea6134b44d3816a287",
     "docker-compose.yml": "c77345ab4cfb06865f1605abbca12030b9f624e331acc95376714760ec28b097",
     ".dockerignore": "41bec571b91f72d0e9a4659a3eaa9244b6cf9ed92426ec81802bbf4d2bb6ab02",
     ".env.example": "fc72b5b4e95162c54149ee51d451f65e0b25d9b55d395b5f68a03e8e7152d28c",
     ".gitignore": "bed49c6a20753e32d632c333b433ba404ded34a8fd93262c799d50ab0ce4be00",
     "tests/test_privacy_security.py": "bf3c406d4bd7e7a257d0ab99dca75f36ad9d7d72fa07cf8d44b1ffb6376bd81c",
-    "src/validate_privacy_security.py": "6e90bcc0fc52b7ca2e34c44a1265e4780bf7f3bb3422068357f6e0ae8113a13a",
-    "docs/security_privacy.md": "d232ef63403fe6acd84c5dc813b48f135decb2606245637e4c57f99bf81b9363"
+    "src/validate_privacy_security.py": "14169d8cae7dc124a9c1c4426fca36879b883ca336886eeb8da6cef603178cb2",
+    "docs/security_privacy.md": "dd789fedcd04072d1ea45889feb33076864b40dfdddd1709262204b9a233a004"
   },
   "docker_compose_configuration": "validated with docker-compose config --quiet",
-  "docker_image_build_run": "not performed; local Docker/Colima daemon unavailable"
+  "docker_image_build_run": "Separate execution evidence: data/reports/privacy_security_v1/docker_runtime.json (not rerun by this validator)"
 }

@@ -8,7 +8,7 @@ History storage is disabled by default. Enabling it requires a server-side opera
 - `validation.json` and `validation.log`: synthetic inference and isolated in-memory history checks; all 469 protected historical artifacts retain their recorded hashes. Three synthetic numerical examples retain their original outputs. No new research holdout scoring was performed.
 - `openapi.json`: current API contract with optional public inference and required private-history authorization.
 - `visual_qa.json`: observed desktop/mobile checks using isolated temporary synthetic history.
-- `container_checks.json`: Compose configuration validation passed. Docker image build/run remains unverified because the local Docker/Colima daemon was unavailable.
+- `container_checks.json`: Compose configuration validation passed. The initial daemon limitation was subsequently resolved; `docker_runtime.json` records a successful image build and default-demo runtime check on 2026-11-29. Operator-mode container persistence remains untested.
 
 Validation did not read or modify existing user history. An empty root database accidentally created by an initial test was verified empty and removed; the test was corrected to avoid application startup against the workspace database. The final full suite did not recreate it. Browser checks used separate temporary databases and a synthetic key.
 

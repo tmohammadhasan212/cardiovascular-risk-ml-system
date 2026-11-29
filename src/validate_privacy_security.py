@@ -79,7 +79,7 @@ def main():
               'database_scope':'In-memory validation database only',
               'source_hashes':{name:digest(ROOT/name) for name in sources},
               'docker_compose_configuration':'validated with docker-compose config --quiet',
-              'docker_image_build_run':'not performed; local Docker/Colima daemon unavailable'}
+              'docker_image_build_run':'Separate execution evidence: data/reports/privacy_security_v1/docker_runtime.json (not rerun by this validator)'}
     (REPORTS/'validation.json').write_text(json.dumps(evidence,indent=2)+'\n')
     (REPORTS/'openapi.json').write_text(json.dumps(schema,indent=2)+'\n')
     print(json.dumps({k:v for k,v in evidence.items() if k!='source_hashes'},indent=2))

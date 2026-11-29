@@ -28,7 +28,8 @@ RUN python -c "import sklearn, shap, fastapi, sqlalchemy; print('Container depen
 
 # Serve without root privileges; private history has its own writable directory.
 RUN useradd --system --uid 10001 --create-home cardio && \
-    mkdir -p /app/private && chown cardio:cardio /app/private && chmod 700 /app/private
+    mkdir -p /app/private /tmp/matplotlib && \
+    chown cardio:cardio /app/private /tmp/matplotlib && chmod 700 /app/private /tmp/matplotlib
 USER cardio
 
 # Expose API port

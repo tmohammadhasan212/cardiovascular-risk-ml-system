@@ -131,10 +131,12 @@ readiness and a fresh-process no-database demo. Browser checks cover demo mode,
 bad key, authorized unlock/save and lock/reload on desktop/mobile. All current
 model weights and previous scientific artifacts are preserved.
 
-`docker-compose config --quiet` passes. Docker image build/run was not performed
-because the local Docker/Colima daemon was not running. Container runtime and
-volume permissions therefore still need an actual build/run check in an
-available Docker environment; this is not reported as passed.
+`docker-compose config --quiet` passes. A subsequent Docker/Colima startup, image
+build and default-demo runtime check passed on 2026-11-29. Three synthetic outputs
+were unchanged, history remained disabled and no database was created. The
+process ran as UID 10001 with a writable plotting cache. See
+`data/reports/privacy_security_v1/docker_runtime.json`. Operator-mode persistence
+and Compose volume permissions inside a container have not been tested.
 
 Evidence: `data/reports/privacy_security_v1/`. Reproduce application checks with:
 
