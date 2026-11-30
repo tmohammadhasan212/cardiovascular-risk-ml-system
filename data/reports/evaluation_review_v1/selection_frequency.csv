@@ -1,0 +1,6 @@
+scheme,family,selected_folds
+held_out_site,Logistic Regression,3
+held_out_site,Random Forest,9
+stratified_split,Logistic Regression,8
+stratified_split,Random Forest,1
+stratified_split,Support Vector Machine,6

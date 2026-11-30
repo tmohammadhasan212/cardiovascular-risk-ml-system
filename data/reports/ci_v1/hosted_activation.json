@@ -1,0 +1,28 @@
+{
+  "repository": "https://github.com/tmohammadhasan212/cardiovascular-risk-ml-system",
+  "branch": "codex/research-integrity-ci",
+  "pull_request": "https://github.com/tmohammadhasan212/cardiovascular-risk-ml-system/pull/1",
+  "initial_remote_head": "581e6ef8efe2d12bcb17d8e7210a5932749cff91",
+  "verified_original_zip_files_identical": 60,
+  "history_connection_commit": "df6ee76838a2eb4a427617d4813dfe3adef06839",
+  "force_push_used": false,
+  "main_content_modified": false,
+  "branch_protection": {
+    "required_check": "CI required",
+    "app_id": 15368,
+    "strict": true,
+    "enforce_admins": true,
+    "allow_force_pushes": false,
+    "allow_deletions": false
+  },
+  "first_hosted_run": "https://github.com/tmohammadhasan212/cardiovascular-risk-ml-system/actions/runs/46250793827",
+  "first_run_conclusion": "failure",
+  "first_run_docker": "success",
+  "first_run_application_tests": "259 passed, 1 failed: cross-platform exact-float assertion",
+  "corrections": [
+    "Use existing absolute 1e-12 replay tolerance for cross-platform outputs; preserve exact native records and confusion counts",
+    "Explicitly upload hidden .ci-output diagnostics"
+  ],
+  "current_status_source": "https://github.com/tmohammadhasan212/cardiovascular-risk-ml-system/actions",
+  "scope": "Activation-time snapshot; see live Actions results for subsequent runs"
+}

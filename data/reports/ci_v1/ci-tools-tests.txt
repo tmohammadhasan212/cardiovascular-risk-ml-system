@@ -1,0 +1,9 @@
+test_private_paths (test_repository_guard.RepositoryGuardTests.test_private_paths) ... ok
+test_public_research_paths (test_repository_guard.RepositoryGuardTests.test_public_research_paths) ... ok
+test_allowlist_does_not_hide_real_credential_shapes (test_secret_scan.SecretScanTests.test_allowlist_does_not_hide_real_credential_shapes) ... ok
+test_known_manifest_hash_is_not_a_credential (test_secret_scan.SecretScanTests.test_known_manifest_hash_is_not_a_credential) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.512s
+
+OK

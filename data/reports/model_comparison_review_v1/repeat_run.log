@@ -1,0 +1,29 @@
+stratified_split seed 17 fold 1: seven families + dummy; controls reproduced
+stratified_split seed 17 fold 2: seven families + dummy; controls reproduced
+stratified_split seed 17 fold 3: seven families + dummy; controls reproduced
+stratified_split seed 17 fold 4: seven families + dummy; controls reproduced
+stratified_split seed 17 fold 5: seven families + dummy; controls reproduced
+stratified_split seed 42 fold 1: seven families + dummy; controls reproduced
+stratified_split seed 42 fold 2: seven families + dummy; controls reproduced
+stratified_split seed 42 fold 3: seven families + dummy; controls reproduced
+stratified_split seed 42 fold 4: seven families + dummy; controls reproduced
+stratified_split seed 42 fold 5: seven families + dummy; controls reproduced
+stratified_split seed 73 fold 1: seven families + dummy; controls reproduced
+stratified_split seed 73 fold 2: seven families + dummy; controls reproduced
+stratified_split seed 73 fold 3: seven families + dummy; controls reproduced
+stratified_split seed 73 fold 4: seven families + dummy; controls reproduced
+stratified_split seed 73 fold 5: seven families + dummy; controls reproduced
+held_out_site seed 17 fold 1: seven families + dummy; controls reproduced
+held_out_site seed 17 fold 2: seven families + dummy; controls reproduced
+held_out_site seed 17 fold 3: seven families + dummy; controls reproduced
+held_out_site seed 17 fold 4: seven families + dummy; controls reproduced
+held_out_site seed 42 fold 1: seven families + dummy; controls reproduced
+held_out_site seed 42 fold 2: seven families + dummy; controls reproduced
+held_out_site seed 42 fold 3: seven families + dummy; controls reproduced
+held_out_site seed 42 fold 4: seven families + dummy; controls reproduced
+held_out_site seed 73 fold 1: seven families + dummy; controls reproduced
+held_out_site seed 73 fold 2: seven families + dummy; controls reproduced
+held_out_site seed 73 fold 3: seven families + dummy; controls reproduced
+held_out_site seed 73 fold 4: seven families + dummy; controls reproduced
+Saved 27 paired family comparisons; no new winner selected
+PASS: adding diagnostic prediction timing preserved every family metric and inherited training selection; timings are not claimed deterministic.

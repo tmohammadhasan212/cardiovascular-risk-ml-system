@@ -1,8 +1,10 @@
-"""Configuration settings for the cardiovascular risk machine learning system."""
+"""Configuration for the heart-disease classification research system."""
 
 from pathlib import Path
 from typing import List
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic import SecretStr, Field, model_validator
+from src.problem_definition import PROJECT_TITLE
 
 
 class Settings(BaseSettings):
@@ -12,18 +14,35 @@ class Settings(BaseSettings):
     RAW_DATA_PATH: Path = DATA_DIR / "raw" / "heart_disease.csv"
     PROCESSED_DATA_DIR: Path = DATA_DIR / "processed"
     MODELS_DIR: Path = BASE_DIR / "models"
-    MODEL_PATH: Path = MODELS_DIR / "best_model.joblib"
-    METADATA_PATH: Path = MODELS_DIR / "model_metadata.json"
+    ACTIVE_MODEL_DIR: Path = MODELS_DIR / "deployed" / "multicenter-app-1"
+    MODEL_PATH: Path = ACTIVE_MODEL_DIR / "model.joblib"
+    METADATA_PATH: Path = ACTIVE_MODEL_DIR / "metadata.json"
 
     # Application settings
-    APP_NAME: str = "Cardiovascular Risk ML System"
-    APP_VERSION: str = "1.0.0"
+    APP_NAME: str = PROJECT_TITLE
+    APP_VERSION: str = "2.2.0"
     APP_ENV: str = "development"
-    DEBUG: bool = True
+    DEBUG: bool = False
     PORT: int = 8000
 
     # Persistence settings
     DATABASE_URL: str = "sqlite:///./cardio_risk.db"
+
+    # History is private, optional, and never enabled by a request alone.
+    HISTORY_ENABLED: bool = False
+    HISTORY_API_KEY: SecretStr | None = None
+    CORS_ORIGINS: List[str] = Field(default_factory=list)
+    MAX_BATCH_SIZE: int = Field(20, ge=1, le=100)
+
+    @model_validator(mode="after")
+    def validate_security_configuration(self):
+        if self.HISTORY_ENABLED:
+            key = self.HISTORY_API_KEY.get_secret_value() if self.HISTORY_API_KEY else ""
+            if len(key) < 32 or not key.isascii() or any(c.isspace() for c in key):
+                raise ValueError("Enabled history requires an ASCII access key of at least32 characters without whitespace")
+        if "*" in self.CORS_ORIGINS:
+            raise ValueError("CORS requires explicit origins; wildcard origins are not supported")
+        return self
 
     # Reproducibility & ML parameters
     RANDOM_STATE: int = 42
@@ -72,6 +91,7 @@ class Settings(BaseSettings):
         env_file=".env",
         env_file_encoding="utf-8",
         extra="ignore",
+        hide_input_in_errors=True,
     )
 
 

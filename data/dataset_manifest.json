@@ -1,0 +1,33 @@
+{
+  "source": "https://archive.ics.uci.edu/dataset/45/heart+disease",
+  "archive_url": "https://archive.ics.uci.edu/static/public/45/heart%2Bdisease.zip",
+  "doi": "10.24432/C52P4X",
+  "license": "CC BY 4.0",
+  "archive_sha256": "b17cd273da9ce1caa4710fce80227ea454d4dbf9fcbc8e6a9121672751563adc",
+  "files": [
+    {
+      "site": "cleveland",
+      "filename": "processed.cleveland.data",
+      "rows": 303,
+      "sha256": "a74b7efa387bc9d108d7d0115d831fe9b414b29ae7124f331b622b4efa0427c8"
+    },
+    {
+      "site": "hungarian",
+      "filename": "processed.hungarian.data",
+      "rows": 294,
+      "sha256": "d1ad108f785768cd3d7e82dc522e6f5a61eea93cccfb3a46ee8076f73fc3d796"
+    },
+    {
+      "site": "switzerland",
+      "filename": "processed.switzerland.data",
+      "rows": 123,
+      "sha256": "834a405ccf5b66ab4056bb77794adc8df0b7125186454c0a1d002d33c6c3b314"
+    },
+    {
+      "site": "va",
+      "filename": "processed.va.data",
+      "rows": 200,
+      "sha256": "e7c93d8d0d2acdadfa4c5e8de768e2191e7f618b952e29623f1f0d5949ff6b8f"
+    }
+  ]
+}

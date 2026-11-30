@@ -1,4 +1,4 @@
-/* Modern Health-Tech Design System for Cardiovascular Risk ML System */
+/* Presentation of the heart-disease classification research prototype. */
 :root {
   --primary: #0284c7;
   --primary-hover: #0369a1;
@@ -400,11 +400,11 @@ main.container {
   border-radius: 4px;
 }
 
-.bar-pill.risk {
+.bar-pill.raises-score {
   background: var(--danger);
 }
 
-.bar-pill.protective {
+.bar-pill.lowers-score {
   background: var(--success);
 }
 
@@ -502,3 +502,29 @@ table.data-table tr:hover {
   margin-left: 0.35rem;
   font-weight: 700;
 }
+
+.model-context, .form-help { color: var(--text-muted); font-size: .85rem; line-height: 1.6; margin-bottom: 1rem; }
+.inline-error { color: #991b1b; background: #fef2f2; padding: .8rem; margin-top: 1rem; border: 1px solid #fecaca; border-radius: var(--radius-sm); }
+.limitations-list { color: var(--text-muted); font-size: .85rem; padding-left: 1.2rem; margin: 1rem 0; }
+.limitations-list li { margin-bottom: .5rem; }
+.analytics-charts { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.analytics-charts > *, .assessment-grid > * { min-width: 0; }
+canvas { max-width: 100%; height: auto; }
+.btn-submit:disabled { opacity: .65; cursor: wait; }
+@media (max-width: 700px) {
+  .header-container { flex-direction: column; align-items: flex-start; gap: .8rem; padding: 1rem; }
+  nav.tab-nav { width: 100%; overflow-x: auto; }
+  .tab-btn { flex-shrink: 0; padding: .6rem; font-size: .8rem; }
+  main.container { padding: 0 1rem; }
+  .card { padding: 1rem; }
+  .card-header { align-items: flex-start; flex-wrap: wrap; gap: .6rem; }
+  .quick-fill-bar { flex-wrap: wrap; margin-bottom: 0; }
+  .form-row, .analytics-charts { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* Hidden private controls must remain hidden regardless of component layout. */
+[hidden] { display: none !important; }
+#history-unlock, #history-lock { min-height: 44px; }

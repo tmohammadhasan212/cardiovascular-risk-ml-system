@@ -1,0 +1,167 @@
+{
+  "experiment_id": "missingness_error_reduction_v1",
+  "protocol_date": "2026-11-26",
+  "source_cohort": "data/processed/heart_disease_multicenter.csv",
+  "source_cohort_sha256": "8580b4a97bad755ff5c738432bcd7e801ad7abe451b4698ba87cda2d961c060b",
+  "source_partition_report": "data/reports/model_selection/combined.json",
+  "source_partition_report_sha256": "4149e210982b492412c91e35063a63d1a245379668c366dbbce18f8f8cb7f733",
+  "training_records": 734,
+  "reused_source_holdout_records": 184,
+  "external_data_policy": "No external cohort, external labels, or previous external-performance reports are read for fitting, selection, calibration, threshold search, or evaluation.",
+  "feature_sets": {
+    "all13": [
+      "age",
+      "sex",
+      "cp",
+      "trestbps",
+      "chol",
+      "fbs",
+      "restecg",
+      "thalach",
+      "exang",
+      "oldpeak",
+      "slope",
+      "ca",
+      "thal"
+    ],
+    "without_ca_thal": [
+      "age",
+      "sex",
+      "cp",
+      "trestbps",
+      "chol",
+      "fbs",
+      "restecg",
+      "thalach",
+      "exang",
+      "oldpeak",
+      "slope"
+    ]
+  },
+  "preprocessing": [
+    "median_mode",
+    "median_mode_indicators",
+    "scaled_knn5_mode"
+  ],
+  "numeric_knn": "StandardScaler fit on observed training values before KNNImputer(n_neighbors=5,weights=distance,keep_empty_features=True).",
+  "categorical_policy": "most-frequent imputation with keep_empty_features; one-hot unknown=ignore; indicators only in indicators variant.",
+  "model_grids": {
+    "Logistic Regression": {
+      "classifier__C": [
+        0.1,
+        1.0
+      ],
+      "classifier__class_weight": [
+        null,
+        "balanced"
+      ]
+    },
+    "K-Nearest Neighbors": {
+      "classifier__n_neighbors": [
+        5,
+        21
+      ],
+      "classifier__weights": [
+        "uniform",
+        "distance"
+      ]
+    },
+    "Decision Tree": {
+      "classifier__max_depth": [
+        3,
+        null
+      ],
+      "classifier__class_weight": [
+        null,
+        "balanced"
+      ]
+    },
+    "Random Forest": {
+      "classifier__max_depth": [
+        6,
+        null
+      ],
+      "classifier__class_weight": [
+        null,
+        "balanced"
+      ]
+    },
+    "Support Vector Machine": {
+      "classifier__C": [
+        0.1,
+        1.0
+      ],
+      "classifier__class_weight": [
+        null,
+        "balanced"
+      ]
+    },
+    "AdaBoost": {
+      "classifier__learning_rate": [
+        0.1,
+        1.0
+      ],
+      "classifier__n_estimators": [
+        50,
+        100
+      ]
+    },
+    "Gradient Boosting": {
+      "classifier__learning_rate": [
+        0.05,
+        0.1
+      ],
+      "classifier__max_depth": [
+        2,
+        3
+      ]
+    }
+  },
+  "configurations_per_family_per_preprocessing": 4,
+  "variants": 6,
+  "family_count": 7,
+  "model_selection": "Unweighted mean inner held-out-source-site ROC-AUC; alphabetical candidate-key tie break.",
+  "matched_control": "all13 + median_mode, with the same new classifier grids and class-weight options; not the deployed model-selection procedure.",
+  "outer_validation": "Four source training centers held out in turn; all variant/family/parameter and postprocessing choices repeated on outer training only.",
+  "calibration": "Monotone sigmoid of probability logits; trained on source out-of-fold base scores. Choose raw or sigmoid by mean site log loss from cross-fitted calibration paths. Ties prefer raw.",
+  "sigmoid_optimizer": {
+    "slope_bounds": [
+      0.001,
+      20.0
+    ],
+    "intercept_bounds": [
+      -20.0,
+      20.0
+    ],
+    "l2": 1e-06,
+    "probability_clip": 1e-06
+  },
+  "postprocessing_crossfit": "For each calibration validation site: base fit excludes that site; sigmoid training uses base OOF scores generated exclusively inside the remaining sites. Hyperparameters are held fixed conditional on inner selection; outer site remains excluded from everything.",
+  "threshold": "Maximize unweighted mean site balanced accuracy on chosen cross-fitted score; grid 0.10..0.90 by 0.01; ties closest to 0.5 then lower numeric threshold.",
+  "calibration_selection_tolerance": 1e-06,
+  "clinical_error_costs": "Not specified; balanced accuracy is an equal-class research criterion, not a clinical utility function.",
+  "primary_comparison": "Nested held-out-training-site macro balanced accuracy: complete candidate procedure versus native matched control.",
+  "secondary_metrics": [
+    "accuracy",
+    "precision",
+    "recall",
+    "specificity",
+    "f1",
+    "roc_auc",
+    "false_positive_count",
+    "false_negative_count",
+    "brier_score",
+    "log_loss"
+  ],
+  "stages": [
+    "matched_control_native",
+    "candidate_native",
+    "candidate_calibrated_0.5",
+    "candidate_calibrated_tuned_threshold"
+  ],
+  "holdout_policy": "Freeze final source-only model, calibrator and threshold before evaluating the reused 184-record holdout; do not select by holdout performance.",
+  "deployed_reference": "Descriptive evaluation only on reused source holdout; no nested comparison because its original parameters used all source training records.",
+  "seed": 42,
+  "deployment": "Separate research candidate; no promotion or changes to active model, main cohorts, or external experiments.",
+  "inference_limits": "Only four historical centers; fold SD is not a confidence interval; reused source benchmarks cannot confirm prospective improvement."
+}

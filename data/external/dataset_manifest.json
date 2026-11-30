@@ -1,0 +1,42 @@
+{
+  "verified_on": "2026-11-26",
+  "purpose": "Source screening only; excluded from active training and serving.",
+  "datasets": [
+    {
+      "uci_id": 412,
+      "name": "Z-Alizadeh Sani",
+      "source": "https://archive.ics.uci.edu/dataset/412/z",
+      "archive_url": "https://archive.ics.uci.edu/static/public/412/z%2Balizadeh%2Bsani.zip",
+      "archive_sha256": "48210a6623fa6112423d9bc357f72fe3fca12ae77866e63e08632e15d95b724e",
+      "license": "CC BY 4.0",
+      "doi": "10.24432/C5Q31T",
+      "expected_rows": 303,
+      "files": [
+        {
+          "filename": "Z-Alizadeh sani dataset.xlsx",
+          "sha256": "90fefd4ecdb6263b3f2a260bb2b5d3b9fa92ba35d626dd56ad8c6db5fbbad163"
+        }
+      ]
+    },
+    {
+      "uci_id": 145,
+      "name": "Statlog Heart",
+      "source": "https://archive.ics.uci.edu/dataset/145/statlog+heart",
+      "archive_url": "https://archive.ics.uci.edu/static/public/145/statlog%2Bheart.zip",
+      "archive_sha256": "04e44018af4f4b32008029fbfb1079e112d3b372bb032dd1ae361c74d7528b2c",
+      "license": "CC BY 4.0",
+      "doi": "10.24432/C57303",
+      "expected_rows": 270,
+      "files": [
+        {
+          "filename": "heart.dat",
+          "sha256": "f5f3b4204c285bafadd85cb735f38b47689f2be7047feb172dcbeab648110bf9"
+        },
+        {
+          "filename": "heart.doc",
+          "sha256": "4e1c153ddcb6e718c125edcb2d7c47c3db9c97282a358957753f9c2ad987054e"
+        }
+      ]
+    }
+  ]
+}

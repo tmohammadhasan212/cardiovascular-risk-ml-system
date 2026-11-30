@@ -1,0 +1,9 @@
+site,metric,rank_spearman
+cleveland,roc_auc,0.6853032386925972
+cleveland,neg_brier_score,0.74101894915541
+hungarian,roc_auc,0.6353688131263042
+hungarian,neg_brier_score,0.7845423605559584
+switzerland,roc_auc,0.23383791034931004
+switzerland,neg_brier_score,0.3218710060102268
+va,roc_auc,0.5745944049142231
+va,neg_brier_score,0.5635445125120265

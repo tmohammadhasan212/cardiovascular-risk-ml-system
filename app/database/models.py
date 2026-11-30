@@ -3,6 +3,7 @@
 from datetime import datetime, timezone
 from sqlalchemy import Boolean, Column, DateTime, Float, Integer, String, Text
 from app.database.connection import Base
+from src.problem_definition import VERIFIED_MODEL_VERSIONS, prediction_semantics
 
 
 class PredictionRecord(Base):
@@ -42,6 +43,8 @@ class PredictionRecord(Base):
     def to_dict(self):
         """Serialize record to dictionary."""
         return {
+            **prediction_semantics(self.prediction, self.probability, self.risk_tier,
+                                   verified=self.model_version in VERIFIED_MODEL_VERSIONS),
             "id": self.id,
             "created_at": self.created_at.isoformat() if self.created_at else None,
             "patient_data": {
@@ -63,7 +66,13 @@ class PredictionRecord(Base):
             "probability": self.probability,
             "risk_tier": self.risk_tier,
             "model_version": self.model_version,
+            "input_schema_version": self.input_schema_version,
         }
+
+    @property
+    def input_schema_version(self):
+        # Preserve existing rows as recorded; never infer or recode their category values.
+        return "uci-heart-v1" if self.model_version.startswith("multicenter-app-") else "legacy-unverified"
 
 
 class ModelVersion(Base):

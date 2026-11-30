@@ -1,0 +1,17 @@
+{
+  "protocol_sha256": "305e3793ded81d8a7631718956512b8f043da6bd88f97a7e7b1694b55b3727b4",
+  "cases": 734,
+  "prediction_rows": 2936,
+  "group_metric_rows": 2112,
+  "disparity_rows": 84,
+  "resamples": 2000,
+  "weights_sha256": "3fff9d01b321232aee77e036350ec924caf52d18ac46d38ede08fb67e675051d",
+  "holdout_scored": false,
+  "external_used": false,
+  "model_changed": false,
+  "fairness_established": false,
+  "source_hashes": {
+    "src/models/fairness_review.py": "1e201a2da10e5d5a0bea059400c5c51498f8fba549db8a802ba9e66e4895105d",
+    "src/models/review_inputs.py": "ea0102f07cb621aae82f056c506bea0dbc8d0eed5f0c5cb1fd6a3c39b7bc060d"
+  }
+}

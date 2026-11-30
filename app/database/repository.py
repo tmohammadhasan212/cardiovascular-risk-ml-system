@@ -16,6 +16,7 @@ class PredictionRepository:
         db: Session,
         patient_data: Dict[str, Any],
         prediction_result: Dict[str, Any],
+        *, commit: bool = True,
     ) -> PredictionRecord:
         """Persist a new patient prediction assessment."""
         top_features_json = None
@@ -43,7 +44,9 @@ class PredictionRepository:
             model_version=str(prediction_result.get("model_version", "1.0.0")),
         )
         db.add(record)
-        db.commit()
+        db.flush()
+        if commit:
+            db.commit()
         db.refresh(record)
         return record
 

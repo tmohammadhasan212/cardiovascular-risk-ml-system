@@ -1,0 +1,182 @@
+{
+  "existing_eligible_records": 918,
+  "accepted_new_training_records": 0,
+  "active_model_version": "multicenter-app-1",
+  "active_model_training_records": 734,
+  "active_model_test_records": 184,
+  "source_manifest": {
+    "verified_on": "2026-11-26",
+    "purpose": "Source screening only; excluded from active training and serving.",
+    "datasets": [
+      {
+        "uci_id": 412,
+        "name": "Z-Alizadeh Sani",
+        "source": "https://archive.ics.uci.edu/dataset/412/z",
+        "archive_url": "https://archive.ics.uci.edu/static/public/412/z%2Balizadeh%2Bsani.zip",
+        "archive_sha256": "48210a6623fa6112423d9bc357f72fe3fca12ae77866e63e08632e15d95b724e",
+        "license": "CC BY 4.0",
+        "doi": "10.24432/C5Q31T",
+        "expected_rows": 303,
+        "files": [
+          {
+            "filename": "Z-Alizadeh sani dataset.xlsx",
+            "sha256": "90fefd4ecdb6263b3f2a260bb2b5d3b9fa92ba35d626dd56ad8c6db5fbbad163"
+          }
+        ]
+      },
+      {
+        "uci_id": 145,
+        "name": "Statlog Heart",
+        "source": "https://archive.ics.uci.edu/dataset/145/statlog+heart",
+        "archive_url": "https://archive.ics.uci.edu/static/public/145/statlog%2Bheart.zip",
+        "archive_sha256": "04e44018af4f4b32008029fbfb1079e112d3b372bb032dd1ae361c74d7528b2c",
+        "license": "CC BY 4.0",
+        "doi": "10.24432/C57303",
+        "expected_rows": 270,
+        "files": [
+          {
+            "filename": "heart.dat",
+            "sha256": "f5f3b4204c285bafadd85cb735f38b47689f2be7047feb172dcbeab648110bf9"
+          },
+          {
+            "filename": "heart.doc",
+            "sha256": "4e1c153ddcb6e718c125edcb2d7c47c3db9c97282a358957753f9c2ad987054e"
+          }
+        ]
+      }
+    ]
+  },
+  "statlog": {
+    "records": 270,
+    "exact_feature_matches": 270,
+    "matching_labels": 270,
+    "decision": "exclude_from_expansion_and_external_validation",
+    "reason": "All current rows exactly match existing feature vectors and binary labels."
+  },
+  "z_alizadeh_sani": {
+    "records": 303,
+    "source_columns": [
+      "Age",
+      "Weight",
+      "Length",
+      "Sex",
+      "BMI",
+      "DM",
+      "HTN",
+      "Current Smoker",
+      "EX-Smoker",
+      "FH",
+      "Obesity",
+      "CRF",
+      "CVA",
+      "Airway disease",
+      "Thyroid Disease",
+      "CHF",
+      "DLP",
+      "BP",
+      "PR",
+      "Edema",
+      "Weak Peripheral Pulse",
+      "Lung rales",
+      "Systolic Murmur",
+      "Diastolic Murmur",
+      "Typical Chest Pain",
+      "Dyspnea",
+      "Function Class",
+      "Atypical",
+      "Nonanginal",
+      "Exertional CP",
+      "LowTH Ang",
+      "Q Wave",
+      "St Elevation",
+      "St Depression",
+      "Tinversion",
+      "LVH",
+      "Poor R Progression",
+      "BBB",
+      "FBS",
+      "CR",
+      "TG",
+      "LDL",
+      "HDL",
+      "BUN",
+      "ESR",
+      "HB",
+      "K",
+      "Na",
+      "WBC",
+      "Lymph",
+      "Neut",
+      "PLT",
+      "EF-TTE",
+      "Region RWMA",
+      "VHD",
+      "Cath"
+    ],
+    "source_shape": [
+      303,
+      56
+    ],
+    "missing_source_cells": 0,
+    "full_source_duplicate_rows": 0,
+    "target_counts": {
+      "0": 87,
+      "1": 216
+    },
+    "target_definition": "Source Cath: Cad=1, Normal=0; CAD narrowing >=50% per UCI.",
+    "sex_codes": {
+      "Male": 176,
+      "Fmale": 127
+    },
+    "direct_or_derived_shared_features": [
+      "age",
+      "sex",
+      "fbs"
+    ],
+    "conditional_mapping": {
+      "BP_to_trestbps": "mmHg agrees; resting systolic/admission context not established by the reviewed table. BP retained under its native name."
+    },
+    "unsupported_active_features": [
+      "cp",
+      "chol",
+      "restecg",
+      "thalach",
+      "exang",
+      "oldpeak",
+      "slope",
+      "ca",
+      "thal"
+    ],
+    "source_ranges": {
+      "Age": {
+        "min": 30.0,
+        "max": 86.0
+      },
+      "BP": {
+        "min": 90.0,
+        "max": 190.0
+      },
+      "FBS": {
+        "min": 62.0,
+        "max": 400.0
+      }
+    },
+    "decision": "retain_separately_as_source_distinct_candidate_not_poolable_with_active_13_features",
+    "independence": "Donor institution differs from the four UCI sites; patient-level disjointness cannot be proven without shared identifiers. No full-schema overlap test is possible.",
+    "forbidden_substitutions": {
+      "PR": "Resting pulse is not maximum exercise heart rate.",
+      "LDL/HDL/TG": "None is total serum cholesterol.",
+      "St Depression": "Binary indicator is not continuous exercise oldpeak.",
+      "Typical Chest Pain/Atypical/Nonanginal": "Separate indicators do not establish the four-class UCI cp variable.",
+      "Cath/LAD/LCX/RCA": "Outcome or angiographic target proxies must not be used as predictors."
+    }
+  },
+  "screened_not_acquired": [
+    {
+      "uci_id": 411,
+      "decision": "do_not_count_as_303_additional_independent_people",
+      "reason": "UCI describes an extension of the same named cohort with added angiographic variables.",
+      "source": "https://archive.ics.uci.edu/dataset/411/extention+of+z+alizadeh+sani+dataset"
+    }
+  ]
+}

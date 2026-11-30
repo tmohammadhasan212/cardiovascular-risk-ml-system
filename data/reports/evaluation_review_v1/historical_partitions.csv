@@ -1,0 +1,6 @@
+partition,train_records,test_records,outer_and_inner_record_feature_isolation,site_grouped,combined_holdout_rows_used_as_training_in_this_historical_partition,nested_outer_folds,benchmark_status
+combined,734,184,passed,False,0,5,previously_exposed_historical_source
+leave_out_cleveland,615,303,passed,True,129,0,previously_exposed_historical_source
+leave_out_hungarian,625,293,passed,True,120,0,previously_exposed_historical_source
+leave_out_switzerland,795,123,passed,True,157,0,previously_exposed_historical_source
+leave_out_va,719,199,passed,True,146,0,previously_exposed_historical_source

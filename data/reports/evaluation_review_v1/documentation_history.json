@@ -1,0 +1,9 @@
+{
+  "old_methodology_sha256": "e53eedd0dc4f6ffd445d51babc01e6818b3c91c80e42450053f2fcbc58dc9cb1",
+  "archive": "docs/archive/methodology_original.md",
+  "archive_sha256": "01134c624c379d025ec1146778cc705a8ab47ce7837ff7a8789453e786d1e1d7",
+  "note": "Original wording retained as historical narrative; current methodology replaced by evaluation-aware description. No old experiment reports rewritten.",
+  "current_methodology_sha256": "fcbb29335c308522818aafb9d475cd88cd5ebf783dc2e189f81a897db669605f",
+  "current_readme_sha256": "b91a08f089a8ee7b0c8d54691e195cc3e79b5488038d096097b7d8831c183f71",
+  "checked_local_markdown_links": true
+}

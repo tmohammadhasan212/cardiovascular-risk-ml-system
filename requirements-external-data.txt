@@ -1,0 +1,4 @@
+# Optional dataset-audit tooling; production dependencies remain unchanged.
+-r requirements-phase1.lock.txt
+openpyxl==3.1.5
+et-xmlfile==2.0.0

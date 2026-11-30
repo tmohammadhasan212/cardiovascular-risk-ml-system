@@ -1,0 +1,23 @@
+{
+  "status": "passed_locally",
+  "date": "2026-11-29",
+  "application_tests_passed": 260,
+  "application_warnings": 6,
+  "ci_tool_tests_passed": 4,
+  "workflow_actionlint": "passed",
+  "dependency_check": "passed",
+  "javascript_syntax": "passed",
+  "tracked_tree_secret_scan": "passed",
+  "private_artifact_path_guard": "passed",
+  "documentation_numeric_cells_checked": 216,
+  "generated_reports_reproduced": 11,
+  "protected_historical_files_unchanged": 469,
+  "synthetic_privacy_regression": "passed",
+  "docker_image_build": "passed",
+  "docker_demo_and_operator_volume_smoke": "passed",
+  "compose_configuration": "passed (standalone docker-compose)",
+  "github_hosted_run": "not run; workspace has no Git remote",
+  "required_branch_protection": "not configured",
+  "scientific_models_or_results_modified": false,
+  "host_environment": "macOS arm64; Docker Linux arm64. Ubuntu x86-64 hosted jobs remain unexecuted."
+}

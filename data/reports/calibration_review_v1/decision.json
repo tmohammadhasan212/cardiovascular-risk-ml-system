@@ -1,0 +1,25 @@
+{
+  "passed": false,
+  "designs": [
+    {
+      "scheme": "held_out_site",
+      "selected_minus_raw": {
+        "brier_score": -0.010562677465192682,
+        "log_loss": 0.12957861203971133,
+        "roc_auc": 7.747933884294511e-05
+      },
+      "passed": false
+    },
+    {
+      "scheme": "stratified_split",
+      "selected_minus_raw": {
+        "brier_score": -0.033218161579594147,
+        "log_loss": -0.08887481598732117,
+        "roc_auc": 0.0
+      },
+      "passed": true
+    }
+  ],
+  "deployment_changed": false,
+  "clinical_calibration_established": false
+}

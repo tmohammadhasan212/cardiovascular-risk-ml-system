@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "source_cases": 734,
+  "full_input_prediction_rows_reused": 2936,
+  "group_metric_rows_reproduced": 2112,
+  "disparity_rows_reproduced": 84,
+  "shared_conditional_resamples_reproduced": 2000,
+  "empty_single_class_groups_are_explicit": true,
+  "protected_historical_files_unchanged": 469,
+  "model_fitted": false,
+  "holdout_scored": false,
+  "external_scored": false,
+  "fairness_established": false,
+  "source_hashes": {
+    "src/models/review_inputs.py": "ea0102f07cb621aae82f056c506bea0dbc8d0eed5f0c5cb1fd6a3c39b7bc060d",
+    "src/models/fairness_review.py": "1e201a2da10e5d5a0bea059400c5c51498f8fba549db8a802ba9e66e4895105d",
+    "src/models/diagnostic_feature_review.py": "c34d40d7df0881b7c2eb0e680b33381f7d0c75995981b1b010d4efadae077c1b",
+    "src/models/validate_fairness_diagnostic_reviews.py": "5790a5816ac3d68d0441880c8dd70d17d3cc4c311e3c428e5b1e911554fda931",
+    "src/models/plot_fairness_diagnostic_reviews.py": "e6c657337abdaa01b6ed67e1511b875e3f4d70eccfaa514434450f77ee065616",
+    "tests/test_fairness_diagnostic_reviews.py": "1006c0d58629ee06036668e756b0123975cb4f77911cbf30ad2331402af1663f"
+  }
+}

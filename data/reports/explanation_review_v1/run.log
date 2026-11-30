@@ -1,0 +1,54 @@
+cleveland: background=17, mask seed=17, budget=256
+cleveland: background=17, mask seed=42, budget=256
+cleveland: background=17, mask seed=73, budget=256
+cleveland: background=42, mask seed=17, budget=256
+cleveland: background=42, mask seed=42, budget=256
+cleveland: background=42, mask seed=73, budget=256
+cleveland: background=73, mask seed=17, budget=256
+cleveland: background=73, mask seed=42, budget=256
+cleveland: background=73, mask seed=73, budget=256
+cleveland: background=42, mask seed=42, budget=512
+cleveland: held-out-center raw-column permutation importance
+hungarian: background=17, mask seed=17, budget=256
+hungarian: background=17, mask seed=42, budget=256
+hungarian: background=17, mask seed=73, budget=256
+hungarian: background=42, mask seed=17, budget=256
+hungarian: background=42, mask seed=42, budget=256
+hungarian: background=42, mask seed=73, budget=256
+hungarian: background=73, mask seed=17, budget=256
+hungarian: background=73, mask seed=42, budget=256
+hungarian: background=73, mask seed=73, budget=256
+hungarian: background=42, mask seed=42, budget=512
+hungarian: held-out-center raw-column permutation importance
+switzerland: background=17, mask seed=17, budget=256
+switzerland: background=17, mask seed=42, budget=256
+switzerland: background=17, mask seed=73, budget=256
+switzerland: background=42, mask seed=17, budget=256
+switzerland: background=42, mask seed=42, budget=256
+switzerland: background=42, mask seed=73, budget=256
+switzerland: background=73, mask seed=17, budget=256
+switzerland: background=73, mask seed=42, budget=256
+switzerland: background=73, mask seed=73, budget=256
+switzerland: background=42, mask seed=42, budget=512
+switzerland: held-out-center raw-column permutation importance
+va: background=17, mask seed=17, budget=256
+va: background=17, mask seed=42, budget=256
+va: background=17, mask seed=73, budget=256
+va: background=42, mask seed=17, budget=256
+va: background=42, mask seed=42, budget=256
+va: background=42, mask seed=73, budget=256
+va: background=73, mask seed=17, budget=256
+va: background=73, mask seed=42, budget=256
+va: background=73, mask seed=73, budget=256
+va: background=42, mask seed=42, budget=512
+va: held-out-center raw-column permutation importance
+{
+  "panel_cases": 32,
+  "explanation_runs": 320,
+  "maximum_additivity_residual": 1.1102230246251565e-16,
+  "median_case_top3_jaccard": 0.75,
+  "flag_low_top3_overlap": 0,
+  "flag_direction_changes": 0,
+  "median_case_signed_agreement": 1.0,
+  "case_maximum_absolute_change": 0.01883190806749286
+}

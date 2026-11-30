@@ -10,6 +10,7 @@ import pandas as pd
 from sklearn.model_selection import train_test_split
 
 from src.config import settings
+from src.data.validation import validate_target
 
 
 def load_raw_dataset(csv_path: Optional[Path] = None) -> pd.DataFrame:
@@ -23,6 +24,7 @@ def load_raw_dataset(csv_path: Optional[Path] = None) -> pd.DataFrame:
         raise FileNotFoundError(f"Dataset file not found at: {path}")
 
     df = pd.read_csv(path, na_values=["?", "NA", "null", ""])
+    df.columns = df.columns.str.strip()
 
     # Rename target column if represented as 'num' in UCI Cleveland raw data
     if "num" in df.columns and "target" not in df.columns:
@@ -33,7 +35,7 @@ def load_raw_dataset(csv_path: Optional[Path] = None) -> pd.DataFrame:
         raise ValueError("Missing 'target' or 'num' column in dataset.")
 
     # Convert multiclass stages (0=absence, 1-4=presence) to binary classification {0, 1}
-    df["target"] = (df["target"] > 0).astype(int)
+    df["target"] = (validate_target(df["target"]) > 0).astype(int)
 
     # Validate required features
     missing_cols = [c for c in settings.ALL_FEATURE_COLUMNS if c not in df.columns]

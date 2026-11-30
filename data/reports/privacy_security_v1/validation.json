@@ -1,0 +1,60 @@
+{
+  "status": "passed",
+  "application_version": "2.2.0",
+  "checks": {
+    "default_demo_history_forbidden": true,
+    "disabled_explicit_save_forbidden": true,
+    "anonymous_history_rejected": true,
+    "key_alone_does_not_save": true,
+    "explicit_authorized_save": true,
+    "authorized_history": true,
+    "anonymous_csv_rejected": true,
+    "authorized_csv": true,
+    "private_response_not_cached": true
+  },
+  "synthetic_numeric_examples_unchanged": [
+    {
+      "prediction": 0,
+      "model_score": 0.2165,
+      "not_stored": true
+    },
+    {
+      "prediction": 1,
+      "model_score": 0.8252,
+      "not_stored": true
+    },
+    {
+      "prediction": 1,
+      "model_score": 0.6925,
+      "not_stored": true
+    }
+  ],
+  "protected_historical_files_unchanged": 469,
+  "user_history_read_or_modified": false,
+  "new_research_holdout_scoring": false,
+  "database_scope": "In-memory validation database only",
+  "source_hashes": {
+    "src/config.py": "4176067f3d3d9dbf49bfe370608ec6c48a7710e9e7e215b052435e73df81fdfc",
+    "app/security.py": "7ced5344437e9b418f9ea78aa9eb4c09382ef62038bad0753bc06038ecdbec6e",
+    "app/main.py": "542bb5bb0c00b9ca383ccfe0687bb629971be7d4780a269a71fce0489fd53d85",
+    "app/api/routes_prediction.py": "6d609d8d91553c64b55eeab605e33143dcaa2539e994c6c7b9959da357c24b19",
+    "app/api/routes_history.py": "ce14fd4dd93d5caf190b57a9f059d4cb374d0482c7e15d0a676dc92c5ea7c33f",
+    "app/database/repository.py": "fee1700151a03ff448a1f7169ef4af8c9f6983892cd969536ebf72297e00cc6b",
+    "app/database/connection.py": "0a649c87a4ce210f342f4fba8997e7795b87e85c97d6c513a1a999f11696d67f",
+    "app/services/prediction_service.py": "e50b2fb3cfa7935ab626295e7aaf38e6eadfce99e7acbc81ba7dc790500946b4",
+    "app/schemas/prediction.py": "e86f2f4fb9e34edfd4b67ea88c84526887b078eab6ae234888704a837c603eaa",
+    "app/templates/index.html": "6b3c7bb812ed5602ad8109d82bea31bd16f786eeeb845a8a7e238349549363fe",
+    "app/static/js/app.js": "3fd239bf8c19c70c9265efb20faab878ea70d88c4ad9fd1aa38c0e062beeaad7",
+    "app/static/css/styles.css": "93a534ac5a937b3a8d53d597f418d28b2dc933eb417bb51fd5e8c3d21d1915f7",
+    "Dockerfile": "dae165d83d360fec20a44f92355b81b99d29b1b57d727fea6134b44d3816a287",
+    "docker-compose.yml": "c77345ab4cfb06865f1605abbca12030b9f624e331acc95376714760ec28b097",
+    ".dockerignore": "41bec571b91f72d0e9a4659a3eaa9244b6cf9ed92426ec81802bbf4d2bb6ab02",
+    ".env.example": "fc72b5b4e95162c54149ee51d451f65e0b25d9b55d395b5f68a03e8e7152d28c",
+    ".gitignore": "bed49c6a20753e32d632c333b433ba404ded34a8fd93262c799d50ab0ce4be00",
+    "tests/test_privacy_security.py": "bf3c406d4bd7e7a257d0ab99dca75f36ad9d7d72fa07cf8d44b1ffb6376bd81c",
+    "src/validate_privacy_security.py": "14169d8cae7dc124a9c1c4426fca36879b883ca336886eeb8da6cef603178cb2",
+    "docs/security_privacy.md": "dd789fedcd04072d1ea45889feb33076864b40dfdddd1709262204b9a233a004"
+  },
+  "docker_compose_configuration": "validated with docker-compose config --quiet",
+  "docker_image_build_run": "Separate execution evidence: data/reports/privacy_security_v1/docker_runtime.json (not rerun by this validator)"
+}

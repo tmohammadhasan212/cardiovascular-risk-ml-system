@@ -1,157 +1,87 @@
-# System Architecture Document
+# Architecture — Explainable Heart Disease Classification
 
-## 1. Executive Architecture Overview
+The system is a retrospective research demonstrator for recorded UCI disease
+labels, not a future-event risk calculator. [Task definition](problem_definition.md)
+and `src/problem_definition.py` supply the canonical title, target, timeframe,
+calibration status and display conventions; `CONTEXT.md` defines domain terms.
 
-The **Cardiovascular Risk Machine Learning System** is engineered as a decoupled, reproducible, data-intensive web system developed as a final Bachelor's graduation project.
-
-The system integrates four distinct subsystems:
-1. **Machine Learning & Feature Pipeline Subsystem**: Offline reproducible pipeline handling data ingestion, stratified leakage-free preprocessing, 7-model training, hyperparameter optimization, and SHAP explainability.
-2. **Persistence Subsystem**: Relational database (SQLAlchemy ORM) supporting dual modes: SQLite (zero-setup for development) and PostgreSQL (production).
-3. **Application & REST API Subsystem**: Asynchronous FastAPI service delivering strict schema validation (Pydantic v2), inference orchestration, history querying, and research analytics.
-4. **Client-Side Presentation Subsystem**: Modern responsive single-page dashboard featuring clinical parameter forms, animated radial risk gauges, directional SHAP attribution charts, and research analytics.
-
----
-
-## 2. High-Level Architecture Diagram
+## Request and data flow
 
 ```mermaid
 flowchart TD
-    subgraph Client ["Client Presentation Tier (Browser)"]
-        UI["Web Dashboard (Vanilla JS / CSS3 / HTML5)"]
-        Form["Patient Input Form with Presets"]
-        Gauge["SVG Radial Risk Gauge"]
-        ShapUI["Local SHAP Attribution Visualizer"]
-        HistUI["Persistent History Table & CSV Exporter"]
-        ResearchUI["Comparative Model Analytics Dashboard"]
-    end
-
-    subgraph API ["Application Tier (FastAPI Engine)"]
-        Main["FastAPI Gateway (app.main:app)"]
-        PredRoute["/api/v1/predict"]
-        HistRoute["/api/v1/history"]
-        AnalyticsRoute["/api/v1/analytics"]
-        PredService["Prediction Service (Inference Orchestrator)"]
-    end
-
-    subgraph ML ["Machine Learning Tier (Joblib & SHAP)"]
-        Pipeline["Serialized Pipeline (models/best_model.joblib)"]
-        Preproc["ColumnTransformer (Imputer + Scaler + Encoder)"]
-        Model["Tuned Classifier (Logistic Regression / Ensembles)"]
-        Explainer["SHAP Explainer Engine (Linear / Tree / Kernel)"]
-        Metadata["Evaluation Metadata (models/model_metadata.json)"]
-    end
-
-    subgraph Data ["Data Persistence Tier (SQLAlchemy ORM)"]
-        DB[(SQL Database<br/>SQLite / PostgreSQL)]
-        PredRecord["Table: prediction_records"]
-        ModelVer["Table: model_versions"]
-    end
-
-    Form -->|POST /api/v1/predict| PredRoute
-    HistUI -->|GET /api/v1/history| HistRoute
-    HistUI -->|GET /export/csv| HistRoute
-    ResearchUI -->|GET /api/v1/analytics/*| AnalyticsRoute
-
-    PredRoute --> PredService
-    PredService --> Pipeline
-    Pipeline --> Preproc
-    Preproc --> Model
-    PredService --> Explainer
-    PredService --> DB
-
-    HistRoute --> DB
-    AnalyticsRoute --> Metadata
-
-    PredRoute -->|JSON Prediction + Attributions| Gauge
-    PredRoute -->|JSON Local SHAP| ShapUI
-    DB --> HistUI
-    Metadata --> ResearchUI
+    UI[Recorded measurements form] --> API[FastAPI validation: uci-heart-v1]
+    API --> Service[Prediction service]
+    Service --> Model[Packaged preprocessing and AdaBoost]
+    Model --> Score[Native class and uncalibrated model score]
+    Service --> SHAP[Training-reference Kernel SHAP]
+    Score --> Response[Explicit task semantics and compatible legacy aliases]
+    SHAP --> Response
+    Response --> UI
+    Service --> Save{Explicit save + authorized operator?}
+    Save -->|History enabled| DB[(Private prediction history)]
+    DB --> History[Versioned history, filters and CSV]
 ```
 
----
+`app/main.py` loads the release during startup and initializes database tables
+only when private history is enabled.
+`src/models/predict.py` validates registered model semantics, expected predictors,
+input contract, artifact hashes and training-only explanation background. The
+active path is `models/deployed/multicenter-app-1/`, containing `model.joblib`,
+`metadata.json` and `background.csv`. Original root model files are historical.
 
-## 3. Database Entity-Relationship (ER) Diagram
+The 13 measured inputs include cp 1–4, slope 1–3 and thal 3/6/7 under
+`uci-heart-v1`. All measurements are required; unknown values are not zero.
+Training imputation does not imply null support in the API. See [API](api.md).
 
-```mermaid
-erDiagram
-    PREDICTION_RECORD {
-        int id PK "Autoincrementing Identifier"
-        datetime created_at "Assessment Timestamp (UTC)"
-        int age "Patient Age (years)"
-        int sex "Biological Sex (1=M, 0=F)"
-        int cp "Chest Pain Category (0-3)"
-        float trestbps "Resting Blood Pressure (mm Hg)"
-        float chol "Serum Cholesterol (mg/dl)"
-        int fbs "Fasting Blood Sugar > 120 (1/0)"
-        int restecg "Resting ECG Category (0-2)"
-        float thalach "Maximum Heart Rate Achieved (bpm)"
-        int exang "Exercise Induced Angina (1/0)"
-        float oldpeak "ST Depression Relative to Rest (mm)"
-        int slope "Slope of Peak Exercise ST Segment (0-2)"
-        int ca "Fluoroscopy Major Vessels (0-3)"
-        int thal "Thalassemia Scan Condition (1-3)"
-        int prediction "Model Binary Prediction (0/1)"
-        float probability "Predicted Probability of Disease [0,1]"
-        string risk_tier "Risk Classification (Low/Moderate/High)"
-        text top_features "JSON Array of Local SHAP Attributions"
-        string model_version "Deployed Pipeline Identifier"
-    }
+## Output and interface
 
-    MODEL_VERSION {
-        int id PK "Autoincrementing Identifier"
-        string version "Semantic Version (e.g. 1.0.0)"
-        string model_name "Algorithm Family Name"
-        datetime training_date "Training Execution Timestamp"
-        string dataset_version "Dataset Provenance Identifier"
-        text metrics "JSON Object with Test & CV Performance"
-        boolean is_active "Active Serving Flag"
-    }
-```
+The native classifier emits 0/1. `model_score` is an uncalibrated 0–1 model output;
+UI formatting multiplies it by 100 and labels it **Model score / 100**. The class
+is shown separately. Display bands retain 0.35/0.65 boundaries without clinical
+validation. `prediction_horizon` is null and `target_timeframe` is
+`recorded_assessment`. Local/global SHAP describes model associations on the
+model-output scale, not causal or protective effects.
 
----
+The existing single-page HTML/CSS/JavaScript application has classification,
+history and research analytics tabs. Analytics distinguishes historical holdout
+metrics, training-CV selection statistics and separately selected excluded-center
+models. It does not present those sources as a fresh clinical validation.
 
-## 4. End-to-End Prediction & Explainability Sequence Diagram
+## Persistence and compatibility
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor User as Clinician / Researcher
-    participant UI as Web Dashboard
-    participant API as FastAPI Router
-    participant Service as Prediction Service
-    participant Model as Pipeline (.joblib)
-    participant SHAP as Model Explainer
-    participant DB as SQL Database
+SQLite is the configured local and bundled Docker backend. Operator-mode
+container persistence and volume permissions remain untested. SQLAlchemy can target
+other backends through `DATABASE_URL`, but a compatible driver and separate
+backend validation are required; PostgreSQL is not provided by Compose.
+`PredictionRecord` retains its 13 measurement columns, `prediction`, `probability`,
+`risk_tier`, `model_version`, ID and timestamp. No column migration or historical
+row rewrite accompanies the semantic update. Existing database filenames remain
+unchanged. Semantic response fields are derived at serialization time.
 
-    User->>UI: Enter patient vitals or select sample profile
-    User->>UI: Click "Calculate Cardiovascular Risk"
-    UI->>API: POST /api/v1/predict (JSON payload)
-    API->>API: Validate against PatientInputSchema (Pydantic v2)
-    API->>Service: process_patient_prediction(patient_input)
-    Service->>Model: pipeline.predict_proba(patient_df)
-    Model-->>Service: probability = 0.334, prediction = 0
-    Service->>Service: Calculate risk tier ("Low Risk")
-    Service->>SHAP: explainer.explain_patient(patient_dict)
-    SHAP-->>Service: Feature attributions list [ca: -0.44, thalach: -0.25, ...]
-    Service->>DB: INSERT INTO prediction_records (...)
-    DB-->>Service: record_id = 42
-    Service-->>API: Structured result payload
-    API-->>UI: HTTP 200 OK (prediction, probability, risk_tier, SHAP attributions)
-    UI->>UI: Animate radial gauge to 33% (Green)
-    UI->>UI: Render directional waterfall bars (Protective vs. Risk)
-```
+Only registered `multicenter-app-1` rows receive verified task labels. Older rows
+retain original scores, tiers and encoding values and are labelled unverified.
+New `score_band` filters map to stored legacy tier values; old filters still work.
+CSV appends semantic columns to the original ordered columns. Cross-version score
+averages are descriptive stored summaries. See [compatibility details](problem_definition.md).
 
----
+## Research and release boundary
 
-## 5. Technology Stack Rationale
+Research modules write separately versioned plans, memberships, predictions,
+reports and model artifacts. Nested evaluation assesses selection procedures;
+its outer tables do not automatically replace the served release. Deployment
+packaging is explicit. The source-distinct external cohort supports only a
+separate three-feature experiment, not the active model's full input contract.
+See [methodology](methodology.md) and [release migration](application_migration.md).
 
-| Layer | Chosen Technology | Architectural Justification |
-|---|---|---|
-| **Runtime** | Python 3.12 | Modern type-hinting support, native performance optimizations, long-term support. |
-| **Data Processing** | NumPy & pandas | Standard high-performance vectorized operations on tabular clinical structures. |
-| **Machine Learning** | scikit-learn | Strict API standard, zero data leakage with `Pipeline` and `ColumnTransformer`, built-in cross-validation and hyperparameter search. |
-| **Model Explainability** | SHAP (Shapley Additive exPlanations) | Game-theoretic foundation ensuring local accuracy, missingness, and consistency properties. |
-| **Web API Framework** | FastAPI & Uvicorn | Native async support, high throughput, automatic OpenAPI specification generation, dependency injection. |
-| **Data Validation** | Pydantic v2 | High-speed Rust-based input validation with clear clinical range constraints. |
-| **Persistence / ORM** | SQLAlchemy 2.0 | Decoupled database engine supporting SQLite for rapid local runs and PostgreSQL for enterprise containers. |
-| **Containerization** | Docker & Compose | Guarantees 100% environment reproducibility across Linux, macOS, and Windows. |
+Tests use isolated databases. The task-definition validator checks three
+synthetic examples and preserved artifact hashes without scoring research
+holdouts or changing the user's history. Prior reports remain frozen evidence.
+
+## Privacy boundary (application 2.2.0)
+
+Inference is public and non-persistent by default. Router-level authorization
+protects every history operation and explicit persistence. Private-mode startup
+requires a server key; history is one operator workspace. Batch saves use one
+transaction. The browser keeps access in page memory and clears private history
+on lock/reload. Default demo mode never initializes or queries history tables.
+See [security/privacy architecture and operational limits](security_privacy.md).

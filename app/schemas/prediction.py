@@ -1,12 +1,17 @@
 """Pydantic schemas for patient inputs, prediction responses, and history queries."""
 
 from datetime import datetime
-from typing import Any, Dict, List, Optional
-from pydantic import BaseModel, Field, field_validator
+from typing import Any, Dict, List, Optional, Literal
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class PatientInputSchema(BaseModel):
-    """Clinical input parameters for patient cardiovascular assessment."""
+    """Recorded measurements for the UCI disease-presence classification demo."""
+
+    model_config = ConfigDict(allow_inf_nan=False, extra="forbid")
+    input_schema_version: Literal["uci-heart-v1"] = Field(
+        ..., description="Required encoding contract; legacy UI encodings are rejected"
+    )
 
     age: int = Field(
         ...,
@@ -22,11 +27,9 @@ class PatientInputSchema(BaseModel):
         description="Biological sex: 1 = male, 0 = female",
         examples=[1],
     )
-    cp: int = Field(
+    cp: Literal[1, 2, 3, 4] = Field(
         ...,
-        ge=0,
-        le=3,
-        description="Chest pain type: 0: typical angina, 1: atypical angina, 2: non-anginal pain, 3: asymptomatic",
+        description="UCI chest pain: 1 typical, 2 atypical, 3 non-anginal, 4 asymptomatic",
         examples=[2],
     )
     trestbps: float = Field(
@@ -38,8 +41,7 @@ class PatientInputSchema(BaseModel):
     )
     chol: float = Field(
         ...,
-        ge=80.0,
-        le=600.0,
+        gt=0.0,
         description="Serum cholesterol (mg/dl)",
         examples=[245.0],
     )
@@ -73,36 +75,32 @@ class PatientInputSchema(BaseModel):
     )
     oldpeak: float = Field(
         ...,
-        ge=0.0,
+        ge=-10.0,
         le=10.0,
         description="ST depression induced by exercise relative to rest (mm)",
         examples=[1.2],
     )
-    slope: int = Field(
+    slope: Literal[1, 2, 3] = Field(
         ...,
-        ge=0,
-        le=2,
-        description="Slope of peak exercise ST segment: 0: upsloping, 1: flat, 2: downsloping",
+        description="UCI ST slope: 1 upsloping, 2 flat, 3 downsloping",
         examples=[1],
     )
     ca: int = Field(
         ...,
         ge=0,
         le=3,
-        description="Number of major vessels (0-3) colored by flourosopy",
+        description="Number of major vessels (0-3) colored by fluoroscopy",
         examples=[0],
     )
-    thal: int = Field(
+    thal: Literal[3, 6, 7] = Field(
         ...,
-        ge=1,
-        le=3,
-        description="Thalassemia scan result: 1: normal, 2: fixed defect, 3: reversible defect",
-        examples=[2],
+        description="UCI thallium stress test: 3 normal, 6 fixed defect, 7 reversible defect",
+        examples=[3],
     )
 
     def to_features_dict(self) -> Dict[str, Any]:
         """Convert input schema to dictionary for model prediction."""
-        return self.model_dump()
+        return self.model_dump(exclude={"input_schema_version"})
 
 
 class FeatureAttributionSchema(BaseModel):
@@ -113,26 +111,41 @@ class FeatureAttributionSchema(BaseModel):
     patient_value: Any
     attribution: float
     abs_attribution: float
-    direction: str
+    direction: str = Field(..., deprecated=True, description="Legacy risk-named direction; use score_direction")
+    score_direction: Literal["increases_score", "decreases_score", "neutral"]
 
 
 class PredictionResponseSchema(BaseModel):
-    """Standardized API response schema for patient prediction."""
+    """Disease-label estimate and explicitly uncalibrated model output."""
 
     id: Optional[int] = None
     prediction: int = Field(
-        ..., description="Binary classification (1 = high cardiovascular risk, 0 = low risk)"
+        ..., description="Predicted dataset class: 1 disease present, 0 absent; not a clinical diagnosis"
     )
+    task_id: Literal["uci-heart-presence-v1"]
+    prediction_label: str
+    model_score: float = Field(..., ge=0., le=1., description="Uncalibrated positive-label output, rounded to four decimals; not individual/future-event probability")
+    score_band: Literal["low", "middle", "high"]
+    score_band_label: str
+    score_calibrated: Literal[False] = False
+    target_timeframe: Literal["recorded_assessment"] = "recorded_assessment"
+    prediction_horizon: None = Field(None, description="No future-event prediction horizon is defined")
     probability: float = Field(
-        ..., ge=0.0, le=1.0, description="Predicted risk probability"
+        ..., ge=0.0, le=1.0, deprecated=True, description="Legacy alias of model_score; not a calibrated disease probability"
     )
     risk_tier: str = Field(
-        ..., description="Categorical risk stratification: Low Risk, Moderate Risk, High Risk"
+        ..., deprecated=True, description="Legacy alias of score_band using historical strings; display cutoffs are not clinical thresholds"
     )
     model_version: str
     model_name: str
+    input_schema_version: str
+    explanation_status: Literal["available", "unavailable"]
+    explanation_method: Optional[str] = None
+    explanation_units: Optional[str] = Field(None, deprecated=True, description="Legacy mathematical output-space label, not evidence of calibrated clinical probability")
+    explanation_score_units: Optional[Literal["model_output_0_to_1"]] = None
+    explanation_base_value: Optional[float] = None
     feature_attributions: List[FeatureAttributionSchema] = Field(
-        default_factory=list, description="Top SHAP feature attributions"
+        default_factory=list, description="All 13 feature contributions, grouped from encoded inputs, in model-output units (0–1)"
     )
     created_at: Optional[str] = None
     disclaimer: str = (
@@ -148,9 +161,18 @@ class PredictionHistoryItemSchema(BaseModel):
     created_at: str
     patient_data: Dict[str, Any]
     prediction: int
-    probability: float
-    risk_tier: str
+    probability: float = Field(..., deprecated=True, description="Legacy stored alias of model_score")
+    risk_tier: str = Field(..., deprecated=True, description="Legacy stored display-band string, not a clinical risk category")
     model_version: str
+    input_schema_version: str
+    task_id: Optional[Literal["uci-heart-presence-v1"]] = None
+    prediction_label: str = "Unverified legacy class"
+    model_score: float
+    score_band: Optional[Literal["low", "middle", "high"]] = None
+    score_band_label: str
+    score_calibrated: Optional[Literal[False]] = None
+    target_timeframe: Optional[Literal["recorded_assessment"]] = None
+    prediction_horizon: None = None
 
 
 class PredictionHistoryResponseSchema(BaseModel):
@@ -167,5 +189,5 @@ class HealthResponseSchema(BaseModel):
 
     status: str
     model_loaded: bool
-    database_connected: bool
+    database_connected: Optional[bool]
     version: str

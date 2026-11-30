@@ -1,0 +1,45 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.0, pytest-8.3.5, pluggy-1.7.0 -- /Users/mohammd/Downloads/cardiovascular-risk-ml-system-main/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /private/tmp/cardio-original-phase1
+configfile: pyproject.toml
+plugins: cov-7.1.0, anyio-4.16.0
+collecting ... collected 21 items
+
+tests/test_api.py::test_health_endpoint PASSED                           [  4%]
+tests/test_api.py::test_index_dashboard_view PASSED                      [  9%]
+tests/test_api.py::test_predict_patient_valid PASSED                     [ 14%]
+tests/test_api.py::test_predict_patient_invalid_ranges PASSED            [ 19%]
+tests/test_api.py::test_batch_prediction PASSED                          [ 23%]
+tests/test_api.py::test_history_flow_and_export PASSED                   [ 28%]
+tests/test_api.py::test_analytics_endpoints PASSED                       [ 33%]
+tests/test_database.py::test_create_and_retrieve_prediction PASSED       [ 38%]
+tests/test_database.py::test_get_history_and_filtering PASSED            [ 42%]
+tests/test_database.py::test_delete_prediction_and_stats PASSED          [ 47%]
+tests/test_integration.py::test_full_clinical_lifecycle PASSED           [ 52%]
+tests/test_models.py::test_pipeline_artifact_exists_and_loads PASSED     [ 57%]
+tests/test_models.py::test_metadata_completeness PASSED                  [ 61%]
+tests/test_models.py::test_compute_classification_metrics PASSED         [ 66%]
+tests/test_models.py::test_prediction_engine_patient_inference PASSED    [ 71%]
+tests/test_models.py::test_model_explainer_global_and_local PASSED       [ 76%]
+tests/test_preprocessing.py::test_load_raw_dataset PASSED                [ 80%]
+tests/test_preprocessing.py::test_validate_dataset PASSED                [ 85%]
+tests/test_preprocessing.py::test_train_test_split_no_leakage PASSED     [ 90%]
+tests/test_preprocessing.py::test_preprocessor_pipeline_transformation PASSED [ 95%]
+tests/test_preprocessing.py::test_clinical_feature_engineer PASSED       [100%]
+
+=============================== warnings summary ===============================
+../../../Users/mohammd/Downloads/cardiovascular-risk-ml-system-main/.venv/lib/python3.12/site-packages/shap/plots/colors/_colors.py:55
+  /Users/mohammd/Downloads/cardiovascular-risk-ml-system-main/.venv/lib/python3.12/site-packages/shap/plots/colors/_colors.py:55: PendingDeprecationWarning: The set_bad function will be deprecated in a future version. Use cmap.with_extremes(bad=...) or Colormap(bad=...) instead.
+    red_blue.set_bad(gray_rgb, 1.0)
+
+../../../Users/mohammd/Downloads/cardiovascular-risk-ml-system-main/.venv/lib/python3.12/site-packages/shap/plots/colors/_colors.py:56
+  /Users/mohammd/Downloads/cardiovascular-risk-ml-system-main/.venv/lib/python3.12/site-packages/shap/plots/colors/_colors.py:56: PendingDeprecationWarning: The set_over function will be deprecated in a future version. Use cmap.with_extremes(over=...) or Colormap(over=...) instead.
+    red_blue.set_over(gray_rgb, 1.0)
+
+../../../Users/mohammd/Downloads/cardiovascular-risk-ml-system-main/.venv/lib/python3.12/site-packages/shap/plots/colors/_colors.py:57
+  /Users/mohammd/Downloads/cardiovascular-risk-ml-system-main/.venv/lib/python3.12/site-packages/shap/plots/colors/_colors.py:57: PendingDeprecationWarning: The set_under function will be deprecated in a future version. Use cmap.with_extremes(under=...) or Colormap(under=...) instead.
+    red_blue.set_under(gray_rgb, 1.0) # "under" is incorrectly used instead of "bad" in the scatter plot
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 21 passed, 3 warnings in 0.22s ========================

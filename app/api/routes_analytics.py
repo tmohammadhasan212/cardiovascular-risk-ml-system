@@ -1,23 +1,21 @@
 """FastAPI router for model metadata, 7-algorithm comparison, and research analytics."""
 
-import json
-from pathlib import Path
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, status
 
-from src.config import settings
+from src.models.predict import get_prediction_engine
+from src.problem_definition import problem_definition
 
 router = APIRouter(prefix="/api/v1/analytics", tags=["Analytics & Research"])
 
 
 def load_metadata_cached():
     """Load model evaluation metadata JSON from disk."""
-    if not Path(settings.METADATA_PATH).exists():
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Model metadata not found. Train the model pipeline first.",
-        )
-    with open(settings.METADATA_PATH, "r", encoding="utf-8") as f:
-        return json.load(f)
+    return get_prediction_engine().metadata
+
+
+@router.get("/problem-definition", summary="Research target, score meaning and intended use")
+def get_problem_definition():
+    return problem_definition()
 
 
 @router.get(
@@ -28,6 +26,7 @@ def load_metadata_cached():
 def get_model_info():
     meta = load_metadata_cached()
     return {
+        "problem_definition": problem_definition(),
         "model_name": meta.get("model_name"),
         "model_version": meta.get("model_version"),
         "trained_at": meta.get("trained_at"),
@@ -37,6 +36,17 @@ def get_model_info():
         "best_cv_roc_auc": meta.get("best_cv_roc_auc"),
         "test_metrics": meta.get("test_metrics"),
         "features": meta.get("features"),
+        "input_schema_version": meta["input_schema_version"],
+        "eligible_samples": meta["eligible_samples"],
+        "raw_samples": meta["raw_samples"],
+        "sites": meta["sites"],
+        "nested_selection_summary": meta["nested_selection_summary"],
+        "probability_calibrated": meta["probability_calibrated"],
+        "score_band_note": meta["score_band_note"],
+        "limitations": meta["limitations"],
+        "explanation_method": meta["explanation_method"],
+        "explanation_units": meta["explanation_units"],
+        "global_explanation_sample_size": meta["global_explanation_sample_size"],
     }
 
 
@@ -71,3 +81,12 @@ def get_evaluation_curves():
         "roc_curve": meta.get("roc_curve", {}),
         "pr_curve": meta.get("pr_curve", {}),
     }
+
+
+@router.get("/validation-summary", summary="Historical held-out-source-center selection experiments")
+def get_validation_summary():
+    meta = load_metadata_cached()
+    return {"held_out_sites": meta["held_out_sites"],
+            "nested_selection_summary": meta["nested_selection_summary"],
+            "scope": "Each site row evaluates its own training-selected model; not the active combined model.",
+            "limitations": meta["limitations"]}

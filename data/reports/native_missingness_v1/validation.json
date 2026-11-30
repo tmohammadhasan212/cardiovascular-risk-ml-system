@@ -1,0 +1,35 @@
+{
+  "status": "passed",
+  "tests_passed": 121,
+  "warnings": 6,
+  "scan_pairs_recomputed": 3465,
+  "outer_bundles_reproduced": 4,
+  "final_bundle_portable_and_reference_reproduced_on_source_training": true,
+  "learning_curve_fits_reproduced": 56,
+  "repeat_decisions_and_curves_identical": true,
+  "holdout_scored": false,
+  "source_site_isolation_checked": true,
+  "protected_paths_unchanged_from_git": true,
+  "python": "3.12.0",
+  "dependencies": {
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0"
+  },
+  "validation_source_sha256": "30579697fff7375aef9b15d9301cc712e1b368ff380eebfbde0aacab66f03d9c",
+  "stopping_review": {
+    "deltas": {
+      "balanced_accuracy": -0.017322849709213384,
+      "recall": 0.018595041322314154,
+      "specificity": -0.0532407407407407,
+      "accuracy": 0.0034875275495893643,
+      "roc_auc": -0.004819404490060131
+    },
+    "gate_passed": false,
+    "next_action": "pause_same_data_tuning_prioritize_data_and_fresh_validation",
+    "accuracy_ceiling_proven": false,
+    "deployment": "none"
+  }
+}

@@ -1,3 +1,9 @@
+> **Historical original specification.** The current title is Explainable Heart
+> Disease Classification. Future-risk wording and suggested methods below belong
+> to the initial proposal and are not current endpoint/results claims. Use the
+> [current scientific report](docs/research_report.md), [task contract](docs/problem_definition.md)
+> and [methodology](docs/methodology.md) for the implemented research scope.
+
 # Web-Based Machine Learning System for Cardiovascular Risk Prediction and Analysis
 
 ## Project Specification & Implementation Requirements

@@ -1,0 +1,15 @@
+{
+  "compose_configuration": "passed: docker-compose config --quiet",
+  "image_build": "passed",
+  "container_runtime": "passed: default demo only",
+  "reason": "Colima started successfully; see docker_runtime.json",
+  "reviewed_configuration": [
+    "Loopback host port",
+    "Default disabled history",
+    "Dedicated private volume",
+    "Read-only deployed model mount",
+    "Non-root process",
+    "Serving-code-only image copy"
+  ],
+  "operator_mode_and_compose_volume_permissions": "not tested"
+}

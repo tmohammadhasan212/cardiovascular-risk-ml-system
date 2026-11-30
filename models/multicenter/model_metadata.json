@@ -1,0 +1,552 @@
+{
+  "model_name": "AdaBoost",
+  "model_version": "multicenter-research-1",
+  "features": [
+    "age",
+    "sex",
+    "cp",
+    "trestbps",
+    "chol",
+    "fbs",
+    "restecg",
+    "thalach",
+    "exang",
+    "oldpeak",
+    "slope",
+    "ca",
+    "thal"
+  ],
+  "training_samples": 734,
+  "test_samples": 184,
+  "best_hyperparameters": {
+    "classifier__learning_rate": 0.5
+  },
+  "test_metrics": {
+    "accuracy": 0.8315217391304348,
+    "precision": 0.8317757009345794,
+    "recall": 0.8725490196078431,
+    "sensitivity": 0.8725490196078431,
+    "specificity": 0.7804878048780488,
+    "f1": 0.8516746411483254,
+    "confusion_matrix": {
+      "tn": 64,
+      "fp": 18,
+      "fn": 13,
+      "tp": 89
+    },
+    "roc_auc": 0.9098517455762792
+  },
+  "model_comparison": {
+    "Logistic Regression": {
+      "best_params": {
+        "classifier__C": 0.1
+      },
+      "configurations": [
+        {
+          "params": {
+            "classifier__C": 0.01
+          },
+          "fold_roc_auc": [
+            0.8213707501349163,
+            0.8925252525252525,
+            0.8976554536187563
+          ],
+          "mean_roc_auc": 0.8705171520929751
+        },
+        {
+          "params": {
+            "classifier__C": 0.1
+          },
+          "fold_roc_auc": [
+            0.8269023205612521,
+            0.895016835016835,
+            0.908800543662929
+          ],
+          "mean_roc_auc": 0.876906566413672
+        },
+        {
+          "params": {
+            "classifier__C": 1.0
+          },
+          "fold_roc_auc": [
+            0.826160280626012,
+            0.8877441077441077,
+            0.908664627930683
+          ],
+          "mean_roc_auc": 0.8741896721002677
+        },
+        {
+          "params": {
+            "classifier__C": 10.0
+          },
+          "fold_roc_auc": [
+            0.825215866162979,
+            0.8855218855218855,
+            0.907441386340469
+          ],
+          "mean_roc_auc": 0.8727263793417778
+        }
+      ],
+      "cv_accuracy_mean": 0.8065741050518568,
+      "cv_accuracy_std": 0.02141166481887143,
+      "cv_precision_mean": 0.816219470244238,
+      "cv_precision_std": 0.033246771217135,
+      "cv_recall_mean": 0.8423202614379086,
+      "cv_recall_std": 0.019752302117156274,
+      "cv_f1_mean": 0.8283928415126848,
+      "cv_f1_std": 0.015109258332898,
+      "cv_roc_auc_mean": 0.876906566413672,
+      "cv_roc_auc_std": 0.03580331556771469
+    },
+    "K-Nearest Neighbors": {
+      "best_params": {
+        "classifier__n_neighbors": 21
+      },
+      "configurations": [
+        {
+          "params": {
+            "classifier__n_neighbors": 3
+          },
+          "fold_roc_auc": [
+            0.7975917431192661,
+            0.8242424242424242,
+            0.8453278967040435
+          ],
+          "mean_roc_auc": 0.8223873546885779
+        },
+        {
+          "params": {
+            "classifier__n_neighbors": 5
+          },
+          "fold_roc_auc": [
+            0.8059565569347005,
+            0.8444107744107745,
+            0.8747876316683656
+          ],
+          "mean_roc_auc": 0.8417183210046136
+        },
+        {
+          "params": {
+            "classifier__n_neighbors": 11
+          },
+          "fold_roc_auc": [
+            0.8313882892606583,
+            0.8794276094276094,
+            0.8939517499150528
+          ],
+          "mean_roc_auc": 0.8682558828677736
+        },
+        {
+          "params": {
+            "classifier__n_neighbors": 21
+          },
+          "fold_roc_auc": [
+            0.8271384241770103,
+            0.9019865319865321,
+            0.8942235813795447
+          ],
+          "mean_roc_auc": 0.8744495125143624
+        }
+      ],
+      "cv_accuracy_mean": 0.8120162819226051,
+      "cv_accuracy_std": 0.031645904222617253,
+      "cv_precision_mean": 0.812564796493113,
+      "cv_precision_std": 0.033565575504431,
+      "cv_recall_mean": 0.8596586782861294,
+      "cv_recall_std": 0.015447512486861424,
+      "cv_f1_mean": 0.8353271848924023,
+      "cv_f1_std": 0.025037850183369688,
+      "cv_roc_auc_mean": 0.8744495125143624,
+      "cv_roc_auc_std": 0.033603771219712614
+    },
+    "Decision Tree": {
+      "best_params": {
+        "classifier__max_depth": 2
+      },
+      "configurations": [
+        {
+          "params": {
+            "classifier__max_depth": 2
+          },
+          "fold_roc_auc": [
+            0.7675053966540745,
+            0.7992929292929294,
+            0.8313625552157663
+          ],
+          "mean_roc_auc": 0.79938696038759
+        },
+        {
+          "params": {
+            "classifier__max_depth": 4
+          },
+          "fold_roc_auc": [
+            0.7718901780895844,
+            0.7885521885521884,
+            0.8058783554196398
+          ],
+          "mean_roc_auc": 0.7887735740204708
+        },
+        {
+          "params": {
+            "classifier__max_depth": 6
+          },
+          "fold_roc_auc": [
+            0.6997436589314624,
+            0.7325589225589225,
+            0.7423717295276928
+          ],
+          "mean_roc_auc": 0.7248914370060259
+        },
+        {
+          "params": {
+            "classifier__max_depth": null
+          },
+          "fold_roc_auc": [
+            0.6658121964382083,
+            0.7006734006734007,
+            0.7272850832483859
+          ],
+          "mean_roc_auc": 0.6979235601199983
+        }
+      ],
+      "cv_accuracy_mean": 0.7371027099364337,
+      "cv_accuracy_std": 0.03204160890417841,
+      "cv_precision_mean": 0.7167105144973638,
+      "cv_precision_std": 0.03151561397258288,
+      "cv_recall_mean": 0.8719135802469137,
+      "cv_recall_std": 0.021280634785108877,
+      "cv_f1_mean": 0.786223606681982,
+      "cv_f1_std": 0.02110527655216636,
+      "cv_roc_auc_mean": 0.79938696038759,
+      "cv_roc_auc_std": 0.02606966060741023
+    },
+    "Random Forest": {
+      "best_params": {
+        "classifier__max_depth": 6
+      },
+      "configurations": [
+        {
+          "params": {
+            "classifier__max_depth": 3
+          },
+          "fold_roc_auc": [
+            0.831219643820831,
+            0.8925252525252525,
+            0.8884811416921509
+          ],
+          "mean_roc_auc": 0.8707420126794115
+        },
+        {
+          "params": {
+            "classifier__max_depth": 6
+          },
+          "fold_roc_auc": [
+            0.8330410145709659,
+            0.8922558922558922,
+            0.8970438328236494
+          ],
+          "mean_roc_auc": 0.8741135798835025
+        },
+        {
+          "params": {
+            "classifier__max_depth": 10
+          },
+          "fold_roc_auc": [
+            0.83003912574204,
+            0.878922558922559,
+            0.8958205912334352
+          ],
+          "mean_roc_auc": 0.8682607586326782
+        },
+        {
+          "params": {
+            "classifier__max_depth": null
+          },
+          "fold_roc_auc": [
+            0.8234956826767404,
+            0.8706060606060606,
+            0.8954468229697586
+          ],
+          "mean_roc_auc": 0.8631828554175199
+        }
+      ],
+      "cv_accuracy_mean": 0.8174751867960298,
+      "cv_accuracy_std": 0.03004982982041824,
+      "cv_precision_mean": 0.8188157431868502,
+      "cv_precision_std": 0.033671072152274224,
+      "cv_recall_mean": 0.8621096586782863,
+      "cv_recall_std": 0.012067462978440309,
+      "cv_f1_mean": 0.8397468344606263,
+      "cv_f1_std": 0.02352969325767012,
+      "cv_roc_auc_mean": 0.8741135798835025,
+      "cv_roc_auc_std": 0.029108392944699326
+    },
+    "Support Vector Machine": {
+      "best_params": {
+        "classifier__C": 1.0
+      },
+      "configurations": [
+        {
+          "params": {
+            "classifier__C": 0.01
+          },
+          "fold_roc_auc": [
+            0.8157042633567189,
+            0.893063973063973,
+            0.8864424057084607
+          ],
+          "mean_roc_auc": 0.865070214043051
+        },
+        {
+          "params": {
+            "classifier__C": 0.1
+          },
+          "fold_roc_auc": [
+            0.8229222881813275,
+            0.9007407407407407,
+            0.89072375127421
+          ],
+          "mean_roc_auc": 0.8714622600654262
+        },
+        {
+          "params": {
+            "classifier__C": 1.0
+          },
+          "fold_roc_auc": [
+            0.8326362655153804,
+            0.8903030303030303,
+            0.9006455997281685
+          ],
+          "mean_roc_auc": 0.8745282985155264
+        },
+        {
+          "params": {
+            "classifier__C": 10.0
+          },
+          "fold_roc_auc": [
+            0.8129384781435509,
+            0.8390572390572391,
+            0.8673462453278967
+          ],
+          "mean_roc_auc": 0.8397806541762289
+        }
+      ],
+      "cv_accuracy_mean": 0.8174863387978143,
+      "cv_accuracy_std": 0.02667400307023858,
+      "cv_precision_mean": 0.8063697402044722,
+      "cv_precision_std": 0.04083369173986651,
+      "cv_recall_mean": 0.8866376180101669,
+      "cv_recall_std": 0.018768725639597503,
+      "cv_f1_mean": 0.8436646970223612,
+      "cv_f1_std": 0.018023751157766187,
+      "cv_roc_auc_mean": 0.8745282985155264,
+      "cv_roc_auc_std": 0.029921553070681804
+    },
+    "AdaBoost": {
+      "best_params": {
+        "classifier__learning_rate": 0.5
+      },
+      "configurations": [
+        {
+          "params": {
+            "classifier__learning_rate": 0.01
+          },
+          "fold_roc_auc": [
+            0.788451160280626,
+            0.8522558922558923,
+            0.8336391437308868
+          ],
+          "mean_roc_auc": 0.8247820654224682
+        },
+        {
+          "params": {
+            "classifier__learning_rate": 0.1
+          },
+          "fold_roc_auc": [
+            0.8261265515380465,
+            0.8926262626262627,
+            0.9002378525314305
+          ],
+          "mean_roc_auc": 0.8729968888985798
+        },
+        {
+          "params": {
+            "classifier__learning_rate": 0.5
+          },
+          "fold_roc_auc": [
+            0.8297355639503509,
+            0.8966329966329966,
+            0.9056405028882093
+          ],
+          "mean_roc_auc": 0.8773363544905189
+        },
+        {
+          "params": {
+            "classifier__learning_rate": 1.0
+          },
+          "fold_roc_auc": [
+            0.8245750134916351,
+            0.8829292929292929,
+            0.9031260618416581
+          ],
+          "mean_roc_auc": 0.8702101227541954
+        }
+      ],
+      "cv_accuracy_mean": 0.8120051299208209,
+      "cv_accuracy_std": 0.026342960386176856,
+      "cv_precision_mean": 0.8207627570043677,
+      "cv_precision_std": 0.03595228227317572,
+      "cv_recall_mean": 0.8472948438634713,
+      "cv_recall_std": 0.0032559489893191013,
+      "cv_f1_mean": 0.833418218335736,
+      "cv_f1_std": 0.01896988358581886,
+      "cv_roc_auc_mean": 0.8773363544905189,
+      "cv_roc_auc_std": 0.033859122229921414
+    },
+    "Gradient Boosting": {
+      "best_params": {
+        "classifier__learning_rate": 0.05
+      },
+      "configurations": [
+        {
+          "params": {
+            "classifier__learning_rate": 0.01
+          },
+          "fold_roc_auc": [
+            0.8193807339449541,
+            0.8558922558922558,
+            0.8823649337410805
+          ],
+          "mean_roc_auc": 0.8525459745260968
+        },
+        {
+          "params": {
+            "classifier__learning_rate": 0.05
+          },
+          "fold_roc_auc": [
+            0.8332433890987587,
+            0.8759595959595959,
+            0.9036017669045192
+          ],
+          "mean_roc_auc": 0.870934917320958
+        },
+        {
+          "params": {
+            "classifier__learning_rate": 0.1
+          },
+          "fold_roc_auc": [
+            0.8267674042093902,
+            0.8673400673400674,
+            0.9020727149167516
+          ],
+          "mean_roc_auc": 0.8653933954887364
+        },
+        {
+          "params": {
+            "classifier__learning_rate": 0.2
+          },
+          "fold_roc_auc": [
+            0.8252158661629789,
+            0.8580471380471381,
+            0.9077132178049608
+          ],
+          "mean_roc_auc": 0.8636587406716926
+        }
+      ],
+      "cv_accuracy_mean": 0.8079513772722203,
+      "cv_accuracy_std": 0.02572971039373587,
+      "cv_precision_mean": 0.8097036500303743,
+      "cv_precision_std": 0.0276273920755408,
+      "cv_recall_mean": 0.854647785039942,
+      "cv_recall_std": 0.028726839370022517,
+      "cv_f1_mean": 0.8311904677017784,
+      "cv_f1_std": 0.022230760499845483,
+      "cv_roc_auc_mean": 0.870934917320958,
+      "cv_roc_auc_std": 0.028942596962847237
+    }
+  },
+  "nested_selection_summary": {
+    "accuracy": {
+      "mean": 0.8079116578138106,
+      "std": 0.044126910914590374
+    },
+    "precision": {
+      "mean": 0.8171947755511095,
+      "std": 0.060727617956690634
+    },
+    "recall": {
+      "mean": 0.8497440529960855,
+      "std": 0.03165681951412129
+    },
+    "specificity": {
+      "mean": 0.7560839160839162,
+      "std": 0.10445165003704768
+    },
+    "f1": {
+      "mean": 0.831391802178933,
+      "std": 0.03254585667611962
+    },
+    "roc_auc": {
+      "mean": 0.8710673899020783,
+      "std": 0.05471766133797403
+    }
+  },
+  "input_encoding": "UCI cp=1..4, slope=1..3, thal=3/6/7",
+  "deployment_status": "research artifact, not served by API",
+  "provenance": {
+    "seed": 42,
+    "python": "3.12.0",
+    "selection_metric": "mean inner validation ROC-AUC; alphabetical family tie break",
+    "inner_folds": 3,
+    "combined_nested_outer_folds": 5,
+    "configurations_per_family": 4,
+    "data_manifest": {
+      "source": "https://archive.ics.uci.edu/dataset/45/heart+disease",
+      "archive_url": "https://archive.ics.uci.edu/static/public/45/heart%2Bdisease.zip",
+      "doi": "10.24432/C52P4X",
+      "license": "CC BY 4.0",
+      "archive_sha256": "b17cd273da9ce1caa4710fce80227ea454d4dbf9fcbc8e6a9121672751563adc",
+      "files": [
+        {
+          "site": "cleveland",
+          "filename": "processed.cleveland.data",
+          "rows": 303,
+          "sha256": "a74b7efa387bc9d108d7d0115d831fe9b414b29ae7124f331b622b4efa0427c8"
+        },
+        {
+          "site": "hungarian",
+          "filename": "processed.hungarian.data",
+          "rows": 294,
+          "sha256": "d1ad108f785768cd3d7e82dc522e6f5a61eea93cccfb3a46ee8076f73fc3d796"
+        },
+        {
+          "site": "switzerland",
+          "filename": "processed.switzerland.data",
+          "rows": 123,
+          "sha256": "834a405ccf5b66ab4056bb77794adc8df0b7125186454c0a1d002d33c6c3b314"
+        },
+        {
+          "site": "va",
+          "filename": "processed.va.data",
+          "rows": 200,
+          "sha256": "e7c93d8d0d2acdadfa4c5e8de768e2191e7f618b952e29623f1f0d5949ff6b8f"
+        }
+      ]
+    },
+    "cohort_sha256": "8580b4a97bad755ff5c738432bcd7e801ad7abe451b4698ba87cda2d961c060b",
+    "source_sha256": {
+      "src/models/selection.py": "e2df065697653b64c5b5a40cebff3d2b9aecc9a2f8eb1881df7841ad4a4c89c7",
+      "src/models/train.py": "a585ec0fdc7330bdab9b6aa2a01e9eb724c081dff50e1ecd54d9b55e8db3f40c",
+      "src/data/preprocessing.py": "691b65b8b28584146a81a0736c3577e3316e0be7d9da1206f9a0055ed55c64c6",
+      "src/data/multicenter.py": "8f949e013a49f365b89c00c7cf1fca7633be45a25ca047f0e4f4be361c18328f",
+      "src/models/evaluate.py": "abda5a15de09ab958263ad713e2ddbf78cc902177ce14caebfdc70c77adb1d8b"
+    },
+    "dependencies": {
+      "numpy": "2.2.6",
+      "pandas": "2.2.3",
+      "scipy": "1.15.3",
+      "scikit-learn": "1.9.1",
+      "joblib": "1.6.0"
+    }
+  }
+}

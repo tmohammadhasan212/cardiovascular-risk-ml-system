@@ -1,0 +1,21 @@
+{
+  "tests_passed": 104,
+  "test_warnings": 6,
+  "parameter_configurations": 168,
+  "outer_site_folds": 4,
+  "training_records": 734,
+  "reused_holdout_records": 184,
+  "prediction_rows": 3856,
+  "source_hashes_verified": true,
+  "source_site_selection_and_calibration_isolation_verified": true,
+  "saved_threshold_scan_recomputed": true,
+  "all_five_saved_bundles_reproduce_evaluations": true,
+  "repeated_runs_preserved_nested_summaries_and_holdout_predictions": true,
+  "protected_active_source_external_paths_unchanged_from_git": true,
+  "primary_outcome": {
+    "balanced_accuracy_difference": -0.04778688872510828,
+    "point_estimate_improved": false,
+    "promotion_status": "not_promoted_research_only"
+  },
+  "promotion": "none"
+}

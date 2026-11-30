@@ -1,0 +1,20 @@
+title = "Cardio research tracked-tree scan"
+
+[extend]
+useDefault = true
+
+# These manifest entries are checksums of public files, not access credentials.
+# Match the entire JSON line and the known manifest locations, never all JSON.
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "Public-file SHA-256 entries that contain the word api in their path"
+condition = "AND"
+paths = [
+  '''(?:^|/)(?:data/reports/(?:original_snapshot\.json|documentation_audit_v1/validation\.json|(?:calibration_review_v1|explanation_review_v1|feature_engineering_review_v1|fairness_review_v1|diagnostic_feature_review_v1)/frozen_protocol\.json)|experiments/(?:calibration_review_v1|explanation_review_v1|feature_engineering_review_v1|fairness_review_v1|diagnostic_feature_review_v1)\.json)$'''
+]
+regexTarget = "line"
+regexes = [
+  '''^\s*"(?:data/reports/problem_definition_v1/openapi\.json|docs/api\.md|tests/test_api\.py)": "[a-f0-9]{64}",?\s*$'''
+]

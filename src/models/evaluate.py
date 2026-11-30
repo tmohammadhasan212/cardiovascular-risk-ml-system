@@ -24,7 +24,7 @@ def compute_classification_metrics(
     Includes Accuracy, Precision, Recall (Sensitivity), Specificity,
     F1-score, ROC-AUC, and Confusion Matrix.
     """
-    cm = confusion_matrix(y_true, y_pred)
+    cm = confusion_matrix(y_true, y_pred, labels=[0, 1])
     # Extract TN, FP, FN, TP safely
     if cm.shape == (2, 2):
         tn, fp, fn, tp = cm.ravel()
@@ -48,7 +48,7 @@ def compute_classification_metrics(
         },
     }
 
-    if y_prob is not None:
+    if y_prob is not None and len(np.unique(y_true)) == 2:
         try:
             metrics["roc_auc"] = float(roc_auc_score(y_true, y_prob))
         except Exception:

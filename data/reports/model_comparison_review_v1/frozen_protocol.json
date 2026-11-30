@@ -1,0 +1,248 @@
+{
+  "source_cohort": "data/processed/heart_disease_multicenter.csv",
+  "source_cohort_sha256": "8580b4a97bad755ff5c738432bcd7e801ad7abe451b4698ba87cda2d961c060b",
+  "source_partition_report": "data/reports/model_selection/combined.json",
+  "source_partition_report_sha256": "4149e210982b492412c91e35063a63d1a245379668c366dbbce18f8f8cb7f733",
+  "training_records": 734,
+  "reused_source_holdout_records": 184,
+  "active_model_sha256": "99b11097c1b0c905aecfa4b9ddf6065692ad4458ec88f50e5c0acd3cb6f0dfa8",
+  "features": [
+    "age",
+    "sex",
+    "cp",
+    "trestbps",
+    "chol",
+    "fbs",
+    "restecg",
+    "thalach",
+    "exang",
+    "oldpeak",
+    "slope",
+    "ca",
+    "thal"
+  ],
+  "model_grids": {
+    "Logistic Regression": {
+      "classifier__C": [
+        0.01,
+        0.1,
+        1.0,
+        10.0
+      ]
+    },
+    "K-Nearest Neighbors": {
+      "classifier__n_neighbors": [
+        3,
+        5,
+        11,
+        21
+      ]
+    },
+    "Decision Tree": {
+      "classifier__max_depth": [
+        2,
+        4,
+        6,
+        null
+      ]
+    },
+    "Random Forest": {
+      "classifier__max_depth": [
+        3,
+        6,
+        10,
+        null
+      ]
+    },
+    "Support Vector Machine": {
+      "classifier__C": [
+        0.01,
+        0.1,
+        1.0,
+        10.0
+      ]
+    },
+    "AdaBoost": {
+      "classifier__learning_rate": [
+        0.01,
+        0.1,
+        0.5,
+        1.0
+      ]
+    },
+    "Gradient Boosting": {
+      "classifier__learning_rate": [
+        0.01,
+        0.05,
+        0.1,
+        0.2
+      ]
+    }
+  },
+  "experiment_id": "model_comparison_review_v1",
+  "protocol_date": "2026-11-26",
+  "parent_results": "data/reports/evaluation_review_v1/results.json",
+  "parent_results_sha256": "e1510fa8fe5528c000b7ad1a369debd667ab38985331897305c23167c6faad5c",
+  "parent_selections_sha256": {
+    "models/evaluation_review_v1/stratified_split/seed_17/fold_1/selection.json": "b6379916dded116b58ee9388919fc85b9b70cb1c21c6ae02e7d9bc025aca4784",
+    "models/evaluation_review_v1/stratified_split/seed_17/fold_2/selection.json": "c55b1da5aea10ae87e6d52fb8419e737deb3828a57ef689a0df9f84b313480fe",
+    "models/evaluation_review_v1/stratified_split/seed_17/fold_3/selection.json": "108122671d247567fa3098a3c4d238259f4807e8d2bb13f2267602bb12ccf047",
+    "models/evaluation_review_v1/stratified_split/seed_17/fold_4/selection.json": "88a48fec772c4fdfcaf8a1bd40e827bd7da7fbe7b0c78cd41c8dfe56cef453a9",
+    "models/evaluation_review_v1/stratified_split/seed_17/fold_5/selection.json": "f9ce97488252b1fef0473a093701f4214c381b0c66bd733d7f939909bdfbe813",
+    "models/evaluation_review_v1/stratified_split/seed_42/fold_1/selection.json": "020f237fd9b537ceb807ba33c8a698b117aee77c0756b574fbc5beaf1e7eebdd",
+    "models/evaluation_review_v1/stratified_split/seed_42/fold_2/selection.json": "ee8fde7b4fb9cd58f65f932597e9cfcdd45a6f7c876fc95931ea05d817841a92",
+    "models/evaluation_review_v1/stratified_split/seed_42/fold_3/selection.json": "24563d8d6c1e7c0fb35654527effc92a5bdc4e964fca3f364d69994bf126e58c",
+    "models/evaluation_review_v1/stratified_split/seed_42/fold_4/selection.json": "8b1e9ba4521fdba4fe161502e70d4c5c73fc4de068a6257c268236efad2fa516",
+    "models/evaluation_review_v1/stratified_split/seed_42/fold_5/selection.json": "2b31205a1367538d404dbfcc6e04ee785651911255f7b31d2eb08a411caffa7d",
+    "models/evaluation_review_v1/stratified_split/seed_73/fold_1/selection.json": "d89ea824f4cfcf82bc4914593e06894e36f056c36d5e30600e8b7f7b3595047d",
+    "models/evaluation_review_v1/stratified_split/seed_73/fold_2/selection.json": "7d29a0219d1cb633a90ea7796ccffea66f7b54866b4d51a2e8154ab49578f8b4",
+    "models/evaluation_review_v1/stratified_split/seed_73/fold_3/selection.json": "04a4dc3be2c8e21017dfaf0e2d806011f36ea40d7c6167ea72c24e6d60754a7f",
+    "models/evaluation_review_v1/stratified_split/seed_73/fold_4/selection.json": "91123f443afafaa5ad2d555d4ee75a5253424dc4462e42d5f4de191bd50f0d76",
+    "models/evaluation_review_v1/stratified_split/seed_73/fold_5/selection.json": "69dc14884158fd8bc5a93d8f184fd0b8e7c99db073b970e39f71f33fb111400f",
+    "models/evaluation_review_v1/held_out_site/seed_17/fold_1/selection.json": "079aad9b369eacdcffd6c81a4c4098ef66b04087f080601eca7133251b467fb6",
+    "models/evaluation_review_v1/held_out_site/seed_17/fold_2/selection.json": "1e1320b6764018428e5fe56578d1474a568bf9319eac249fb5ce496aca985193",
+    "models/evaluation_review_v1/held_out_site/seed_17/fold_3/selection.json": "26bd14c5641239a9d9c73c5cf404dd14851f603031469c84a2712bf6467c541e",
+    "models/evaluation_review_v1/held_out_site/seed_17/fold_4/selection.json": "65286cb130aca9cdb2c6d11d8500b286bd4d11d2252f37224c644bb21d81877f",
+    "models/evaluation_review_v1/held_out_site/seed_42/fold_1/selection.json": "9bb5324a294e77fec2b779359a2375bdf75ba93eb7ccac5ab8ecb94c30b5bd5c",
+    "models/evaluation_review_v1/held_out_site/seed_42/fold_2/selection.json": "79f8f964d00608a5086091a95da0133a40d498b1ecd9d4fa0cbdc59b922fcc7d",
+    "models/evaluation_review_v1/held_out_site/seed_42/fold_3/selection.json": "192ce6f7782c21a834def29f6c2b61513652a891b792cbb337e15a1e980fe1dc",
+    "models/evaluation_review_v1/held_out_site/seed_42/fold_4/selection.json": "dc119fc5419b65137315380ff76b9be2703e21375116c2b1b5aa89c96c347ba7",
+    "models/evaluation_review_v1/held_out_site/seed_73/fold_1/selection.json": "3e9c97a2e408988b0ddcd752086ba2e9e9c83183fc6938996b1569f2b9b536a7",
+    "models/evaluation_review_v1/held_out_site/seed_73/fold_2/selection.json": "f64593c07d2fe567304682b9e84cf1c539177f4a72b07ee982f01ca77cff81f0",
+    "models/evaluation_review_v1/held_out_site/seed_73/fold_3/selection.json": "d6e867be71f4b633148ac4614b5a533244fe1ab481b84aca6c023f1f11d93a83",
+    "models/evaluation_review_v1/held_out_site/seed_73/fold_4/selection.json": "18e0acdde0c026e5c14ed2ca44144d479bd25446c1e18c717864740b50a9a525"
+  },
+  "expected_outer_partitions": 27,
+  "expected_families": 7,
+  "expected_configurations_per_family": 4,
+  "expected_inner_folds": 3,
+  "parent_seeded_classifier_parameters_at_42": {
+    "Logistic Regression": {
+      "C": 1.0,
+      "class_weight": null,
+      "dual": false,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "l1_ratio": 0.0,
+      "max_iter": 2000,
+      "n_jobs": null,
+      "penalty": "deprecated",
+      "random_state": 42,
+      "solver": "lbfgs",
+      "tol": 0.0001,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "K-Nearest Neighbors": {
+      "algorithm": "auto",
+      "leaf_size": 30,
+      "metric": "minkowski",
+      "metric_params": null,
+      "n_jobs": null,
+      "n_neighbors": 5,
+      "p": 2,
+      "weights": "uniform"
+    },
+    "Decision Tree": {
+      "ccp_alpha": 0.0,
+      "class_weight": null,
+      "criterion": "gini",
+      "max_depth": null,
+      "max_features": null,
+      "max_leaf_nodes": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 1,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "random_state": 42,
+      "splitter": "best"
+    },
+    "Random Forest": {
+      "bootstrap": true,
+      "ccp_alpha": 0.0,
+      "class_weight": null,
+      "criterion": "gini",
+      "max_depth": null,
+      "max_features": "sqrt",
+      "max_leaf_nodes": null,
+      "max_samples": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 1,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "n_estimators": 100,
+      "n_jobs": null,
+      "oob_score": false,
+      "random_state": 42,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "Support Vector Machine": {
+      "C": 1.0,
+      "break_ties": false,
+      "cache_size": 200,
+      "class_weight": null,
+      "coef0": 0.0,
+      "decision_function_shape": "ovr",
+      "degree": 3,
+      "gamma": "scale",
+      "kernel": "rbf",
+      "max_iter": -1,
+      "probability": true,
+      "random_state": 42,
+      "shrinking": true,
+      "tol": 0.001,
+      "verbose": false
+    },
+    "AdaBoost": {
+      "estimator": null,
+      "learning_rate": 1.0,
+      "n_estimators": 100,
+      "random_state": 42
+    },
+    "Gradient Boosting": {
+      "ccp_alpha": 0.0,
+      "criterion": "deprecated",
+      "init": null,
+      "learning_rate": 0.1,
+      "loss": "log_loss",
+      "max_depth": 3,
+      "max_features": null,
+      "max_leaf_nodes": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 1,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "n_estimators": 100,
+      "n_iter_no_change": null,
+      "random_state": 42,
+      "subsample": 1.0,
+      "tol": 0.0001,
+      "validation_fraction": 0.1,
+      "verbose": 0,
+      "warm_start": false
+    }
+  },
+  "analysis": "Audit the existing fixed-grid experiment and reconstruct every family from its frozen inner-CV-selected parameters on the exact outer training rows. Do not tune again, expand grids, optimize thresholds or choose a new global winner from outer tables.",
+  "comparability": [
+    "Same 27 outer memberships and same three inner memberships per partition, all inherited from evaluation_review_v1.",
+    "Same approved 13 inputs and training-only preprocessing; assert transformed feature matrices identical across fitted family pipelines and dummy.",
+    "Same inner ROC-AUC metric, four unique ordered configurations per family, recorded first-best grid tie behavior, alphabetical family tie behavior.",
+    "Same one-thread environment for audit reconstruction; log refit/predict timing descriptively, not as historical search time or equal CPU budget.",
+    "Keep native predictions, probabilities and all error types for each family and prior dummy."
+  ],
+  "freeze": "Persist all family parameters, actual seeded classifier settings, shared-fold/preprocessing fingerprints, models and training-only family decision before any outer scoring. Verify hashes unchanged afterwards.",
+  "controls": "Reconstructed selected-family and dummy outputs must reproduce the parent evaluation exactly. Same trained rows/preprocessing for every family; no resampling or sample weights introduced.",
+  "grid_diagnostics": "Using recorded inner-CV tables only, summarize selection of first/last listed parameter value and exact score ties. Endpoint hits are diagnostics of a narrow ordered grid, not proof of an optimum outside it; None means unlimited depth, not a numeric maximum.",
+  "budget_limit": "Equality is external configuration count and visible CV/refit counts, not optimization adequacy, wall-clock budget, internal solver effort or universal algorithm fairness. SVC probability fitting has additional internal CV; many influential parameters remain fixed. No automated grid expansion based on these results.",
+  "reporting": "Show per-family results alphabetically, dummy separately; compute paired outer-fold deltas to the train-selected family only as descriptive diagnostics. Repeat/site designs remain separate; ranges/SD are not inferential CIs and folds are dependent. Do not select by outer scores.",
+  "holdout_policy": "Only 734 parent source-training rows are refitted/evaluated. Do not score the reused 184 holdout or external cohort; no fresh-validation claim.",
+  "deployment": "Research artifacts only; preserve active release, raw/processed source data, parent results and prior reports.",
+  "completion": "Controlled fixed-grid comparison gap addressed by all-family paired results, explicit settings/budget/fold auditing, guard tests and honest optimization limits. Equal optimization difficulty or best achievable algorithm performance is not established.",
+  "documentation_sources": [
+    "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GridSearchCV.html",
+    "https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html"
+  ]
+}

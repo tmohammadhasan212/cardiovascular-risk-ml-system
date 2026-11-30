@@ -1,0 +1,101 @@
+{
+  "source_cohort": "data/processed/heart_disease_multicenter.csv",
+  "source_cohort_sha256": "8580b4a97bad755ff5c738432bcd7e801ad7abe451b4698ba87cda2d961c060b",
+  "source_partition_report": "data/reports/model_selection/combined.json",
+  "source_partition_report_sha256": "4149e210982b492412c91e35063a63d1a245379668c366dbbce18f8f8cb7f733",
+  "training_records": 734,
+  "reused_source_holdout_records": 184,
+  "active_model_sha256": "99b11097c1b0c905aecfa4b9ddf6065692ad4458ec88f50e5c0acd3cb6f0dfa8",
+  "features": [
+    "age",
+    "sex",
+    "cp",
+    "trestbps",
+    "chol",
+    "fbs",
+    "restecg",
+    "thalach",
+    "exang",
+    "oldpeak",
+    "slope",
+    "ca",
+    "thal"
+  ],
+  "experiment_id": "statistical_review_v1",
+  "protocol_date": "2026-11-26",
+  "parent_predictions": "data/reports/model_comparison_review_v1/predictions.csv",
+  "parent_predictions_sha256": "283c64e372661df48e50f175934153be461d395b638a7e99cf0a3d98d364cbbd",
+  "parent_results": "data/reports/model_comparison_review_v1/results.json",
+  "parent_results_sha256": "4d27c3aa74fde788cb90e52fd144f5be2cf14cb02a87b0f7132cc5381bb64a3f",
+  "families": [
+    "AdaBoost",
+    "Decision Tree",
+    "Gradient Boosting",
+    "K-Nearest Neighbors",
+    "Logistic Regression",
+    "Random Forest",
+    "Support Vector Machine"
+  ],
+  "dummy_family": "Dummy prior",
+  "schemes": [
+    "held_out_site",
+    "stratified_split"
+  ],
+  "seeds": [
+    17,
+    42,
+    73
+  ],
+  "metrics": [
+    "accuracy",
+    "balanced_accuracy",
+    "precision",
+    "recall",
+    "specificity",
+    "f1",
+    "roc_auc",
+    "brier_score",
+    "log_loss"
+  ],
+  "primary_metric": "balanced_accuracy",
+  "secondary_metric": "roc_auc",
+  "alpha": 0.05,
+  "bootstrap": {
+    "resamples": 2000,
+    "seed": 20261126,
+    "strata": [
+      "site",
+      "target"
+    ],
+    "unit": "source record ID, with all models/schemes/repeats kept together",
+    "method": "Multinomial counts within observed site/target strata, preserving stratum counts; common weights across every model and repeat. Point statistic is mean of outer metrics within repeat then mean repeats; keep fixed OOF predictions. Abort rather than silently omit any draw yielding a single-class outer metric.",
+    "interval": "Pointwise 2.5/97.5 percentile conditional fixed-prediction case-resampling intervals for every family/metric and all paired differences. Not familywise intervals, not new-site intervals, not unconditional learning-procedure confidence intervals.",
+    "limits": "Conditions on observed case mix, fitted pipelines, harmonization, selection and repeat assignments; does not reproduce training variance, inter-case training-overlap dependence, site sampling, adaptive history or prevalence uncertainty. No p-value from this bootstrap."
+  },
+  "site_test": {
+    "unit": "Four source centers after averaging three estimator seeds within center",
+    "method": "Two-sided absolute-mean sign-flip enumeration of all16 sign patterns, all21 non-dummy pairs x2 metrics. Exact enumeration conditional on sign-exchangeability/symmetric-difference assumptions; shared training may violate independence. Exploratory sensitivity, not a distribution-free new-center inference.",
+    "minimum_attainable_two_sided_p": 0.125,
+    "limits": "With four nonzero centers, the two-sided p resolution cannot reach0.05. No significance or equivalence from non-rejection. Inverted95% sign-flip confidence set cannot yield a nontrivial bounded effect interval here; no invented narrow center-level95% CI."
+  },
+  "stratified_test": {
+    "method": "Two-sided Nadeau-Bengio corrected resampled-t sensitivity on15 nested outer-fold paired differences for all21 non-dummy pairs x2 metrics. SE=sqrt((1/n + mean(n_test/n_train))*sample_variance_ddof1), df=n-1.",
+    "interval": "Approximate pointwise95% corrected-t difference interval; not multiplicity-adjusted or guaranteed coverage.",
+    "limits": "Working normal/exchangeability and overlap-correction assumptions; mixed historical source population, only3 repeats; not independent future-center evidence.",
+    "degenerate_variance": "p=1 with null interval endpoints and explicit degenerate status; never fabricate certainty or infinite statistics."
+  },
+  "multiplicity": {
+    "method": "Holm step-down adjusted p-values across one family of84 tests:21 pairs x2 metrics x2 designs/methods",
+    "alpha": 0.05,
+    "reporting": "Report raw and adjusted p and effect sizes; significance only via adjusted p under each method assumptions. No superiority/deployment claim from unadjusted CIs or conditional bootstrap intervals."
+  },
+  "pair_orientation": "All unordered non-dummy pairs in alphabetical order; effect=family_a-family_b. Positive favorsA for discrimination/classification metrics; negative favorsA for Brier/logloss. No winner chosen from results.",
+  "inputs": "Use only the pinned saved source OOF prediction table and its parent metadata. Validate labels/sites/folds/IDs across all models and repeats. No model binaries, model fitting, tuning, new predictions, external files or184-row holdout scoring.",
+  "history": "Descriptive family results were already inspected before this statistical plan. Method choices are frozen before these calculations, not preregistered before data/outcome exposure; all inference remains exploratory.",
+  "completion": "Deliver conditional metric/effect intervals, overlap-corrected source-mixture sensitivity, four-center sign-flip sensitivity, explicit assumptions/resolution, one Holm family, reproducible artifacts/tests/docs. Prospective or unconditional pipeline-level uncertainty remains pending suitable independent data or justified resampling/refitting design.",
+  "documentation_sources": [
+    "https://scikit-learn.org/stable/auto_examples/model_selection/plot_grid_search_stats.html",
+    "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.permutation_test.html",
+    "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html"
+  ]
+}

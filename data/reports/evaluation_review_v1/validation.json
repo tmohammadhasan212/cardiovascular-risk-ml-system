@@ -1,0 +1,34 @@
+{
+  "status": "passed",
+  "tests_passed": 136,
+  "outer_evaluations": 27,
+  "inner_folds_checked": 81,
+  "saved_pipelines_reproduced": 54,
+  "prediction_rows": 8808,
+  "per_record_stability_rows": 1468,
+  "representative_full_search_refits": [
+    {
+      "scheme": "stratified_split",
+      "seed": 42,
+      "fold": 1,
+      "selection_and_evaluations_reproduced": true
+    },
+    {
+      "scheme": "held_out_site",
+      "seed": 42,
+      "fold": 1,
+      "selection_and_evaluations_reproduced": true
+    }
+  ],
+  "source_only_memberships_checked": true,
+  "all_stored_inner_grid_auc_means_and_winner_rules_verified": true,
+  "imputer_statistics_match_only_outer_training": true,
+  "holdout_scored": false,
+  "external_scored": false,
+  "protected_paths_unchanged_from_git": true,
+  "validation_source_sha256": "f4d12942f082fb17b0f456be405c921eedc1a913c87ce35a6ee442e087eb9fd8",
+  "completion": {
+    "technical_workflow": "implemented",
+    "fresh_representative_validation": "pending_compatible_data"
+  }
+}

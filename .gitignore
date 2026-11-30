@@ -38,11 +38,15 @@ env/
 
 # Database files
 *.db
+*.db-*
 *.sqlite
+*.sqlite-*
 *.sqlite3
+*.sqlite3-*
 
 # Environment variables
 .env
+.env.*
 !.env.example
 
 # Testing and coverage
@@ -62,3 +66,12 @@ htmlcov/
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+# Local private-history exports
+/private/
+/exports/
+/heart_disease_classifications.csv
+
+# Local CI tools and transient run reports
+/.ci-tools/
+/.ci-output/

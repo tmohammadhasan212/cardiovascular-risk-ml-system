@@ -39,7 +39,7 @@ def build_preprocessor(
     cat_cols = categorical_features or settings.CATEGORICAL_FEATURES
 
     # Numeric sub-pipeline
-    num_steps = [("imputer", SimpleImputer(strategy="median"))]
+    num_steps = [("imputer", SimpleImputer(strategy="median", keep_empty_features=True))]
     if scale_numeric:
         num_steps.append(("scaler", StandardScaler()))
     numeric_transformer = Pipeline(steps=num_steps)
@@ -47,7 +47,7 @@ def build_preprocessor(
     # Categorical sub-pipeline
     categorical_transformer = Pipeline(
         steps=[
-            ("imputer", SimpleImputer(strategy="most_frequent")),
+            ("imputer", SimpleImputer(strategy="most_frequent", keep_empty_features=True)),
             (
                 "encoder",
                 OneHotEncoder(handle_unknown="ignore", sparse_output=False),

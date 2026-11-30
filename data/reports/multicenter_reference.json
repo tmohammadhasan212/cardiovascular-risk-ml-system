@@ -1,0 +1,5986 @@
+{
+  "protocol": "Fixed LogisticRegression, C=1, threshold=0.5; no tuning or calibration",
+  "seed": 42,
+  "python": "3.12.0",
+  "dependencies": {
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.9.1"
+  },
+  "data_manifest": {
+    "source": "https://archive.ics.uci.edu/dataset/45/heart+disease",
+    "archive_url": "https://archive.ics.uci.edu/static/public/45/heart%2Bdisease.zip",
+    "doi": "10.24432/C52P4X",
+    "license": "CC BY 4.0",
+    "archive_sha256": "b17cd273da9ce1caa4710fce80227ea454d4dbf9fcbc8e6a9121672751563adc",
+    "files": [
+      {
+        "site": "cleveland",
+        "filename": "processed.cleveland.data",
+        "rows": 303,
+        "sha256": "a74b7efa387bc9d108d7d0115d831fe9b414b29ae7124f331b622b4efa0427c8"
+      },
+      {
+        "site": "hungarian",
+        "filename": "processed.hungarian.data",
+        "rows": 294,
+        "sha256": "d1ad108f785768cd3d7e82dc522e6f5a61eea93cccfb3a46ee8076f73fc3d796"
+      },
+      {
+        "site": "switzerland",
+        "filename": "processed.switzerland.data",
+        "rows": 123,
+        "sha256": "834a405ccf5b66ab4056bb77794adc8df0b7125186454c0a1d002d33c6c3b314"
+      },
+      {
+        "site": "va",
+        "filename": "processed.va.data",
+        "rows": 200,
+        "sha256": "e7c93d8d0d2acdadfa4c5e8de768e2191e7f618b952e29623f1f0d5949ff6b8f"
+      }
+    ]
+  },
+  "experiments": {
+    "A_original_cleveland_reference": {
+      "train_records": 242,
+      "test_records": 61,
+      "metrics": {
+        "accuracy": 0.8688524590163934,
+        "precision": 0.8125,
+        "recall": 0.9285714285714286,
+        "sensitivity": 0.9285714285714286,
+        "specificity": 0.8181818181818182,
+        "f1": 0.8666666666666667,
+        "confusion_matrix": {
+          "tn": 27,
+          "fp": 6,
+          "fn": 2,
+          "tp": 26
+        },
+        "roc_auc": 0.9577922077922079
+      },
+      "predictions": [
+        {
+          "record_id": "cleveland:220",
+          "target": 0,
+          "probability": 0.2172457313747572
+        },
+        {
+          "record_id": "cleveland:272",
+          "target": 0,
+          "probability": 0.5812863242436879
+        },
+        {
+          "record_id": "cleveland:90",
+          "target": 0,
+          "probability": 0.0241089219812666
+        },
+        {
+          "record_id": "cleveland:102",
+          "target": 0,
+          "probability": 0.036968597697027
+        },
+        {
+          "record_id": "cleveland:68",
+          "target": 0,
+          "probability": 0.3337398020194958
+        },
+        {
+          "record_id": "cleveland:245",
+          "target": 0,
+          "probability": 0.015478744460791472
+        },
+        {
+          "record_id": "cleveland:186",
+          "target": 0,
+          "probability": 0.16794178073669616
+        },
+        {
+          "record_id": "cleveland:234",
+          "target": 0,
+          "probability": 0.239509835605196
+        },
+        {
+          "record_id": "cleveland:169",
+          "target": 1,
+          "probability": 0.7534045220406029
+        },
+        {
+          "record_id": "cleveland:198",
+          "target": 0,
+          "probability": 0.37134959494435466
+        },
+        {
+          "record_id": "cleveland:138",
+          "target": 1,
+          "probability": 0.9427790098401712
+        },
+        {
+          "record_id": "cleveland:22",
+          "target": 0,
+          "probability": 0.021359193830950238
+        },
+        {
+          "record_id": "cleveland:303",
+          "target": 0,
+          "probability": 0.041567837870914295
+        },
+        {
+          "record_id": "cleveland:188",
+          "target": 1,
+          "probability": 0.9902078050838548
+        },
+        {
+          "record_id": "cleveland:65",
+          "target": 1,
+          "probability": 0.9423903516619317
+        },
+        {
+          "record_id": "cleveland:297",
+          "target": 1,
+          "probability": 0.9854388669319974
+        },
+        {
+          "record_id": "cleveland:24",
+          "target": 1,
+          "probability": 0.8320567035436376
+        },
+        {
+          "record_id": "cleveland:197",
+          "target": 0,
+          "probability": 0.5602031288046386
+        },
+        {
+          "record_id": "cleveland:7",
+          "target": 1,
+          "probability": 0.7620831750455932
+        },
+        {
+          "record_id": "cleveland:301",
+          "target": 1,
+          "probability": 0.9635470977994658
+        },
+        {
+          "record_id": "cleveland:34",
+          "target": 0,
+          "probability": 0.734140656613484
+        },
+        {
+          "record_id": "cleveland:270",
+          "target": 0,
+          "probability": 0.049950056943295316
+        },
+        {
+          "record_id": "cleveland:114",
+          "target": 1,
+          "probability": 0.8334091461458851
+        },
+        {
+          "record_id": "cleveland:180",
+          "target": 0,
+          "probability": 0.6907049141921374
+        },
+        {
+          "record_id": "cleveland:232",
+          "target": 1,
+          "probability": 0.7895176211922195
+        },
+        {
+          "record_id": "cleveland:278",
+          "target": 0,
+          "probability": 0.047775390884945326
+        },
+        {
+          "record_id": "cleveland:235",
+          "target": 0,
+          "probability": 0.05887014799949426
+        },
+        {
+          "record_id": "cleveland:105",
+          "target": 1,
+          "probability": 0.9744543647199743
+        },
+        {
+          "record_id": "cleveland:4",
+          "target": 0,
+          "probability": 0.09471216555635587
+        },
+        {
+          "record_id": "cleveland:265",
+          "target": 1,
+          "probability": 0.9425894635726004
+        },
+        {
+          "record_id": "cleveland:116",
+          "target": 0,
+          "probability": 0.39781071376292504
+        },
+        {
+          "record_id": "cleveland:287",
+          "target": 1,
+          "probability": 0.9565824640175373
+        },
+        {
+          "record_id": "cleveland:293",
+          "target": 1,
+          "probability": 0.5265395559250549
+        },
+        {
+          "record_id": "cleveland:288",
+          "target": 0,
+          "probability": 0.5551654781448284
+        },
+        {
+          "record_id": "cleveland:101",
+          "target": 0,
+          "probability": 0.15653241341979532
+        },
+        {
+          "record_id": "cleveland:158",
+          "target": 1,
+          "probability": 0.9358156381736417
+        },
+        {
+          "record_id": "cleveland:213",
+          "target": 0,
+          "probability": 0.21970934233985656
+        },
+        {
+          "record_id": "cleveland:67",
+          "target": 1,
+          "probability": 0.27285304158624457
+        },
+        {
+          "record_id": "cleveland:167",
+          "target": 0,
+          "probability": 0.046350109398573085
+        },
+        {
+          "record_id": "cleveland:285",
+          "target": 1,
+          "probability": 0.7731758471860565
+        },
+        {
+          "record_id": "cleveland:93",
+          "target": 0,
+          "probability": 0.9765611374451223
+        },
+        {
+          "record_id": "cleveland:63",
+          "target": 1,
+          "probability": 0.9983496038908004
+        },
+        {
+          "record_id": "cleveland:236",
+          "target": 1,
+          "probability": 0.9873180608822711
+        },
+        {
+          "record_id": "cleveland:214",
+          "target": 1,
+          "probability": 0.9619864335041716
+        },
+        {
+          "record_id": "cleveland:161",
+          "target": 0,
+          "probability": 0.1386497986507813
+        },
+        {
+          "record_id": "cleveland:88",
+          "target": 0,
+          "probability": 0.030660015912647585
+        },
+        {
+          "record_id": "cleveland:283",
+          "target": 1,
+          "probability": 0.8872404332907655
+        },
+        {
+          "record_id": "cleveland:163",
+          "target": 0,
+          "probability": 0.028978828672283095
+        },
+        {
+          "record_id": "cleveland:206",
+          "target": 1,
+          "probability": 0.9985137399752959
+        },
+        {
+          "record_id": "cleveland:187",
+          "target": 0,
+          "probability": 0.11950702590393086
+        },
+        {
+          "record_id": "cleveland:135",
+          "target": 0,
+          "probability": 0.02834658558642353
+        },
+        {
+          "record_id": "cleveland:77",
+          "target": 1,
+          "probability": 0.9796262172363087
+        },
+        {
+          "record_id": "cleveland:132",
+          "target": 0,
+          "probability": 0.4076550730537207
+        },
+        {
+          "record_id": "cleveland:35",
+          "target": 0,
+          "probability": 0.0715100132582287
+        },
+        {
+          "record_id": "cleveland:173",
+          "target": 1,
+          "probability": 0.4521064354491935
+        },
+        {
+          "record_id": "cleveland:271",
+          "target": 1,
+          "probability": 0.9403142130066814
+        },
+        {
+          "record_id": "cleveland:286",
+          "target": 1,
+          "probability": 0.9832830257225456
+        },
+        {
+          "record_id": "cleveland:244",
+          "target": 1,
+          "probability": 0.7627002741925447
+        },
+        {
+          "record_id": "cleveland:95",
+          "target": 0,
+          "probability": 0.015074008826515937
+        },
+        {
+          "record_id": "cleveland:292",
+          "target": 0,
+          "probability": 0.036321760184793855
+        },
+        {
+          "record_id": "cleveland:156",
+          "target": 1,
+          "probability": 0.9942628685732685
+        }
+      ]
+    },
+    "B_combined_reference": {
+      "train_records": 734,
+      "test_records": 184,
+      "metrics": {
+        "accuracy": 0.8206521739130435,
+        "precision": 0.822429906542056,
+        "recall": 0.8627450980392157,
+        "sensitivity": 0.8627450980392157,
+        "specificity": 0.7682926829268293,
+        "f1": 0.8421052631578947,
+        "confusion_matrix": {
+          "tn": 63,
+          "fp": 19,
+          "fn": 14,
+          "tp": 88
+        },
+        "roc_auc": 0.8946676231468197
+      },
+      "predictions": [
+        {
+          "record_id": "hungarian:212",
+          "target": 1,
+          "probability": 0.40008480826475923
+        },
+        {
+          "record_id": "va:106",
+          "target": 1,
+          "probability": 0.9770361399276833
+        },
+        {
+          "record_id": "va:133",
+          "target": 1,
+          "probability": 0.6899679402068204
+        },
+        {
+          "record_id": "va:85",
+          "target": 1,
+          "probability": 0.9373638887044999
+        },
+        {
+          "record_id": "va:168",
+          "target": 0,
+          "probability": 0.4656869924075099
+        },
+        {
+          "record_id": "hungarian:182",
+          "target": 0,
+          "probability": 0.4447198351592429
+        },
+        {
+          "record_id": "cleveland:274",
+          "target": 0,
+          "probability": 0.4777777588295274
+        },
+        {
+          "record_id": "hungarian:238",
+          "target": 1,
+          "probability": 0.9528509099911261
+        },
+        {
+          "record_id": "hungarian:100",
+          "target": 0,
+          "probability": 0.18592870155680113
+        },
+        {
+          "record_id": "switzerland:5",
+          "target": 1,
+          "probability": 0.1939393755019331
+        },
+        {
+          "record_id": "cleveland:279",
+          "target": 1,
+          "probability": 0.12614134813990652
+        },
+        {
+          "record_id": "cleveland:290",
+          "target": 0,
+          "probability": 0.0706155670229262
+        },
+        {
+          "record_id": "cleveland:242",
+          "target": 0,
+          "probability": 0.016236548109636432
+        },
+        {
+          "record_id": "cleveland:89",
+          "target": 0,
+          "probability": 0.10274747779431305
+        },
+        {
+          "record_id": "va:2",
+          "target": 0,
+          "probability": 0.6511044209920984
+        },
+        {
+          "record_id": "switzerland:72",
+          "target": 1,
+          "probability": 0.920993210855384
+        },
+        {
+          "record_id": "cleveland:95",
+          "target": 0,
+          "probability": 0.04133153905041602
+        },
+        {
+          "record_id": "switzerland:36",
+          "target": 1,
+          "probability": 0.8001794930958996
+        },
+        {
+          "record_id": "cleveland:195",
+          "target": 0,
+          "probability": 0.2546568711422538
+        },
+        {
+          "record_id": "switzerland:1",
+          "target": 1,
+          "probability": 0.18327379926621415
+        },
+        {
+          "record_id": "va:11",
+          "target": 0,
+          "probability": 0.20182796893087052
+        },
+        {
+          "record_id": "switzerland:111",
+          "target": 1,
+          "probability": 0.9225613000119519
+        },
+        {
+          "record_id": "hungarian:28",
+          "target": 0,
+          "probability": 0.03959722651623352
+        },
+        {
+          "record_id": "hungarian:181",
+          "target": 0,
+          "probability": 0.794419057523596
+        },
+        {
+          "record_id": "cleveland:273",
+          "target": 1,
+          "probability": 0.9904074494668117
+        },
+        {
+          "record_id": "hungarian:288",
+          "target": 1,
+          "probability": 0.9675736106889442
+        },
+        {
+          "record_id": "cleveland:186",
+          "target": 0,
+          "probability": 0.06137576295504517
+        },
+        {
+          "record_id": "switzerland:32",
+          "target": 1,
+          "probability": 0.7120910607141753
+        },
+        {
+          "record_id": "hungarian:269",
+          "target": 1,
+          "probability": 0.40490758454720427
+        },
+        {
+          "record_id": "hungarian:6",
+          "target": 0,
+          "probability": 0.014042248419662257
+        },
+        {
+          "record_id": "hungarian:153",
+          "target": 0,
+          "probability": 0.13287578790378354
+        },
+        {
+          "record_id": "cleveland:269",
+          "target": 1,
+          "probability": 0.3402509234542199
+        },
+        {
+          "record_id": "hungarian:166",
+          "target": 0,
+          "probability": 0.8756153686970869
+        },
+        {
+          "record_id": "va:176",
+          "target": 0,
+          "probability": 0.7924591682716823
+        },
+        {
+          "record_id": "cleveland:9",
+          "target": 1,
+          "probability": 0.9253393329313844
+        },
+        {
+          "record_id": "va:117",
+          "target": 1,
+          "probability": 0.7902800407701142
+        },
+        {
+          "record_id": "va:174",
+          "target": 1,
+          "probability": 0.6321082210251404
+        },
+        {
+          "record_id": "va:156",
+          "target": 1,
+          "probability": 0.7486061918103013
+        },
+        {
+          "record_id": "hungarian:3",
+          "target": 0,
+          "probability": 0.05592411060000242
+        },
+        {
+          "record_id": "hungarian:272",
+          "target": 1,
+          "probability": 0.07252519688359829
+        },
+        {
+          "record_id": "switzerland:29",
+          "target": 1,
+          "probability": 0.8157640701830936
+        },
+        {
+          "record_id": "cleveland:2",
+          "target": 1,
+          "probability": 0.9938801205133105
+        },
+        {
+          "record_id": "hungarian:278",
+          "target": 1,
+          "probability": 0.9545460241888272
+        },
+        {
+          "record_id": "cleveland:35",
+          "target": 0,
+          "probability": 0.2240813837721352
+        },
+        {
+          "record_id": "va:49",
+          "target": 1,
+          "probability": 0.6669154912087489
+        },
+        {
+          "record_id": "switzerland:102",
+          "target": 1,
+          "probability": 0.9609312540938841
+        },
+        {
+          "record_id": "cleveland:266",
+          "target": 1,
+          "probability": 0.9347183296217719
+        },
+        {
+          "record_id": "va:50",
+          "target": 0,
+          "probability": 0.18410707208936308
+        },
+        {
+          "record_id": "switzerland:43",
+          "target": 1,
+          "probability": 0.5710683093121932
+        },
+        {
+          "record_id": "cleveland:21",
+          "target": 0,
+          "probability": 0.7297903322852866
+        },
+        {
+          "record_id": "hungarian:27",
+          "target": 0,
+          "probability": 0.47734814682469334
+        },
+        {
+          "record_id": "cleveland:180",
+          "target": 0,
+          "probability": 0.5596261187756427
+        },
+        {
+          "record_id": "cleveland:270",
+          "target": 0,
+          "probability": 0.0972529405456503
+        },
+        {
+          "record_id": "hungarian:151",
+          "target": 0,
+          "probability": 0.24494955993953402
+        },
+        {
+          "record_id": "va:116",
+          "target": 1,
+          "probability": 0.85199967849956
+        },
+        {
+          "record_id": "hungarian:131",
+          "target": 0,
+          "probability": 0.32106968032230787
+        },
+        {
+          "record_id": "switzerland:47",
+          "target": 1,
+          "probability": 0.9174103299112406
+        },
+        {
+          "record_id": "cleveland:235",
+          "target": 0,
+          "probability": 0.0639519327192724
+        },
+        {
+          "record_id": "hungarian:157",
+          "target": 0,
+          "probability": 0.08929834944731382
+        },
+        {
+          "record_id": "cleveland:292",
+          "target": 0,
+          "probability": 0.0435402302481799
+        },
+        {
+          "record_id": "cleveland:220",
+          "target": 0,
+          "probability": 0.3253782866214369
+        },
+        {
+          "record_id": "va:157",
+          "target": 1,
+          "probability": 0.8987196171624598
+        },
+        {
+          "record_id": "hungarian:101",
+          "target": 0,
+          "probability": 0.3371337392702
+        },
+        {
+          "record_id": "cleveland:267",
+          "target": 1,
+          "probability": 0.7937284807581938
+        },
+        {
+          "record_id": "hungarian:89",
+          "target": 0,
+          "probability": 0.09457146303065311
+        },
+        {
+          "record_id": "va:93",
+          "target": 1,
+          "probability": 0.6685695038002414
+        },
+        {
+          "record_id": "hungarian:229",
+          "target": 1,
+          "probability": 0.6341298814761308
+        },
+        {
+          "record_id": "switzerland:13",
+          "target": 1,
+          "probability": 0.49240024036722546
+        },
+        {
+          "record_id": "hungarian:51",
+          "target": 0,
+          "probability": 0.12662357704521104
+        },
+        {
+          "record_id": "cleveland:88",
+          "target": 0,
+          "probability": 0.061003703445383486
+        },
+        {
+          "record_id": "cleveland:34",
+          "target": 0,
+          "probability": 0.7496477346513936
+        },
+        {
+          "record_id": "switzerland:69",
+          "target": 1,
+          "probability": 0.3831219241498058
+        },
+        {
+          "record_id": "hungarian:80",
+          "target": 0,
+          "probability": 0.24656120389408093
+        },
+        {
+          "record_id": "cleveland:206",
+          "target": 1,
+          "probability": 0.9835847496608783
+        },
+        {
+          "record_id": "hungarian:11",
+          "target": 0,
+          "probability": 0.09458589045229045
+        },
+        {
+          "record_id": "switzerland:14",
+          "target": 1,
+          "probability": 0.8284344020085301
+        },
+        {
+          "record_id": "switzerland:49",
+          "target": 1,
+          "probability": 0.7056567162957371
+        },
+        {
+          "record_id": "va:98",
+          "target": 1,
+          "probability": 0.7584911205997674
+        },
+        {
+          "record_id": "va:163",
+          "target": 1,
+          "probability": 0.8729249836872882
+        },
+        {
+          "record_id": "cleveland:212",
+          "target": 1,
+          "probability": 0.797927613549145
+        },
+        {
+          "record_id": "va:34",
+          "target": 1,
+          "probability": 0.3972818495656773
+        },
+        {
+          "record_id": "switzerland:101",
+          "target": 1,
+          "probability": 0.6357413399913833
+        },
+        {
+          "record_id": "cleveland:194",
+          "target": 1,
+          "probability": 0.9517394212145547
+        },
+        {
+          "record_id": "hungarian:25",
+          "target": 0,
+          "probability": 0.15568589976627337
+        },
+        {
+          "record_id": "cleveland:56",
+          "target": 1,
+          "probability": 0.9848336489337359
+        },
+        {
+          "record_id": "cleveland:82",
+          "target": 0,
+          "probability": 0.2723145168350304
+        },
+        {
+          "record_id": "hungarian:194",
+          "target": 1,
+          "probability": 0.8042644778212452
+        },
+        {
+          "record_id": "hungarian:209",
+          "target": 1,
+          "probability": 0.9013067692501657
+        },
+        {
+          "record_id": "hungarian:133",
+          "target": 0,
+          "probability": 0.19090249007050603
+        },
+        {
+          "record_id": "hungarian:201",
+          "target": 1,
+          "probability": 0.8773166266313835
+        },
+        {
+          "record_id": "hungarian:94",
+          "target": 0,
+          "probability": 0.0834382522873842
+        },
+        {
+          "record_id": "switzerland:86",
+          "target": 1,
+          "probability": 0.8250948887130258
+        },
+        {
+          "record_id": "hungarian:24",
+          "target": 0,
+          "probability": 0.31419643287614835
+        },
+        {
+          "record_id": "hungarian:144",
+          "target": 0,
+          "probability": 0.06298032469671139
+        },
+        {
+          "record_id": "hungarian:38",
+          "target": 0,
+          "probability": 0.12699943852042145
+        },
+        {
+          "record_id": "va:45",
+          "target": 1,
+          "probability": 0.8038346211435973
+        },
+        {
+          "record_id": "hungarian:253",
+          "target": 1,
+          "probability": 0.8961162634101364
+        },
+        {
+          "record_id": "switzerland:10",
+          "target": 1,
+          "probability": 0.7914642965194879
+        },
+        {
+          "record_id": "cleveland:132",
+          "target": 0,
+          "probability": 0.6596716711599262
+        },
+        {
+          "record_id": "cleveland:39",
+          "target": 1,
+          "probability": 0.9809413727081157
+        },
+        {
+          "record_id": "hungarian:203",
+          "target": 1,
+          "probability": 0.7036026660462439
+        },
+        {
+          "record_id": "hungarian:234",
+          "target": 1,
+          "probability": 0.8775996451600937
+        },
+        {
+          "record_id": "cleveland:225",
+          "target": 1,
+          "probability": 0.8875253250847573
+        },
+        {
+          "record_id": "cleveland:148",
+          "target": 0,
+          "probability": 0.08540840771995152
+        },
+        {
+          "record_id": "hungarian:271",
+          "target": 1,
+          "probability": 0.9453631872372132
+        },
+        {
+          "record_id": "switzerland:2",
+          "target": 1,
+          "probability": 0.2708616845296861
+        },
+        {
+          "record_id": "va:194",
+          "target": 1,
+          "probability": 0.8540902584709337
+        },
+        {
+          "record_id": "va:177",
+          "target": 1,
+          "probability": 0.8519513814725218
+        },
+        {
+          "record_id": "cleveland:90",
+          "target": 0,
+          "probability": 0.05067967746856783
+        },
+        {
+          "record_id": "cleveland:125",
+          "target": 1,
+          "probability": 0.6371230559537981
+        },
+        {
+          "record_id": "switzerland:26",
+          "target": 1,
+          "probability": 0.31925225210321173
+        },
+        {
+          "record_id": "va:52",
+          "target": 0,
+          "probability": 0.07100950278355542
+        },
+        {
+          "record_id": "cleveland:161",
+          "target": 0,
+          "probability": 0.11244998945257871
+        },
+        {
+          "record_id": "va:15",
+          "target": 1,
+          "probability": 0.908233247991012
+        },
+        {
+          "record_id": "hungarian:287",
+          "target": 1,
+          "probability": 0.9753930385423459
+        },
+        {
+          "record_id": "hungarian:286",
+          "target": 1,
+          "probability": 0.7664742827580905
+        },
+        {
+          "record_id": "switzerland:107",
+          "target": 1,
+          "probability": 0.8770809558504891
+        },
+        {
+          "record_id": "hungarian:107",
+          "target": 0,
+          "probability": 0.15385328525970918
+        },
+        {
+          "record_id": "hungarian:72",
+          "target": 0,
+          "probability": 0.022302061455234147
+        },
+        {
+          "record_id": "switzerland:37",
+          "target": 1,
+          "probability": 0.7924226538871443
+        },
+        {
+          "record_id": "cleveland:94",
+          "target": 0,
+          "probability": 0.036643777129621934
+        },
+        {
+          "record_id": "va:33",
+          "target": 1,
+          "probability": 0.9273378633417896
+        },
+        {
+          "record_id": "hungarian:26",
+          "target": 0,
+          "probability": 0.3429786901475801
+        },
+        {
+          "record_id": "va:105",
+          "target": 0,
+          "probability": 0.8132564446094552
+        },
+        {
+          "record_id": "hungarian:168",
+          "target": 0,
+          "probability": 0.23145491593037418
+        },
+        {
+          "record_id": "cleveland:110",
+          "target": 1,
+          "probability": 0.7396527789340923
+        },
+        {
+          "record_id": "hungarian:108",
+          "target": 0,
+          "probability": 0.7295218275073466
+        },
+        {
+          "record_id": "cleveland:25",
+          "target": 1,
+          "probability": 0.9894941906160829
+        },
+        {
+          "record_id": "va:121",
+          "target": 1,
+          "probability": 0.5539538437732434
+        },
+        {
+          "record_id": "cleveland:4",
+          "target": 0,
+          "probability": 0.23539713460215553
+        },
+        {
+          "record_id": "hungarian:54",
+          "target": 0,
+          "probability": 0.0896650168140856
+        },
+        {
+          "record_id": "cleveland:166",
+          "target": 0,
+          "probability": 0.7216792874133373
+        },
+        {
+          "record_id": "hungarian:177",
+          "target": 0,
+          "probability": 0.21598894331399757
+        },
+        {
+          "record_id": "hungarian:146",
+          "target": 0,
+          "probability": 0.04979089798574763
+        },
+        {
+          "record_id": "cleveland:287",
+          "target": 1,
+          "probability": 0.943954637242544
+        },
+        {
+          "record_id": "cleveland:208",
+          "target": 1,
+          "probability": 0.9024346001548167
+        },
+        {
+          "record_id": "hungarian:196",
+          "target": 1,
+          "probability": 0.4049638637906674
+        },
+        {
+          "record_id": "hungarian:49",
+          "target": 0,
+          "probability": 0.17360070776461398
+        },
+        {
+          "record_id": "va:101",
+          "target": 1,
+          "probability": 0.5002399815386511
+        },
+        {
+          "record_id": "va:54",
+          "target": 0,
+          "probability": 0.25934246799263005
+        },
+        {
+          "record_id": "switzerland:117",
+          "target": 1,
+          "probability": 0.7963074215585146
+        },
+        {
+          "record_id": "va:46",
+          "target": 1,
+          "probability": 0.9600252495373502
+        },
+        {
+          "record_id": "va:191",
+          "target": 0,
+          "probability": 0.3455282660497506
+        },
+        {
+          "record_id": "hungarian:42",
+          "target": 0,
+          "probability": 0.09054632395014219
+        },
+        {
+          "record_id": "switzerland:97",
+          "target": 1,
+          "probability": 0.8977568998416277
+        },
+        {
+          "record_id": "va:138",
+          "target": 1,
+          "probability": 0.5156465972565817
+        },
+        {
+          "record_id": "hungarian:186",
+          "target": 0,
+          "probability": 0.9345707666273888
+        },
+        {
+          "record_id": "hungarian:183",
+          "target": 0,
+          "probability": 0.6215369234577145
+        },
+        {
+          "record_id": "hungarian:193",
+          "target": 1,
+          "probability": 0.24591421086010967
+        },
+        {
+          "record_id": "hungarian:227",
+          "target": 1,
+          "probability": 0.7515857452916948
+        },
+        {
+          "record_id": "cleveland:190",
+          "target": 1,
+          "probability": 0.9623718731578919
+        },
+        {
+          "record_id": "cleveland:163",
+          "target": 0,
+          "probability": 0.12116759492924495
+        },
+        {
+          "record_id": "cleveland:84",
+          "target": 1,
+          "probability": 0.8698196730250006
+        },
+        {
+          "record_id": "va:199",
+          "target": 0,
+          "probability": 0.7877326849965665
+        },
+        {
+          "record_id": "switzerland:79",
+          "target": 1,
+          "probability": 0.8676599657160208
+        },
+        {
+          "record_id": "hungarian:267",
+          "target": 1,
+          "probability": 0.9467761554792723
+        },
+        {
+          "record_id": "hungarian:96",
+          "target": 0,
+          "probability": 0.44653005186839057
+        },
+        {
+          "record_id": "va:136",
+          "target": 0,
+          "probability": 0.5124331116408867
+        },
+        {
+          "record_id": "hungarian:241",
+          "target": 1,
+          "probability": 0.8441631064339842
+        },
+        {
+          "record_id": "va:184",
+          "target": 1,
+          "probability": 0.9104406679100162
+        },
+        {
+          "record_id": "hungarian:88",
+          "target": 0,
+          "probability": 0.2643673114793367
+        },
+        {
+          "record_id": "switzerland:80",
+          "target": 1,
+          "probability": 0.9401985113429909
+        },
+        {
+          "record_id": "cleveland:93",
+          "target": 0,
+          "probability": 0.9506902536009129
+        },
+        {
+          "record_id": "hungarian:114",
+          "target": 0,
+          "probability": 0.26376587580297356
+        },
+        {
+          "record_id": "cleveland:285",
+          "target": 1,
+          "probability": 0.7147017160418384
+        },
+        {
+          "record_id": "cleveland:197",
+          "target": 0,
+          "probability": 0.6412434253395543
+        },
+        {
+          "record_id": "switzerland:119",
+          "target": 1,
+          "probability": 0.9779577219738702
+        },
+        {
+          "record_id": "cleveland:171",
+          "target": 1,
+          "probability": 0.9782067768654041
+        },
+        {
+          "record_id": "hungarian:111",
+          "target": 0,
+          "probability": 0.7382816745016895
+        },
+        {
+          "record_id": "cleveland:155",
+          "target": 1,
+          "probability": 0.9627895604917706
+        },
+        {
+          "record_id": "cleveland:237",
+          "target": 1,
+          "probability": 0.9487900371714669
+        },
+        {
+          "record_id": "hungarian:141",
+          "target": 0,
+          "probability": 0.035193138897076655
+        },
+        {
+          "record_id": "cleveland:109",
+          "target": 1,
+          "probability": 0.98959916798032
+        },
+        {
+          "record_id": "va:155",
+          "target": 1,
+          "probability": 0.9132747300858887
+        },
+        {
+          "record_id": "hungarian:78",
+          "target": 0,
+          "probability": 0.4861442942996525
+        },
+        {
+          "record_id": "hungarian:207",
+          "target": 1,
+          "probability": 0.6980380724952423
+        },
+        {
+          "record_id": "hungarian:147",
+          "target": 0,
+          "probability": 0.07001236414642774
+        },
+        {
+          "record_id": "cleveland:102",
+          "target": 0,
+          "probability": 0.05667294548727987
+        },
+        {
+          "record_id": "va:56",
+          "target": 1,
+          "probability": 0.9566709557905684
+        },
+        {
+          "record_id": "cleveland:60",
+          "target": 0,
+          "probability": 0.6990761801379775
+        },
+        {
+          "record_id": "va:96",
+          "target": 1,
+          "probability": 0.9798842203715851
+        },
+        {
+          "record_id": "switzerland:35",
+          "target": 1,
+          "probability": 0.8134786241297632
+        },
+        {
+          "record_id": "va:21",
+          "target": 1,
+          "probability": 0.6236539483868198
+        },
+        {
+          "record_id": "cleveland:283",
+          "target": 1,
+          "probability": 0.9379191634710266
+        }
+      ]
+    },
+    "C_leave_out_cleveland": {
+      "train_records": 615,
+      "test_records": 303,
+      "metrics": {
+        "accuracy": 0.7194719471947195,
+        "precision": 0.6467391304347826,
+        "recall": 0.8561151079136691,
+        "sensitivity": 0.8561151079136691,
+        "specificity": 0.6036585365853658,
+        "f1": 0.7368421052631579,
+        "confusion_matrix": {
+          "tn": 99,
+          "fp": 65,
+          "fn": 20,
+          "tp": 119
+        },
+        "roc_auc": 0.849008597999649
+      },
+      "predictions": [
+        {
+          "record_id": "cleveland:1",
+          "target": 0,
+          "probability": 0.8921039265063916
+        },
+        {
+          "record_id": "cleveland:2",
+          "target": 1,
+          "probability": 0.9959276818677436
+        },
+        {
+          "record_id": "cleveland:3",
+          "target": 1,
+          "probability": 0.9846743130796844
+        },
+        {
+          "record_id": "cleveland:4",
+          "target": 0,
+          "probability": 0.6285091554092762
+        },
+        {
+          "record_id": "cleveland:5",
+          "target": 0,
+          "probability": 0.03767772685985896
+        },
+        {
+          "record_id": "cleveland:6",
+          "target": 0,
+          "probability": 0.253057780465821
+        },
+        {
+          "record_id": "cleveland:7",
+          "target": 1,
+          "probability": 0.9452329548737657
+        },
+        {
+          "record_id": "cleveland:8",
+          "target": 0,
+          "probability": 0.8454281495390721
+        },
+        {
+          "record_id": "cleveland:9",
+          "target": 1,
+          "probability": 0.8064990747954961
+        },
+        {
+          "record_id": "cleveland:10",
+          "target": 1,
+          "probability": 0.931173963009938
+        },
+        {
+          "record_id": "cleveland:11",
+          "target": 0,
+          "probability": 0.7442612137654563
+        },
+        {
+          "record_id": "cleveland:12",
+          "target": 0,
+          "probability": 0.08058466903274523
+        },
+        {
+          "record_id": "cleveland:13",
+          "target": 1,
+          "probability": 0.9185538093784007
+        },
+        {
+          "record_id": "cleveland:14",
+          "target": 0,
+          "probability": 0.06310268340792931
+        },
+        {
+          "record_id": "cleveland:15",
+          "target": 0,
+          "probability": 0.3921784890661373
+        },
+        {
+          "record_id": "cleveland:16",
+          "target": 0,
+          "probability": 0.5776006135287528
+        },
+        {
+          "record_id": "cleveland:17",
+          "target": 1,
+          "probability": 0.09592980388207177
+        },
+        {
+          "record_id": "cleveland:18",
+          "target": 0,
+          "probability": 0.8257402414968027
+        },
+        {
+          "record_id": "cleveland:19",
+          "target": 0,
+          "probability": 0.24341705140858372
+        },
+        {
+          "record_id": "cleveland:20",
+          "target": 0,
+          "probability": 0.20773873190759845
+        },
+        {
+          "record_id": "cleveland:21",
+          "target": 0,
+          "probability": 0.9032120224953836
+        },
+        {
+          "record_id": "cleveland:22",
+          "target": 0,
+          "probability": 0.5478950848919761
+        },
+        {
+          "record_id": "cleveland:23",
+          "target": 1,
+          "probability": 0.29029282664761435
+        },
+        {
+          "record_id": "cleveland:24",
+          "target": 1,
+          "probability": 0.8379577149657104
+        },
+        {
+          "record_id": "cleveland:25",
+          "target": 1,
+          "probability": 0.9737341654023705
+        },
+        {
+          "record_id": "cleveland:26",
+          "target": 0,
+          "probability": 0.2829944277464381
+        },
+        {
+          "record_id": "cleveland:27",
+          "target": 0,
+          "probability": 0.2964504962678168
+        },
+        {
+          "record_id": "cleveland:28",
+          "target": 0,
+          "probability": 0.7633933595900978
+        },
+        {
+          "record_id": "cleveland:29",
+          "target": 0,
+          "probability": 0.7548859600908858
+        },
+        {
+          "record_id": "cleveland:30",
+          "target": 1,
+          "probability": 0.7590760604999164
+        },
+        {
+          "record_id": "cleveland:31",
+          "target": 0,
+          "probability": 0.9156848798308325
+        },
+        {
+          "record_id": "cleveland:32",
+          "target": 1,
+          "probability": 0.9888398094298748
+        },
+        {
+          "record_id": "cleveland:33",
+          "target": 1,
+          "probability": 0.6509125110067565
+        },
+        {
+          "record_id": "cleveland:34",
+          "target": 0,
+          "probability": 0.5757695715778467
+        },
+        {
+          "record_id": "cleveland:35",
+          "target": 0,
+          "probability": 0.6260810456115697
+        },
+        {
+          "record_id": "cleveland:36",
+          "target": 0,
+          "probability": 0.5593991288149859
+        },
+        {
+          "record_id": "cleveland:37",
+          "target": 1,
+          "probability": 0.8096961444076939
+        },
+        {
+          "record_id": "cleveland:38",
+          "target": 1,
+          "probability": 0.9571028755782864
+        },
+        {
+          "record_id": "cleveland:39",
+          "target": 1,
+          "probability": 0.9554801815867143
+        },
+        {
+          "record_id": "cleveland:40",
+          "target": 0,
+          "probability": 0.915941721575698
+        },
+        {
+          "record_id": "cleveland:41",
+          "target": 1,
+          "probability": 0.8575699229680899
+        },
+        {
+          "record_id": "cleveland:42",
+          "target": 0,
+          "probability": 0.5973358789522599
+        },
+        {
+          "record_id": "cleveland:43",
+          "target": 0,
+          "probability": 0.4751577190313627
+        },
+        {
+          "record_id": "cleveland:44",
+          "target": 0,
+          "probability": 0.8138127000340987
+        },
+        {
+          "record_id": "cleveland:45",
+          "target": 1,
+          "probability": 0.45098997673053504
+        },
+        {
+          "record_id": "cleveland:46",
+          "target": 1,
+          "probability": 0.6163882606097844
+        },
+        {
+          "record_id": "cleveland:47",
+          "target": 0,
+          "probability": 0.5735758067825075
+        },
+        {
+          "record_id": "cleveland:48",
+          "target": 1,
+          "probability": 0.6798895527745046
+        },
+        {
+          "record_id": "cleveland:49",
+          "target": 0,
+          "probability": 0.7644973036672967
+        },
+        {
+          "record_id": "cleveland:50",
+          "target": 0,
+          "probability": 0.6042312677378713
+        },
+        {
+          "record_id": "cleveland:51",
+          "target": 0,
+          "probability": 0.07644213890315106
+        },
+        {
+          "record_id": "cleveland:52",
+          "target": 0,
+          "probability": 0.6910231938278354
+        },
+        {
+          "record_id": "cleveland:53",
+          "target": 1,
+          "probability": 0.7708570565848666
+        },
+        {
+          "record_id": "cleveland:54",
+          "target": 0,
+          "probability": 0.06291923754643348
+        },
+        {
+          "record_id": "cleveland:55",
+          "target": 1,
+          "probability": 0.9579128924828448
+        },
+        {
+          "record_id": "cleveland:56",
+          "target": 1,
+          "probability": 0.9505206626170455
+        },
+        {
+          "record_id": "cleveland:57",
+          "target": 1,
+          "probability": 0.4037847142020822
+        },
+        {
+          "record_id": "cleveland:58",
+          "target": 1,
+          "probability": 0.26023038231090767
+        },
+        {
+          "record_id": "cleveland:59",
+          "target": 0,
+          "probability": 0.6125565401043488
+        },
+        {
+          "record_id": "cleveland:60",
+          "target": 0,
+          "probability": 0.9335682325649911
+        },
+        {
+          "record_id": "cleveland:61",
+          "target": 1,
+          "probability": 0.6523314468189625
+        },
+        {
+          "record_id": "cleveland:62",
+          "target": 0,
+          "probability": 0.2899304060143807
+        },
+        {
+          "record_id": "cleveland:63",
+          "target": 1,
+          "probability": 0.9863040976429286
+        },
+        {
+          "record_id": "cleveland:64",
+          "target": 0,
+          "probability": 0.3860220226053022
+        },
+        {
+          "record_id": "cleveland:65",
+          "target": 1,
+          "probability": 0.8481100389213535
+        },
+        {
+          "record_id": "cleveland:66",
+          "target": 1,
+          "probability": 0.9805075827677163
+        },
+        {
+          "record_id": "cleveland:67",
+          "target": 1,
+          "probability": 0.6652612820546064
+        },
+        {
+          "record_id": "cleveland:68",
+          "target": 0,
+          "probability": 0.29400270390994193
+        },
+        {
+          "record_id": "cleveland:69",
+          "target": 1,
+          "probability": 0.9372838209282707
+        },
+        {
+          "record_id": "cleveland:70",
+          "target": 1,
+          "probability": 0.7553441923022864
+        },
+        {
+          "record_id": "cleveland:71",
+          "target": 0,
+          "probability": 0.40832572694035396
+        },
+        {
+          "record_id": "cleveland:72",
+          "target": 1,
+          "probability": 0.9485826094465551
+        },
+        {
+          "record_id": "cleveland:73",
+          "target": 1,
+          "probability": 0.9891575217260363
+        },
+        {
+          "record_id": "cleveland:74",
+          "target": 1,
+          "probability": 0.9543640754815583
+        },
+        {
+          "record_id": "cleveland:75",
+          "target": 1,
+          "probability": 0.6555350790179699
+        },
+        {
+          "record_id": "cleveland:76",
+          "target": 0,
+          "probability": 0.35240612063511767
+        },
+        {
+          "record_id": "cleveland:77",
+          "target": 1,
+          "probability": 0.9588421748367705
+        },
+        {
+          "record_id": "cleveland:78",
+          "target": 0,
+          "probability": 0.48789941482026655
+        },
+        {
+          "record_id": "cleveland:79",
+          "target": 0,
+          "probability": 0.07640795794174866
+        },
+        {
+          "record_id": "cleveland:80",
+          "target": 1,
+          "probability": 0.8494724865392799
+        },
+        {
+          "record_id": "cleveland:81",
+          "target": 0,
+          "probability": 0.9286151214348057
+        },
+        {
+          "record_id": "cleveland:82",
+          "target": 0,
+          "probability": 0.3684061482982499
+        },
+        {
+          "record_id": "cleveland:83",
+          "target": 0,
+          "probability": 0.22972804834799618
+        },
+        {
+          "record_id": "cleveland:84",
+          "target": 1,
+          "probability": 0.8057619475331516
+        },
+        {
+          "record_id": "cleveland:85",
+          "target": 0,
+          "probability": 0.23873324515096075
+        },
+        {
+          "record_id": "cleveland:86",
+          "target": 0,
+          "probability": 0.21417458290134317
+        },
+        {
+          "record_id": "cleveland:87",
+          "target": 0,
+          "probability": 0.29989360583889185
+        },
+        {
+          "record_id": "cleveland:88",
+          "target": 0,
+          "probability": 0.08423132673311327
+        },
+        {
+          "record_id": "cleveland:89",
+          "target": 0,
+          "probability": 0.30439279044585565
+        },
+        {
+          "record_id": "cleveland:90",
+          "target": 0,
+          "probability": 0.1754672160251941
+        },
+        {
+          "record_id": "cleveland:91",
+          "target": 0,
+          "probability": 0.7893367549336181
+        },
+        {
+          "record_id": "cleveland:92",
+          "target": 1,
+          "probability": 0.9765788197966364
+        },
+        {
+          "record_id": "cleveland:93",
+          "target": 0,
+          "probability": 0.9234342350498997
+        },
+        {
+          "record_id": "cleveland:94",
+          "target": 0,
+          "probability": 0.11200248874497021
+        },
+        {
+          "record_id": "cleveland:95",
+          "target": 0,
+          "probability": 0.17197579417696332
+        },
+        {
+          "record_id": "cleveland:96",
+          "target": 1,
+          "probability": 0.8751434594903584
+        },
+        {
+          "record_id": "cleveland:97",
+          "target": 1,
+          "probability": 0.9091885943835668
+        },
+        {
+          "record_id": "cleveland:98",
+          "target": 1,
+          "probability": 0.7843620715627787
+        },
+        {
+          "record_id": "cleveland:99",
+          "target": 0,
+          "probability": 0.3881778557839506
+        },
+        {
+          "record_id": "cleveland:100",
+          "target": 0,
+          "probability": 0.49045521057566943
+        },
+        {
+          "record_id": "cleveland:101",
+          "target": 0,
+          "probability": 0.5055202892543639
+        },
+        {
+          "record_id": "cleveland:102",
+          "target": 0,
+          "probability": 0.23936249492222986
+        },
+        {
+          "record_id": "cleveland:103",
+          "target": 0,
+          "probability": 0.6079616513118575
+        },
+        {
+          "record_id": "cleveland:104",
+          "target": 0,
+          "probability": 0.7074444443826229
+        },
+        {
+          "record_id": "cleveland:105",
+          "target": 1,
+          "probability": 0.8825542470300697
+        },
+        {
+          "record_id": "cleveland:106",
+          "target": 0,
+          "probability": 0.1311121824660399
+        },
+        {
+          "record_id": "cleveland:107",
+          "target": 1,
+          "probability": 0.8676241029350159
+        },
+        {
+          "record_id": "cleveland:108",
+          "target": 1,
+          "probability": 0.36685162417851735
+        },
+        {
+          "record_id": "cleveland:109",
+          "target": 1,
+          "probability": 0.9844267133638812
+        },
+        {
+          "record_id": "cleveland:110",
+          "target": 1,
+          "probability": 0.5175234236694616
+        },
+        {
+          "record_id": "cleveland:111",
+          "target": 1,
+          "probability": 0.5787251224533565
+        },
+        {
+          "record_id": "cleveland:112",
+          "target": 1,
+          "probability": 0.9769512764400327
+        },
+        {
+          "record_id": "cleveland:113",
+          "target": 0,
+          "probability": 0.3271993657683783
+        },
+        {
+          "record_id": "cleveland:114",
+          "target": 1,
+          "probability": 0.8337439511735616
+        },
+        {
+          "record_id": "cleveland:115",
+          "target": 1,
+          "probability": 0.49971428259607037
+        },
+        {
+          "record_id": "cleveland:116",
+          "target": 0,
+          "probability": 0.1199847509333814
+        },
+        {
+          "record_id": "cleveland:117",
+          "target": 0,
+          "probability": 0.5213673830880942
+        },
+        {
+          "record_id": "cleveland:118",
+          "target": 0,
+          "probability": 0.31940394357687857
+        },
+        {
+          "record_id": "cleveland:119",
+          "target": 1,
+          "probability": 0.9965313354073009
+        },
+        {
+          "record_id": "cleveland:120",
+          "target": 1,
+          "probability": 0.9154021177754815
+        },
+        {
+          "record_id": "cleveland:121",
+          "target": 1,
+          "probability": 0.9482642306461658
+        },
+        {
+          "record_id": "cleveland:122",
+          "target": 1,
+          "probability": 0.9700328747601403
+        },
+        {
+          "record_id": "cleveland:123",
+          "target": 0,
+          "probability": 0.8077574532625351
+        },
+        {
+          "record_id": "cleveland:124",
+          "target": 1,
+          "probability": 0.985057347994689
+        },
+        {
+          "record_id": "cleveland:125",
+          "target": 1,
+          "probability": 0.91619237830794
+        },
+        {
+          "record_id": "cleveland:126",
+          "target": 0,
+          "probability": 0.025970579291210633
+        },
+        {
+          "record_id": "cleveland:127",
+          "target": 1,
+          "probability": 0.9775679413064461
+        },
+        {
+          "record_id": "cleveland:128",
+          "target": 1,
+          "probability": 0.9726593393489873
+        },
+        {
+          "record_id": "cleveland:129",
+          "target": 0,
+          "probability": 0.12427096380527013
+        },
+        {
+          "record_id": "cleveland:130",
+          "target": 0,
+          "probability": 0.5016790486388656
+        },
+        {
+          "record_id": "cleveland:131",
+          "target": 0,
+          "probability": 0.21702733152277282
+        },
+        {
+          "record_id": "cleveland:132",
+          "target": 0,
+          "probability": 0.7154882037564565
+        },
+        {
+          "record_id": "cleveland:133",
+          "target": 0,
+          "probability": 0.02900800618462299
+        },
+        {
+          "record_id": "cleveland:134",
+          "target": 0,
+          "probability": 0.7663416338546309
+        },
+        {
+          "record_id": "cleveland:135",
+          "target": 0,
+          "probability": 0.11754990969438951
+        },
+        {
+          "record_id": "cleveland:136",
+          "target": 0,
+          "probability": 0.06648153878641047
+        },
+        {
+          "record_id": "cleveland:137",
+          "target": 1,
+          "probability": 0.9520405403360597
+        },
+        {
+          "record_id": "cleveland:138",
+          "target": 1,
+          "probability": 0.3876975443425776
+        },
+        {
+          "record_id": "cleveland:139",
+          "target": 1,
+          "probability": 0.7623664661184614
+        },
+        {
+          "record_id": "cleveland:140",
+          "target": 0,
+          "probability": 0.721510098170048
+        },
+        {
+          "record_id": "cleveland:141",
+          "target": 0,
+          "probability": 0.4198234133405493
+        },
+        {
+          "record_id": "cleveland:142",
+          "target": 1,
+          "probability": 0.2995115568400376
+        },
+        {
+          "record_id": "cleveland:143",
+          "target": 0,
+          "probability": 0.248283396956469
+        },
+        {
+          "record_id": "cleveland:144",
+          "target": 1,
+          "probability": 0.8469810574448132
+        },
+        {
+          "record_id": "cleveland:145",
+          "target": 0,
+          "probability": 0.49155203537550085
+        },
+        {
+          "record_id": "cleveland:146",
+          "target": 1,
+          "probability": 0.4511609997185608
+        },
+        {
+          "record_id": "cleveland:147",
+          "target": 1,
+          "probability": 0.9705829733635722
+        },
+        {
+          "record_id": "cleveland:148",
+          "target": 0,
+          "probability": 0.33080293629969243
+        },
+        {
+          "record_id": "cleveland:149",
+          "target": 0,
+          "probability": 0.10480355955969509
+        },
+        {
+          "record_id": "cleveland:150",
+          "target": 0,
+          "probability": 0.5333930294475023
+        },
+        {
+          "record_id": "cleveland:151",
+          "target": 0,
+          "probability": 0.6372615086953144
+        },
+        {
+          "record_id": "cleveland:152",
+          "target": 0,
+          "probability": 0.3677855734941265
+        },
+        {
+          "record_id": "cleveland:153",
+          "target": 0,
+          "probability": 0.4127113533279829
+        },
+        {
+          "record_id": "cleveland:154",
+          "target": 1,
+          "probability": 0.8640769088830303
+        },
+        {
+          "record_id": "cleveland:155",
+          "target": 1,
+          "probability": 0.987413578279831
+        },
+        {
+          "record_id": "cleveland:156",
+          "target": 1,
+          "probability": 0.9949921279337127
+        },
+        {
+          "record_id": "cleveland:157",
+          "target": 1,
+          "probability": 0.8695898448927061
+        },
+        {
+          "record_id": "cleveland:158",
+          "target": 1,
+          "probability": 0.8173318543284177
+        },
+        {
+          "record_id": "cleveland:159",
+          "target": 1,
+          "probability": 0.8652339405126518
+        },
+        {
+          "record_id": "cleveland:160",
+          "target": 0,
+          "probability": 0.7624730096857758
+        },
+        {
+          "record_id": "cleveland:161",
+          "target": 0,
+          "probability": 0.1363256217312287
+        },
+        {
+          "record_id": "cleveland:162",
+          "target": 1,
+          "probability": 0.9938948326512654
+        },
+        {
+          "record_id": "cleveland:163",
+          "target": 0,
+          "probability": 0.3241042806534324
+        },
+        {
+          "record_id": "cleveland:164",
+          "target": 0,
+          "probability": 0.5650619037501406
+        },
+        {
+          "record_id": "cleveland:165",
+          "target": 0,
+          "probability": 0.8710951207060109
+        },
+        {
+          "record_id": "cleveland:166",
+          "target": 0,
+          "probability": 0.7498885178640269
+        },
+        {
+          "record_id": "cleveland:167",
+          "target": 0,
+          "probability": 0.5037794650818016
+        },
+        {
+          "record_id": "cleveland:168",
+          "target": 0,
+          "probability": 0.40370552563479567
+        },
+        {
+          "record_id": "cleveland:169",
+          "target": 1,
+          "probability": 0.5253920966931656
+        },
+        {
+          "record_id": "cleveland:170",
+          "target": 0,
+          "probability": 0.03834569052107986
+        },
+        {
+          "record_id": "cleveland:171",
+          "target": 1,
+          "probability": 0.9595419896721191
+        },
+        {
+          "record_id": "cleveland:172",
+          "target": 0,
+          "probability": 0.7319352329112723
+        },
+        {
+          "record_id": "cleveland:173",
+          "target": 1,
+          "probability": 0.690557635577825
+        },
+        {
+          "record_id": "cleveland:174",
+          "target": 0,
+          "probability": 0.626532756899058
+        },
+        {
+          "record_id": "cleveland:175",
+          "target": 1,
+          "probability": 0.968401758771312
+        },
+        {
+          "record_id": "cleveland:176",
+          "target": 1,
+          "probability": 0.9607817708491294
+        },
+        {
+          "record_id": "cleveland:177",
+          "target": 0,
+          "probability": 0.9687477628149596
+        },
+        {
+          "record_id": "cleveland:178",
+          "target": 1,
+          "probability": 0.9742116240903064
+        },
+        {
+          "record_id": "cleveland:179",
+          "target": 0,
+          "probability": 0.8073518046677387
+        },
+        {
+          "record_id": "cleveland:180",
+          "target": 0,
+          "probability": 0.9126155178909027
+        },
+        {
+          "record_id": "cleveland:181",
+          "target": 1,
+          "probability": 0.3746496817965198
+        },
+        {
+          "record_id": "cleveland:182",
+          "target": 1,
+          "probability": 0.9260312425930919
+        },
+        {
+          "record_id": "cleveland:183",
+          "target": 0,
+          "probability": 0.7668277684376195
+        },
+        {
+          "record_id": "cleveland:184",
+          "target": 0,
+          "probability": 0.7730386653198975
+        },
+        {
+          "record_id": "cleveland:185",
+          "target": 1,
+          "probability": 0.40455139396873935
+        },
+        {
+          "record_id": "cleveland:186",
+          "target": 0,
+          "probability": 0.25150214441609536
+        },
+        {
+          "record_id": "cleveland:187",
+          "target": 0,
+          "probability": 0.31111729347063366
+        },
+        {
+          "record_id": "cleveland:188",
+          "target": 1,
+          "probability": 0.9311349622511679
+        },
+        {
+          "record_id": "cleveland:189",
+          "target": 1,
+          "probability": 0.07503004317857985
+        },
+        {
+          "record_id": "cleveland:190",
+          "target": 1,
+          "probability": 0.9164834061109567
+        },
+        {
+          "record_id": "cleveland:191",
+          "target": 0,
+          "probability": 0.38769392168135725
+        },
+        {
+          "record_id": "cleveland:192",
+          "target": 1,
+          "probability": 0.9970830984870459
+        },
+        {
+          "record_id": "cleveland:193",
+          "target": 1,
+          "probability": 0.7967245890589206
+        },
+        {
+          "record_id": "cleveland:194",
+          "target": 1,
+          "probability": 0.9905392485053006
+        },
+        {
+          "record_id": "cleveland:195",
+          "target": 0,
+          "probability": 0.4111113062413193
+        },
+        {
+          "record_id": "cleveland:196",
+          "target": 1,
+          "probability": 0.9898770132324837
+        },
+        {
+          "record_id": "cleveland:197",
+          "target": 0,
+          "probability": 0.8861827337550338
+        },
+        {
+          "record_id": "cleveland:198",
+          "target": 0,
+          "probability": 0.4624577617559778
+        },
+        {
+          "record_id": "cleveland:199",
+          "target": 0,
+          "probability": 0.09897901390500416
+        },
+        {
+          "record_id": "cleveland:200",
+          "target": 1,
+          "probability": 0.6190506106350343
+        },
+        {
+          "record_id": "cleveland:201",
+          "target": 0,
+          "probability": 0.3252765943489226
+        },
+        {
+          "record_id": "cleveland:202",
+          "target": 0,
+          "probability": 0.7986305565571792
+        },
+        {
+          "record_id": "cleveland:203",
+          "target": 0,
+          "probability": 0.5343147909332101
+        },
+        {
+          "record_id": "cleveland:204",
+          "target": 0,
+          "probability": 0.23143529434063306
+        },
+        {
+          "record_id": "cleveland:205",
+          "target": 0,
+          "probability": 0.4175850888833822
+        },
+        {
+          "record_id": "cleveland:206",
+          "target": 1,
+          "probability": 0.9405096720922721
+        },
+        {
+          "record_id": "cleveland:207",
+          "target": 1,
+          "probability": 0.9829367996751656
+        },
+        {
+          "record_id": "cleveland:208",
+          "target": 1,
+          "probability": 0.6996497302378588
+        },
+        {
+          "record_id": "cleveland:209",
+          "target": 0,
+          "probability": 0.22324214581173668
+        },
+        {
+          "record_id": "cleveland:210",
+          "target": 1,
+          "probability": 0.8338123322792186
+        },
+        {
+          "record_id": "cleveland:211",
+          "target": 0,
+          "probability": 0.10298899093267909
+        },
+        {
+          "record_id": "cleveland:212",
+          "target": 1,
+          "probability": 0.8105059276075396
+        },
+        {
+          "record_id": "cleveland:213",
+          "target": 0,
+          "probability": 0.36230642560932225
+        },
+        {
+          "record_id": "cleveland:214",
+          "target": 1,
+          "probability": 0.9386863070137484
+        },
+        {
+          "record_id": "cleveland:215",
+          "target": 1,
+          "probability": 0.8543188194244381
+        },
+        {
+          "record_id": "cleveland:216",
+          "target": 0,
+          "probability": 0.43545626667855303
+        },
+        {
+          "record_id": "cleveland:217",
+          "target": 0,
+          "probability": 0.04337083531363659
+        },
+        {
+          "record_id": "cleveland:218",
+          "target": 0,
+          "probability": 0.4542786096774036
+        },
+        {
+          "record_id": "cleveland:219",
+          "target": 0,
+          "probability": 0.959181200127745
+        },
+        {
+          "record_id": "cleveland:220",
+          "target": 0,
+          "probability": 0.6351865783962988
+        },
+        {
+          "record_id": "cleveland:221",
+          "target": 0,
+          "probability": 0.2216745537225816
+        },
+        {
+          "record_id": "cleveland:222",
+          "target": 0,
+          "probability": 0.15387111888414848
+        },
+        {
+          "record_id": "cleveland:223",
+          "target": 0,
+          "probability": 0.1087555981171478
+        },
+        {
+          "record_id": "cleveland:224",
+          "target": 1,
+          "probability": 0.9869228374888899
+        },
+        {
+          "record_id": "cleveland:225",
+          "target": 1,
+          "probability": 0.9728688126576918
+        },
+        {
+          "record_id": "cleveland:226",
+          "target": 0,
+          "probability": 0.02995262051129148
+        },
+        {
+          "record_id": "cleveland:227",
+          "target": 0,
+          "probability": 0.7105035788024727
+        },
+        {
+          "record_id": "cleveland:228",
+          "target": 0,
+          "probability": 0.4768543859465744
+        },
+        {
+          "record_id": "cleveland:229",
+          "target": 1,
+          "probability": 0.9302632089074884
+        },
+        {
+          "record_id": "cleveland:230",
+          "target": 1,
+          "probability": 0.9583786852449324
+        },
+        {
+          "record_id": "cleveland:231",
+          "target": 0,
+          "probability": 0.0844337133867128
+        },
+        {
+          "record_id": "cleveland:232",
+          "target": 1,
+          "probability": 0.9407312466000394
+        },
+        {
+          "record_id": "cleveland:233",
+          "target": 1,
+          "probability": 0.8809100432986288
+        },
+        {
+          "record_id": "cleveland:234",
+          "target": 0,
+          "probability": 0.536822909585412
+        },
+        {
+          "record_id": "cleveland:235",
+          "target": 0,
+          "probability": 0.2985185727575822
+        },
+        {
+          "record_id": "cleveland:236",
+          "target": 1,
+          "probability": 0.9941154712697372
+        },
+        {
+          "record_id": "cleveland:237",
+          "target": 1,
+          "probability": 0.9447824841713561
+        },
+        {
+          "record_id": "cleveland:238",
+          "target": 1,
+          "probability": 0.4829079015215433
+        },
+        {
+          "record_id": "cleveland:239",
+          "target": 0,
+          "probability": 0.04755970365216937
+        },
+        {
+          "record_id": "cleveland:240",
+          "target": 0,
+          "probability": 0.15706095011989699
+        },
+        {
+          "record_id": "cleveland:241",
+          "target": 0,
+          "probability": 0.1414979209890998
+        },
+        {
+          "record_id": "cleveland:242",
+          "target": 0,
+          "probability": 0.05030314693460731
+        },
+        {
+          "record_id": "cleveland:243",
+          "target": 0,
+          "probability": 0.41672047326928724
+        },
+        {
+          "record_id": "cleveland:244",
+          "target": 1,
+          "probability": 0.9710804906561087
+        },
+        {
+          "record_id": "cleveland:245",
+          "target": 0,
+          "probability": 0.5322913180753007
+        },
+        {
+          "record_id": "cleveland:246",
+          "target": 1,
+          "probability": 0.9390554430807159
+        },
+        {
+          "record_id": "cleveland:247",
+          "target": 1,
+          "probability": 0.7866762498372956
+        },
+        {
+          "record_id": "cleveland:248",
+          "target": 1,
+          "probability": 0.9505055712261071
+        },
+        {
+          "record_id": "cleveland:249",
+          "target": 1,
+          "probability": 0.8780943199497817
+        },
+        {
+          "record_id": "cleveland:250",
+          "target": 0,
+          "probability": 0.31739300325438147
+        },
+        {
+          "record_id": "cleveland:251",
+          "target": 0,
+          "probability": 0.9553091558815908
+        },
+        {
+          "record_id": "cleveland:252",
+          "target": 1,
+          "probability": 0.9042614381694911
+        },
+        {
+          "record_id": "cleveland:253",
+          "target": 0,
+          "probability": 0.9476260974201779
+        },
+        {
+          "record_id": "cleveland:254",
+          "target": 0,
+          "probability": 0.20015821480627807
+        },
+        {
+          "record_id": "cleveland:255",
+          "target": 0,
+          "probability": 0.7353996135277882
+        },
+        {
+          "record_id": "cleveland:256",
+          "target": 0,
+          "probability": 0.09613215400394956
+        },
+        {
+          "record_id": "cleveland:257",
+          "target": 0,
+          "probability": 0.907890308836482
+        },
+        {
+          "record_id": "cleveland:258",
+          "target": 0,
+          "probability": 0.5111526391109044
+        },
+        {
+          "record_id": "cleveland:259",
+          "target": 0,
+          "probability": 0.22828049453947064
+        },
+        {
+          "record_id": "cleveland:260",
+          "target": 1,
+          "probability": 0.15142268746686877
+        },
+        {
+          "record_id": "cleveland:261",
+          "target": 0,
+          "probability": 0.2992848351982535
+        },
+        {
+          "record_id": "cleveland:262",
+          "target": 1,
+          "probability": 0.4205312804805541
+        },
+        {
+          "record_id": "cleveland:263",
+          "target": 0,
+          "probability": 0.4364831576537371
+        },
+        {
+          "record_id": "cleveland:264",
+          "target": 0,
+          "probability": 0.35228014130374813
+        },
+        {
+          "record_id": "cleveland:265",
+          "target": 1,
+          "probability": 0.9855047352475151
+        },
+        {
+          "record_id": "cleveland:266",
+          "target": 1,
+          "probability": 0.9476917902037046
+        },
+        {
+          "record_id": "cleveland:267",
+          "target": 1,
+          "probability": 0.8847933607855821
+        },
+        {
+          "record_id": "cleveland:268",
+          "target": 1,
+          "probability": 0.9411466745541158
+        },
+        {
+          "record_id": "cleveland:269",
+          "target": 1,
+          "probability": 0.30666094357061346
+        },
+        {
+          "record_id": "cleveland:270",
+          "target": 0,
+          "probability": 0.32746991553566257
+        },
+        {
+          "record_id": "cleveland:271",
+          "target": 1,
+          "probability": 0.9393760141508787
+        },
+        {
+          "record_id": "cleveland:272",
+          "target": 0,
+          "probability": 0.9030004969248877
+        },
+        {
+          "record_id": "cleveland:273",
+          "target": 1,
+          "probability": 0.9761421597393863
+        },
+        {
+          "record_id": "cleveland:274",
+          "target": 0,
+          "probability": 0.7613051373700725
+        },
+        {
+          "record_id": "cleveland:275",
+          "target": 1,
+          "probability": 0.9231503854161816
+        },
+        {
+          "record_id": "cleveland:276",
+          "target": 0,
+          "probability": 0.3477562655841431
+        },
+        {
+          "record_id": "cleveland:277",
+          "target": 0,
+          "probability": 0.3432865220965896
+        },
+        {
+          "record_id": "cleveland:278",
+          "target": 0,
+          "probability": 0.09949113545872983
+        },
+        {
+          "record_id": "cleveland:279",
+          "target": 1,
+          "probability": 0.22989406901018655
+        },
+        {
+          "record_id": "cleveland:280",
+          "target": 0,
+          "probability": 0.539025560139764
+        },
+        {
+          "record_id": "cleveland:281",
+          "target": 1,
+          "probability": 0.9816080205483105
+        },
+        {
+          "record_id": "cleveland:282",
+          "target": 0,
+          "probability": 0.3693070316789883
+        },
+        {
+          "record_id": "cleveland:283",
+          "target": 1,
+          "probability": 0.8403676329923797
+        },
+        {
+          "record_id": "cleveland:284",
+          "target": 0,
+          "probability": 0.07769042876202424
+        },
+        {
+          "record_id": "cleveland:285",
+          "target": 1,
+          "probability": 0.7272266144237497
+        },
+        {
+          "record_id": "cleveland:286",
+          "target": 1,
+          "probability": 0.9977703986207214
+        },
+        {
+          "record_id": "cleveland:287",
+          "target": 1,
+          "probability": 0.9809387507239622
+        },
+        {
+          "record_id": "cleveland:288",
+          "target": 0,
+          "probability": 0.16072692583300133
+        },
+        {
+          "record_id": "cleveland:289",
+          "target": 0,
+          "probability": 0.05596166864251746
+        },
+        {
+          "record_id": "cleveland:290",
+          "target": 0,
+          "probability": 0.1738433578480343
+        },
+        {
+          "record_id": "cleveland:291",
+          "target": 1,
+          "probability": 0.2880469739214899
+        },
+        {
+          "record_id": "cleveland:292",
+          "target": 0,
+          "probability": 0.1554133905906617
+        },
+        {
+          "record_id": "cleveland:293",
+          "target": 1,
+          "probability": 0.9468198377045711
+        },
+        {
+          "record_id": "cleveland:294",
+          "target": 1,
+          "probability": 0.9892847734245193
+        },
+        {
+          "record_id": "cleveland:295",
+          "target": 1,
+          "probability": 0.7483945602043245
+        },
+        {
+          "record_id": "cleveland:296",
+          "target": 0,
+          "probability": 0.08121652346659156
+        },
+        {
+          "record_id": "cleveland:297",
+          "target": 1,
+          "probability": 0.9749523763881381
+        },
+        {
+          "record_id": "cleveland:298",
+          "target": 1,
+          "probability": 0.5702414439467569
+        },
+        {
+          "record_id": "cleveland:299",
+          "target": 1,
+          "probability": 0.5160733556882591
+        },
+        {
+          "record_id": "cleveland:300",
+          "target": 1,
+          "probability": 0.9884875041541196
+        },
+        {
+          "record_id": "cleveland:301",
+          "target": 1,
+          "probability": 0.9250820228839068
+        },
+        {
+          "record_id": "cleveland:302",
+          "target": 1,
+          "probability": 0.06759474362992228
+        },
+        {
+          "record_id": "cleveland:303",
+          "target": 0,
+          "probability": 0.31535611867138075
+        }
+      ]
+    },
+    "C_leave_out_hungarian": {
+      "train_records": 625,
+      "test_records": 293,
+      "metrics": {
+        "accuracy": 0.7952218430034129,
+        "precision": 0.6642857142857143,
+        "recall": 0.8773584905660378,
+        "sensitivity": 0.8773584905660378,
+        "specificity": 0.7486631016042781,
+        "f1": 0.7560975609756098,
+        "confusion_matrix": {
+          "tn": 140,
+          "fp": 47,
+          "fn": 13,
+          "tp": 93
+        },
+        "roc_auc": 0.8931490263343759
+      },
+      "predictions": [
+        {
+          "record_id": "hungarian:1",
+          "target": 0,
+          "probability": 0.05044613738068143
+        },
+        {
+          "record_id": "hungarian:2",
+          "target": 0,
+          "probability": 0.1910388218235448
+        },
+        {
+          "record_id": "hungarian:3",
+          "target": 0,
+          "probability": 0.17764932491266885
+        },
+        {
+          "record_id": "hungarian:4",
+          "target": 0,
+          "probability": 0.1408632968417262
+        },
+        {
+          "record_id": "hungarian:5",
+          "target": 0,
+          "probability": 0.06654234682293758
+        },
+        {
+          "record_id": "hungarian:6",
+          "target": 0,
+          "probability": 0.03482298753831323
+        },
+        {
+          "record_id": "hungarian:7",
+          "target": 0,
+          "probability": 0.11062673866048678
+        },
+        {
+          "record_id": "hungarian:8",
+          "target": 0,
+          "probability": 0.22935103572171892
+        },
+        {
+          "record_id": "hungarian:9",
+          "target": 0,
+          "probability": 0.2028587175162451
+        },
+        {
+          "record_id": "hungarian:10",
+          "target": 0,
+          "probability": 0.021071660622515875
+        },
+        {
+          "record_id": "hungarian:11",
+          "target": 0,
+          "probability": 0.23303013918706275
+        },
+        {
+          "record_id": "hungarian:12",
+          "target": 0,
+          "probability": 0.187480984578243
+        },
+        {
+          "record_id": "hungarian:13",
+          "target": 0,
+          "probability": 0.04113246302853671
+        },
+        {
+          "record_id": "hungarian:14",
+          "target": 0,
+          "probability": 0.2418163618915316
+        },
+        {
+          "record_id": "hungarian:15",
+          "target": 0,
+          "probability": 0.1310175666403085
+        },
+        {
+          "record_id": "hungarian:16",
+          "target": 0,
+          "probability": 0.22864840137818088
+        },
+        {
+          "record_id": "hungarian:17",
+          "target": 0,
+          "probability": 0.09970997513149009
+        },
+        {
+          "record_id": "hungarian:18",
+          "target": 0,
+          "probability": 0.30284385950288634
+        },
+        {
+          "record_id": "hungarian:19",
+          "target": 0,
+          "probability": 0.16906493603785366
+        },
+        {
+          "record_id": "hungarian:20",
+          "target": 0,
+          "probability": 0.17064128383996055
+        },
+        {
+          "record_id": "hungarian:21",
+          "target": 0,
+          "probability": 0.10948419240163756
+        },
+        {
+          "record_id": "hungarian:22",
+          "target": 0,
+          "probability": 0.09346656272805406
+        },
+        {
+          "record_id": "hungarian:23",
+          "target": 0,
+          "probability": 0.17169687105289647
+        },
+        {
+          "record_id": "hungarian:24",
+          "target": 0,
+          "probability": 0.6287913734338474
+        },
+        {
+          "record_id": "hungarian:25",
+          "target": 0,
+          "probability": 0.25434807827011774
+        },
+        {
+          "record_id": "hungarian:26",
+          "target": 0,
+          "probability": 0.5268746765749301
+        },
+        {
+          "record_id": "hungarian:27",
+          "target": 0,
+          "probability": 0.7071396934648044
+        },
+        {
+          "record_id": "hungarian:28",
+          "target": 0,
+          "probability": 0.12082377307861461
+        },
+        {
+          "record_id": "hungarian:29",
+          "target": 0,
+          "probability": 0.33064456112598034
+        },
+        {
+          "record_id": "hungarian:30",
+          "target": 0,
+          "probability": 0.4967381711530952
+        },
+        {
+          "record_id": "hungarian:31",
+          "target": 0,
+          "probability": 0.045347157664401755
+        },
+        {
+          "record_id": "hungarian:32",
+          "target": 0,
+          "probability": 0.3142946155952017
+        },
+        {
+          "record_id": "hungarian:33",
+          "target": 0,
+          "probability": 0.34178511646947035
+        },
+        {
+          "record_id": "hungarian:34",
+          "target": 0,
+          "probability": 0.22556235734074248
+        },
+        {
+          "record_id": "hungarian:35",
+          "target": 0,
+          "probability": 0.3881707173659083
+        },
+        {
+          "record_id": "hungarian:36",
+          "target": 0,
+          "probability": 0.5732898660026026
+        },
+        {
+          "record_id": "hungarian:37",
+          "target": 0,
+          "probability": 0.3157584113846246
+        },
+        {
+          "record_id": "hungarian:38",
+          "target": 0,
+          "probability": 0.20909519278556318
+        },
+        {
+          "record_id": "hungarian:39",
+          "target": 0,
+          "probability": 0.7456623420246675
+        },
+        {
+          "record_id": "hungarian:40",
+          "target": 0,
+          "probability": 0.7749631016003361
+        },
+        {
+          "record_id": "hungarian:41",
+          "target": 0,
+          "probability": 0.294121524006802
+        },
+        {
+          "record_id": "hungarian:42",
+          "target": 0,
+          "probability": 0.23362450501159804
+        },
+        {
+          "record_id": "hungarian:43",
+          "target": 0,
+          "probability": 0.33602682356279695
+        },
+        {
+          "record_id": "hungarian:44",
+          "target": 0,
+          "probability": 0.28167768864402104
+        },
+        {
+          "record_id": "hungarian:45",
+          "target": 0,
+          "probability": 0.1777130431634727
+        },
+        {
+          "record_id": "hungarian:46",
+          "target": 0,
+          "probability": 0.10613640655521914
+        },
+        {
+          "record_id": "hungarian:47",
+          "target": 0,
+          "probability": 0.030163315191744575
+        },
+        {
+          "record_id": "hungarian:48",
+          "target": 0,
+          "probability": 0.07727802596693625
+        },
+        {
+          "record_id": "hungarian:49",
+          "target": 0,
+          "probability": 0.31848697466323234
+        },
+        {
+          "record_id": "hungarian:50",
+          "target": 0,
+          "probability": 0.2225778008101489
+        },
+        {
+          "record_id": "hungarian:51",
+          "target": 0,
+          "probability": 0.30827428177753774
+        },
+        {
+          "record_id": "hungarian:52",
+          "target": 0,
+          "probability": 0.6854399467978691
+        },
+        {
+          "record_id": "hungarian:53",
+          "target": 0,
+          "probability": 0.12743586736076362
+        },
+        {
+          "record_id": "hungarian:54",
+          "target": 0,
+          "probability": 0.20589835592728814
+        },
+        {
+          "record_id": "hungarian:55",
+          "target": 0,
+          "probability": 0.19094704967503257
+        },
+        {
+          "record_id": "hungarian:56",
+          "target": 0,
+          "probability": 0.3889243396714509
+        },
+        {
+          "record_id": "hungarian:57",
+          "target": 0,
+          "probability": 0.528645429335551
+        },
+        {
+          "record_id": "hungarian:58",
+          "target": 0,
+          "probability": 0.27483928261718077
+        },
+        {
+          "record_id": "hungarian:59",
+          "target": 0,
+          "probability": 0.7281161615302902
+        },
+        {
+          "record_id": "hungarian:60",
+          "target": 0,
+          "probability": 0.0929496156604898
+        },
+        {
+          "record_id": "hungarian:61",
+          "target": 0,
+          "probability": 0.04387068715685178
+        },
+        {
+          "record_id": "hungarian:62",
+          "target": 0,
+          "probability": 0.051443230885895565
+        },
+        {
+          "record_id": "hungarian:63",
+          "target": 0,
+          "probability": 0.05986380143121714
+        },
+        {
+          "record_id": "hungarian:64",
+          "target": 0,
+          "probability": 0.14799051882080425
+        },
+        {
+          "record_id": "hungarian:65",
+          "target": 0,
+          "probability": 0.06233983573472842
+        },
+        {
+          "record_id": "hungarian:66",
+          "target": 0,
+          "probability": 0.06851243923226355
+        },
+        {
+          "record_id": "hungarian:67",
+          "target": 0,
+          "probability": 0.2957316448860439
+        },
+        {
+          "record_id": "hungarian:68",
+          "target": 0,
+          "probability": 0.5276334907280552
+        },
+        {
+          "record_id": "hungarian:69",
+          "target": 0,
+          "probability": 0.2873577948957263
+        },
+        {
+          "record_id": "hungarian:70",
+          "target": 0,
+          "probability": 0.3015287118451942
+        },
+        {
+          "record_id": "hungarian:71",
+          "target": 0,
+          "probability": 0.7969817663210286
+        },
+        {
+          "record_id": "hungarian:72",
+          "target": 0,
+          "probability": 0.05215491425528527
+        },
+        {
+          "record_id": "hungarian:73",
+          "target": 0,
+          "probability": 0.06085425227339828
+        },
+        {
+          "record_id": "hungarian:74",
+          "target": 0,
+          "probability": 0.43085044787830934
+        },
+        {
+          "record_id": "hungarian:75",
+          "target": 0,
+          "probability": 0.38420902845791793
+        },
+        {
+          "record_id": "hungarian:76",
+          "target": 0,
+          "probability": 0.5291450921528499
+        },
+        {
+          "record_id": "hungarian:77",
+          "target": 0,
+          "probability": 0.6873274446416687
+        },
+        {
+          "record_id": "hungarian:78",
+          "target": 0,
+          "probability": 0.6996383288344123
+        },
+        {
+          "record_id": "hungarian:79",
+          "target": 0,
+          "probability": 0.6302560210278519
+        },
+        {
+          "record_id": "hungarian:80",
+          "target": 0,
+          "probability": 0.38758134494075247
+        },
+        {
+          "record_id": "hungarian:81",
+          "target": 0,
+          "probability": 0.2965908447420125
+        },
+        {
+          "record_id": "hungarian:82",
+          "target": 0,
+          "probability": 0.42835617783228297
+        },
+        {
+          "record_id": "hungarian:83",
+          "target": 0,
+          "probability": 0.8817871557356534
+        },
+        {
+          "record_id": "hungarian:84",
+          "target": 0,
+          "probability": 0.7514685284322041
+        },
+        {
+          "record_id": "hungarian:85",
+          "target": 0,
+          "probability": 0.9049423600328413
+        },
+        {
+          "record_id": "hungarian:86",
+          "target": 0,
+          "probability": 0.09176292047766828
+        },
+        {
+          "record_id": "hungarian:87",
+          "target": 0,
+          "probability": 0.18963846966060435
+        },
+        {
+          "record_id": "hungarian:88",
+          "target": 0,
+          "probability": 0.3236210876994154
+        },
+        {
+          "record_id": "hungarian:89",
+          "target": 0,
+          "probability": 0.24067927451333473
+        },
+        {
+          "record_id": "hungarian:90",
+          "target": 0,
+          "probability": 0.8911195390364817
+        },
+        {
+          "record_id": "hungarian:91",
+          "target": 0,
+          "probability": 0.1723952380647916
+        },
+        {
+          "record_id": "hungarian:92",
+          "target": 0,
+          "probability": 0.09883251844084827
+        },
+        {
+          "record_id": "hungarian:93",
+          "target": 0,
+          "probability": 0.16186645663762764
+        },
+        {
+          "record_id": "hungarian:94",
+          "target": 0,
+          "probability": 0.12338057549064957
+        },
+        {
+          "record_id": "hungarian:95",
+          "target": 0,
+          "probability": 0.1422121884509032
+        },
+        {
+          "record_id": "hungarian:96",
+          "target": 0,
+          "probability": 0.6103963665440135
+        },
+        {
+          "record_id": "hungarian:97",
+          "target": 0,
+          "probability": 0.6722455349713139
+        },
+        {
+          "record_id": "hungarian:98",
+          "target": 0,
+          "probability": 0.45925521870999486
+        },
+        {
+          "record_id": "hungarian:99",
+          "target": 0,
+          "probability": 0.23830474614812305
+        },
+        {
+          "record_id": "hungarian:100",
+          "target": 0,
+          "probability": 0.43874672867928616
+        },
+        {
+          "record_id": "hungarian:101",
+          "target": 0,
+          "probability": 0.3854667311316121
+        },
+        {
+          "record_id": "hungarian:102",
+          "target": 0,
+          "probability": 0.05782628022273007
+        },
+        {
+          "record_id": "hungarian:104",
+          "target": 0,
+          "probability": 0.0488433990103626
+        },
+        {
+          "record_id": "hungarian:105",
+          "target": 0,
+          "probability": 0.1518194973884164
+        },
+        {
+          "record_id": "hungarian:106",
+          "target": 0,
+          "probability": 0.16483715754656017
+        },
+        {
+          "record_id": "hungarian:107",
+          "target": 0,
+          "probability": 0.2017072237699192
+        },
+        {
+          "record_id": "hungarian:108",
+          "target": 0,
+          "probability": 0.8453090129612949
+        },
+        {
+          "record_id": "hungarian:109",
+          "target": 0,
+          "probability": 0.7781609227176873
+        },
+        {
+          "record_id": "hungarian:110",
+          "target": 0,
+          "probability": 0.06547559085406365
+        },
+        {
+          "record_id": "hungarian:111",
+          "target": 0,
+          "probability": 0.8140334464563456
+        },
+        {
+          "record_id": "hungarian:112",
+          "target": 0,
+          "probability": 0.1644200860563608
+        },
+        {
+          "record_id": "hungarian:113",
+          "target": 0,
+          "probability": 0.19279816658777302
+        },
+        {
+          "record_id": "hungarian:114",
+          "target": 0,
+          "probability": 0.5458833661234948
+        },
+        {
+          "record_id": "hungarian:115",
+          "target": 0,
+          "probability": 0.6408201211340797
+        },
+        {
+          "record_id": "hungarian:116",
+          "target": 0,
+          "probability": 0.8324429442276071
+        },
+        {
+          "record_id": "hungarian:117",
+          "target": 0,
+          "probability": 0.05485348576840642
+        },
+        {
+          "record_id": "hungarian:118",
+          "target": 0,
+          "probability": 0.12728664447901136
+        },
+        {
+          "record_id": "hungarian:119",
+          "target": 0,
+          "probability": 0.13373029236034512
+        },
+        {
+          "record_id": "hungarian:120",
+          "target": 0,
+          "probability": 0.11277353944648558
+        },
+        {
+          "record_id": "hungarian:121",
+          "target": 0,
+          "probability": 0.23908638114320868
+        },
+        {
+          "record_id": "hungarian:122",
+          "target": 0,
+          "probability": 0.26240139885320224
+        },
+        {
+          "record_id": "hungarian:123",
+          "target": 0,
+          "probability": 0.8891706991919769
+        },
+        {
+          "record_id": "hungarian:124",
+          "target": 0,
+          "probability": 0.0701601062181855
+        },
+        {
+          "record_id": "hungarian:125",
+          "target": 0,
+          "probability": 0.10714597546999421
+        },
+        {
+          "record_id": "hungarian:126",
+          "target": 0,
+          "probability": 0.14618905344056593
+        },
+        {
+          "record_id": "hungarian:127",
+          "target": 0,
+          "probability": 0.5771856737415285
+        },
+        {
+          "record_id": "hungarian:128",
+          "target": 0,
+          "probability": 0.47345203112863615
+        },
+        {
+          "record_id": "hungarian:129",
+          "target": 0,
+          "probability": 0.31783302090680504
+        },
+        {
+          "record_id": "hungarian:130",
+          "target": 0,
+          "probability": 0.21991218553710998
+        },
+        {
+          "record_id": "hungarian:131",
+          "target": 0,
+          "probability": 0.35057639471658136
+        },
+        {
+          "record_id": "hungarian:132",
+          "target": 0,
+          "probability": 0.30818470432096134
+        },
+        {
+          "record_id": "hungarian:133",
+          "target": 0,
+          "probability": 0.2615083958751843
+        },
+        {
+          "record_id": "hungarian:134",
+          "target": 0,
+          "probability": 0.16909762406987106
+        },
+        {
+          "record_id": "hungarian:135",
+          "target": 0,
+          "probability": 0.34646598559496683
+        },
+        {
+          "record_id": "hungarian:136",
+          "target": 0,
+          "probability": 0.33665466670593114
+        },
+        {
+          "record_id": "hungarian:137",
+          "target": 0,
+          "probability": 0.3168390606803381
+        },
+        {
+          "record_id": "hungarian:138",
+          "target": 0,
+          "probability": 0.9713480895315048
+        },
+        {
+          "record_id": "hungarian:139",
+          "target": 0,
+          "probability": 0.6334692406954273
+        },
+        {
+          "record_id": "hungarian:140",
+          "target": 0,
+          "probability": 0.6898873383944413
+        },
+        {
+          "record_id": "hungarian:141",
+          "target": 0,
+          "probability": 0.06775682979869666
+        },
+        {
+          "record_id": "hungarian:142",
+          "target": 0,
+          "probability": 0.08906754151302258
+        },
+        {
+          "record_id": "hungarian:143",
+          "target": 0,
+          "probability": 0.14268673065849222
+        },
+        {
+          "record_id": "hungarian:144",
+          "target": 0,
+          "probability": 0.10859326702884342
+        },
+        {
+          "record_id": "hungarian:145",
+          "target": 0,
+          "probability": 0.19486945605030756
+        },
+        {
+          "record_id": "hungarian:146",
+          "target": 0,
+          "probability": 0.1347918123738322
+        },
+        {
+          "record_id": "hungarian:147",
+          "target": 0,
+          "probability": 0.20618066309077474
+        },
+        {
+          "record_id": "hungarian:148",
+          "target": 0,
+          "probability": 0.32211821313071204
+        },
+        {
+          "record_id": "hungarian:149",
+          "target": 0,
+          "probability": 0.25592017988263266
+        },
+        {
+          "record_id": "hungarian:150",
+          "target": 0,
+          "probability": 0.2525658505552446
+        },
+        {
+          "record_id": "hungarian:151",
+          "target": 0,
+          "probability": 0.46983551378734867
+        },
+        {
+          "record_id": "hungarian:152",
+          "target": 0,
+          "probability": 0.36767675196312605
+        },
+        {
+          "record_id": "hungarian:153",
+          "target": 0,
+          "probability": 0.29460088205858465
+        },
+        {
+          "record_id": "hungarian:154",
+          "target": 0,
+          "probability": 0.3594562316689723
+        },
+        {
+          "record_id": "hungarian:155",
+          "target": 0,
+          "probability": 0.5172510359793929
+        },
+        {
+          "record_id": "hungarian:156",
+          "target": 0,
+          "probability": 0.8754412636602236
+        },
+        {
+          "record_id": "hungarian:157",
+          "target": 0,
+          "probability": 0.13459726301309882
+        },
+        {
+          "record_id": "hungarian:158",
+          "target": 0,
+          "probability": 0.10929565539317247
+        },
+        {
+          "record_id": "hungarian:159",
+          "target": 0,
+          "probability": 0.12147845349838599
+        },
+        {
+          "record_id": "hungarian:160",
+          "target": 0,
+          "probability": 0.4770915083023765
+        },
+        {
+          "record_id": "hungarian:161",
+          "target": 0,
+          "probability": 0.37724268735681776
+        },
+        {
+          "record_id": "hungarian:162",
+          "target": 0,
+          "probability": 0.39123708845648764
+        },
+        {
+          "record_id": "hungarian:163",
+          "target": 0,
+          "probability": 0.30952604689501934
+        },
+        {
+          "record_id": "hungarian:164",
+          "target": 0,
+          "probability": 0.2834297192821922
+        },
+        {
+          "record_id": "hungarian:165",
+          "target": 0,
+          "probability": 0.7561236577926056
+        },
+        {
+          "record_id": "hungarian:166",
+          "target": 0,
+          "probability": 0.9200518821360643
+        },
+        {
+          "record_id": "hungarian:167",
+          "target": 0,
+          "probability": 0.16459865610474547
+        },
+        {
+          "record_id": "hungarian:168",
+          "target": 0,
+          "probability": 0.46306693036519503
+        },
+        {
+          "record_id": "hungarian:169",
+          "target": 0,
+          "probability": 0.5275444690908869
+        },
+        {
+          "record_id": "hungarian:170",
+          "target": 0,
+          "probability": 0.6433556928831048
+        },
+        {
+          "record_id": "hungarian:171",
+          "target": 0,
+          "probability": 0.5385734746482491
+        },
+        {
+          "record_id": "hungarian:172",
+          "target": 0,
+          "probability": 0.44523709605778095
+        },
+        {
+          "record_id": "hungarian:173",
+          "target": 0,
+          "probability": 0.880258489226548
+        },
+        {
+          "record_id": "hungarian:174",
+          "target": 0,
+          "probability": 0.4422464730628186
+        },
+        {
+          "record_id": "hungarian:175",
+          "target": 0,
+          "probability": 0.28314969459427564
+        },
+        {
+          "record_id": "hungarian:176",
+          "target": 0,
+          "probability": 0.505221491816106
+        },
+        {
+          "record_id": "hungarian:177",
+          "target": 0,
+          "probability": 0.2547032585523373
+        },
+        {
+          "record_id": "hungarian:178",
+          "target": 0,
+          "probability": 0.8646511876657713
+        },
+        {
+          "record_id": "hungarian:179",
+          "target": 0,
+          "probability": 0.14987759317639268
+        },
+        {
+          "record_id": "hungarian:180",
+          "target": 0,
+          "probability": 0.3680006575248679
+        },
+        {
+          "record_id": "hungarian:181",
+          "target": 0,
+          "probability": 0.7951704640500963
+        },
+        {
+          "record_id": "hungarian:182",
+          "target": 0,
+          "probability": 0.6612248648315922
+        },
+        {
+          "record_id": "hungarian:183",
+          "target": 0,
+          "probability": 0.7593805607744712
+        },
+        {
+          "record_id": "hungarian:184",
+          "target": 0,
+          "probability": 0.31911733213759885
+        },
+        {
+          "record_id": "hungarian:185",
+          "target": 0,
+          "probability": 0.8285050967781035
+        },
+        {
+          "record_id": "hungarian:186",
+          "target": 0,
+          "probability": 0.9410194049141845
+        },
+        {
+          "record_id": "hungarian:187",
+          "target": 0,
+          "probability": 0.22173906640844904
+        },
+        {
+          "record_id": "hungarian:188",
+          "target": 0,
+          "probability": 0.27622348529949253
+        },
+        {
+          "record_id": "hungarian:189",
+          "target": 1,
+          "probability": 0.8432588450517089
+        },
+        {
+          "record_id": "hungarian:190",
+          "target": 1,
+          "probability": 0.4694721685102393
+        },
+        {
+          "record_id": "hungarian:191",
+          "target": 1,
+          "probability": 0.14478639432932452
+        },
+        {
+          "record_id": "hungarian:192",
+          "target": 1,
+          "probability": 0.27668162259148354
+        },
+        {
+          "record_id": "hungarian:193",
+          "target": 1,
+          "probability": 0.4278616729267113
+        },
+        {
+          "record_id": "hungarian:194",
+          "target": 1,
+          "probability": 0.8846687910448803
+        },
+        {
+          "record_id": "hungarian:195",
+          "target": 1,
+          "probability": 0.4855668767032572
+        },
+        {
+          "record_id": "hungarian:196",
+          "target": 1,
+          "probability": 0.5965147364863453
+        },
+        {
+          "record_id": "hungarian:197",
+          "target": 1,
+          "probability": 0.8097142655698968
+        },
+        {
+          "record_id": "hungarian:198",
+          "target": 1,
+          "probability": 0.9518628999911662
+        },
+        {
+          "record_id": "hungarian:199",
+          "target": 1,
+          "probability": 0.665067759486009
+        },
+        {
+          "record_id": "hungarian:200",
+          "target": 1,
+          "probability": 0.853930444946621
+        },
+        {
+          "record_id": "hungarian:201",
+          "target": 1,
+          "probability": 0.9272570333269075
+        },
+        {
+          "record_id": "hungarian:202",
+          "target": 1,
+          "probability": 0.7288280668654189
+        },
+        {
+          "record_id": "hungarian:203",
+          "target": 1,
+          "probability": 0.8141114656922086
+        },
+        {
+          "record_id": "hungarian:204",
+          "target": 1,
+          "probability": 0.9091549421386317
+        },
+        {
+          "record_id": "hungarian:205",
+          "target": 1,
+          "probability": 0.5286547761109394
+        },
+        {
+          "record_id": "hungarian:206",
+          "target": 1,
+          "probability": 0.9721559081385737
+        },
+        {
+          "record_id": "hungarian:207",
+          "target": 1,
+          "probability": 0.8192191885227573
+        },
+        {
+          "record_id": "hungarian:208",
+          "target": 1,
+          "probability": 0.8969506873117408
+        },
+        {
+          "record_id": "hungarian:209",
+          "target": 1,
+          "probability": 0.953949434033361
+        },
+        {
+          "record_id": "hungarian:210",
+          "target": 1,
+          "probability": 0.11221540291466398
+        },
+        {
+          "record_id": "hungarian:211",
+          "target": 1,
+          "probability": 0.23040977934647536
+        },
+        {
+          "record_id": "hungarian:212",
+          "target": 1,
+          "probability": 0.543138285631966
+        },
+        {
+          "record_id": "hungarian:213",
+          "target": 1,
+          "probability": 0.389881416664881
+        },
+        {
+          "record_id": "hungarian:214",
+          "target": 1,
+          "probability": 0.7353653449299238
+        },
+        {
+          "record_id": "hungarian:215",
+          "target": 1,
+          "probability": 0.6920542444937431
+        },
+        {
+          "record_id": "hungarian:216",
+          "target": 1,
+          "probability": 0.9298014418652716
+        },
+        {
+          "record_id": "hungarian:217",
+          "target": 1,
+          "probability": 0.7046912484706692
+        },
+        {
+          "record_id": "hungarian:218",
+          "target": 1,
+          "probability": 0.872591031903128
+        },
+        {
+          "record_id": "hungarian:219",
+          "target": 1,
+          "probability": 0.9351178139914197
+        },
+        {
+          "record_id": "hungarian:220",
+          "target": 1,
+          "probability": 0.6550528601538328
+        },
+        {
+          "record_id": "hungarian:221",
+          "target": 1,
+          "probability": 0.5137553429519198
+        },
+        {
+          "record_id": "hungarian:222",
+          "target": 1,
+          "probability": 0.8458634525803564
+        },
+        {
+          "record_id": "hungarian:223",
+          "target": 1,
+          "probability": 0.8249774474680825
+        },
+        {
+          "record_id": "hungarian:224",
+          "target": 1,
+          "probability": 0.8465515264312973
+        },
+        {
+          "record_id": "hungarian:225",
+          "target": 1,
+          "probability": 0.9763594559489774
+        },
+        {
+          "record_id": "hungarian:226",
+          "target": 1,
+          "probability": 0.9220064741758828
+        },
+        {
+          "record_id": "hungarian:227",
+          "target": 1,
+          "probability": 0.8045782741876982
+        },
+        {
+          "record_id": "hungarian:228",
+          "target": 1,
+          "probability": 0.7380842349280683
+        },
+        {
+          "record_id": "hungarian:229",
+          "target": 1,
+          "probability": 0.8230243438978097
+        },
+        {
+          "record_id": "hungarian:230",
+          "target": 1,
+          "probability": 0.429515189964462
+        },
+        {
+          "record_id": "hungarian:231",
+          "target": 1,
+          "probability": 0.9050075678352796
+        },
+        {
+          "record_id": "hungarian:232",
+          "target": 1,
+          "probability": 0.8754421842840857
+        },
+        {
+          "record_id": "hungarian:233",
+          "target": 1,
+          "probability": 0.8087525081025098
+        },
+        {
+          "record_id": "hungarian:234",
+          "target": 1,
+          "probability": 0.8918337281710109
+        },
+        {
+          "record_id": "hungarian:235",
+          "target": 1,
+          "probability": 0.9639528618360189
+        },
+        {
+          "record_id": "hungarian:236",
+          "target": 1,
+          "probability": 0.976920327547552
+        },
+        {
+          "record_id": "hungarian:237",
+          "target": 1,
+          "probability": 0.9800871972482114
+        },
+        {
+          "record_id": "hungarian:238",
+          "target": 1,
+          "probability": 0.958961084578688
+        },
+        {
+          "record_id": "hungarian:239",
+          "target": 1,
+          "probability": 0.6038076946845512
+        },
+        {
+          "record_id": "hungarian:240",
+          "target": 1,
+          "probability": 0.9347930260992906
+        },
+        {
+          "record_id": "hungarian:241",
+          "target": 1,
+          "probability": 0.8891098918625104
+        },
+        {
+          "record_id": "hungarian:242",
+          "target": 1,
+          "probability": 0.7100820254694982
+        },
+        {
+          "record_id": "hungarian:243",
+          "target": 1,
+          "probability": 0.9518973143279388
+        },
+        {
+          "record_id": "hungarian:244",
+          "target": 1,
+          "probability": 0.9846897637019626
+        },
+        {
+          "record_id": "hungarian:245",
+          "target": 1,
+          "probability": 0.8960888640468038
+        },
+        {
+          "record_id": "hungarian:246",
+          "target": 1,
+          "probability": 0.9251285154222277
+        },
+        {
+          "record_id": "hungarian:247",
+          "target": 1,
+          "probability": 0.9303160543527749
+        },
+        {
+          "record_id": "hungarian:248",
+          "target": 1,
+          "probability": 0.9046688434430092
+        },
+        {
+          "record_id": "hungarian:249",
+          "target": 1,
+          "probability": 0.97908944409567
+        },
+        {
+          "record_id": "hungarian:250",
+          "target": 1,
+          "probability": 0.7179370068628701
+        },
+        {
+          "record_id": "hungarian:251",
+          "target": 1,
+          "probability": 0.9190738853416002
+        },
+        {
+          "record_id": "hungarian:252",
+          "target": 1,
+          "probability": 0.8432761281786051
+        },
+        {
+          "record_id": "hungarian:253",
+          "target": 1,
+          "probability": 0.9167721179111926
+        },
+        {
+          "record_id": "hungarian:254",
+          "target": 1,
+          "probability": 0.717236184308393
+        },
+        {
+          "record_id": "hungarian:255",
+          "target": 1,
+          "probability": 0.9632581502213571
+        },
+        {
+          "record_id": "hungarian:256",
+          "target": 1,
+          "probability": 0.4184772000457695
+        },
+        {
+          "record_id": "hungarian:257",
+          "target": 1,
+          "probability": 0.07200234121417134
+        },
+        {
+          "record_id": "hungarian:258",
+          "target": 1,
+          "probability": 0.764977663195468
+        },
+        {
+          "record_id": "hungarian:259",
+          "target": 1,
+          "probability": 0.9455387310361052
+        },
+        {
+          "record_id": "hungarian:260",
+          "target": 1,
+          "probability": 0.8741196507866995
+        },
+        {
+          "record_id": "hungarian:261",
+          "target": 1,
+          "probability": 0.391654795103944
+        },
+        {
+          "record_id": "hungarian:262",
+          "target": 1,
+          "probability": 0.9724257689158217
+        },
+        {
+          "record_id": "hungarian:263",
+          "target": 1,
+          "probability": 0.946105538503038
+        },
+        {
+          "record_id": "hungarian:264",
+          "target": 1,
+          "probability": 0.9714929355365035
+        },
+        {
+          "record_id": "hungarian:265",
+          "target": 1,
+          "probability": 0.9905161802985366
+        },
+        {
+          "record_id": "hungarian:266",
+          "target": 1,
+          "probability": 0.7939130611094658
+        },
+        {
+          "record_id": "hungarian:267",
+          "target": 1,
+          "probability": 0.9684776323227376
+        },
+        {
+          "record_id": "hungarian:268",
+          "target": 1,
+          "probability": 0.8992573633367639
+        },
+        {
+          "record_id": "hungarian:269",
+          "target": 1,
+          "probability": 0.5262358993348686
+        },
+        {
+          "record_id": "hungarian:270",
+          "target": 1,
+          "probability": 0.7177160223676423
+        },
+        {
+          "record_id": "hungarian:271",
+          "target": 1,
+          "probability": 0.9661180820436449
+        },
+        {
+          "record_id": "hungarian:272",
+          "target": 1,
+          "probability": 0.13021595128562174
+        },
+        {
+          "record_id": "hungarian:273",
+          "target": 1,
+          "probability": 0.9457464951080838
+        },
+        {
+          "record_id": "hungarian:274",
+          "target": 1,
+          "probability": 0.9828609557707187
+        },
+        {
+          "record_id": "hungarian:275",
+          "target": 1,
+          "probability": 0.7964031167276922
+        },
+        {
+          "record_id": "hungarian:276",
+          "target": 1,
+          "probability": 0.8005780360141268
+        },
+        {
+          "record_id": "hungarian:277",
+          "target": 1,
+          "probability": 0.8640473228670655
+        },
+        {
+          "record_id": "hungarian:278",
+          "target": 1,
+          "probability": 0.9660073838504646
+        },
+        {
+          "record_id": "hungarian:279",
+          "target": 1,
+          "probability": 0.9568488465005148
+        },
+        {
+          "record_id": "hungarian:280",
+          "target": 1,
+          "probability": 0.9660271787269913
+        },
+        {
+          "record_id": "hungarian:281",
+          "target": 1,
+          "probability": 0.9299473874578875
+        },
+        {
+          "record_id": "hungarian:282",
+          "target": 1,
+          "probability": 0.9177276765123529
+        },
+        {
+          "record_id": "hungarian:283",
+          "target": 1,
+          "probability": 0.8399103735812918
+        },
+        {
+          "record_id": "hungarian:284",
+          "target": 1,
+          "probability": 0.9492114407287819
+        },
+        {
+          "record_id": "hungarian:285",
+          "target": 1,
+          "probability": 0.9118471242446927
+        },
+        {
+          "record_id": "hungarian:286",
+          "target": 1,
+          "probability": 0.8854730556093279
+        },
+        {
+          "record_id": "hungarian:287",
+          "target": 1,
+          "probability": 0.9707863971521776
+        },
+        {
+          "record_id": "hungarian:288",
+          "target": 1,
+          "probability": 0.9736948367968243
+        },
+        {
+          "record_id": "hungarian:289",
+          "target": 1,
+          "probability": 0.9297445407139271
+        },
+        {
+          "record_id": "hungarian:290",
+          "target": 1,
+          "probability": 0.9832598976462262
+        },
+        {
+          "record_id": "hungarian:291",
+          "target": 1,
+          "probability": 0.5312358868859118
+        },
+        {
+          "record_id": "hungarian:292",
+          "target": 1,
+          "probability": 0.9563333414025591
+        },
+        {
+          "record_id": "hungarian:293",
+          "target": 1,
+          "probability": 0.7634906928253059
+        },
+        {
+          "record_id": "hungarian:294",
+          "target": 1,
+          "probability": 0.955833250418824
+        }
+      ]
+    },
+    "C_leave_out_switzerland": {
+      "train_records": 795,
+      "test_records": 123,
+      "metrics": {
+        "accuracy": 0.7235772357723578,
+        "precision": 0.9764705882352941,
+        "recall": 0.7217391304347827,
+        "sensitivity": 0.7217391304347827,
+        "specificity": 0.75,
+        "f1": 0.83,
+        "confusion_matrix": {
+          "tn": 6,
+          "fp": 2,
+          "fn": 32,
+          "tp": 83
+        },
+        "roc_auc": 0.7456521739130435
+      },
+      "predictions": [
+        {
+          "record_id": "switzerland:1",
+          "target": 1,
+          "probability": 0.08326387486629375
+        },
+        {
+          "record_id": "switzerland:2",
+          "target": 1,
+          "probability": 0.1753993040209872
+        },
+        {
+          "record_id": "switzerland:3",
+          "target": 1,
+          "probability": 0.8147796893629607
+        },
+        {
+          "record_id": "switzerland:4",
+          "target": 1,
+          "probability": 0.8265095870847305
+        },
+        {
+          "record_id": "switzerland:5",
+          "target": 1,
+          "probability": 0.19354665519563719
+        },
+        {
+          "record_id": "switzerland:6",
+          "target": 1,
+          "probability": 0.09467058490826603
+        },
+        {
+          "record_id": "switzerland:7",
+          "target": 0,
+          "probability": 0.023468721998708576
+        },
+        {
+          "record_id": "switzerland:8",
+          "target": 1,
+          "probability": 0.5020675485341934
+        },
+        {
+          "record_id": "switzerland:9",
+          "target": 1,
+          "probability": 0.35410869400071415
+        },
+        {
+          "record_id": "switzerland:10",
+          "target": 1,
+          "probability": 0.7293384915004578
+        },
+        {
+          "record_id": "switzerland:11",
+          "target": 1,
+          "probability": 0.2301350303616711
+        },
+        {
+          "record_id": "switzerland:12",
+          "target": 1,
+          "probability": 0.35265639200823834
+        },
+        {
+          "record_id": "switzerland:13",
+          "target": 1,
+          "probability": 0.2787833717638279
+        },
+        {
+          "record_id": "switzerland:14",
+          "target": 1,
+          "probability": 0.7174655698928344
+        },
+        {
+          "record_id": "switzerland:15",
+          "target": 1,
+          "probability": 0.5149075537710068
+        },
+        {
+          "record_id": "switzerland:16",
+          "target": 1,
+          "probability": 0.923750911389707
+        },
+        {
+          "record_id": "switzerland:17",
+          "target": 1,
+          "probability": 0.7420204602374941
+        },
+        {
+          "record_id": "switzerland:18",
+          "target": 0,
+          "probability": 0.07350611962329368
+        },
+        {
+          "record_id": "switzerland:19",
+          "target": 1,
+          "probability": 0.14922673799511554
+        },
+        {
+          "record_id": "switzerland:20",
+          "target": 1,
+          "probability": 0.9250246490494475
+        },
+        {
+          "record_id": "switzerland:21",
+          "target": 1,
+          "probability": 0.39826901430546735
+        },
+        {
+          "record_id": "switzerland:22",
+          "target": 1,
+          "probability": 0.5946036051659248
+        },
+        {
+          "record_id": "switzerland:23",
+          "target": 1,
+          "probability": 0.5833703760972543
+        },
+        {
+          "record_id": "switzerland:24",
+          "target": 1,
+          "probability": 0.8348159681403287
+        },
+        {
+          "record_id": "switzerland:25",
+          "target": 1,
+          "probability": 0.5616538740393995
+        },
+        {
+          "record_id": "switzerland:26",
+          "target": 1,
+          "probability": 0.19588148312833895
+        },
+        {
+          "record_id": "switzerland:27",
+          "target": 1,
+          "probability": 0.841570599102804
+        },
+        {
+          "record_id": "switzerland:28",
+          "target": 1,
+          "probability": 0.6183902999022914
+        },
+        {
+          "record_id": "switzerland:29",
+          "target": 1,
+          "probability": 0.78112839843538
+        },
+        {
+          "record_id": "switzerland:30",
+          "target": 1,
+          "probability": 0.3607065969012115
+        },
+        {
+          "record_id": "switzerland:31",
+          "target": 1,
+          "probability": 0.5356132142849629
+        },
+        {
+          "record_id": "switzerland:32",
+          "target": 1,
+          "probability": 0.6503465166492782
+        },
+        {
+          "record_id": "switzerland:33",
+          "target": 1,
+          "probability": 0.14724107472631104
+        },
+        {
+          "record_id": "switzerland:34",
+          "target": 1,
+          "probability": 0.6515967315233566
+        },
+        {
+          "record_id": "switzerland:35",
+          "target": 1,
+          "probability": 0.6207870778186345
+        },
+        {
+          "record_id": "switzerland:36",
+          "target": 1,
+          "probability": 0.7751891468906372
+        },
+        {
+          "record_id": "switzerland:37",
+          "target": 1,
+          "probability": 0.6713884193474888
+        },
+        {
+          "record_id": "switzerland:38",
+          "target": 1,
+          "probability": 0.9494955730579514
+        },
+        {
+          "record_id": "switzerland:39",
+          "target": 1,
+          "probability": 0.8254337841297892
+        },
+        {
+          "record_id": "switzerland:40",
+          "target": 1,
+          "probability": 0.8189117602420384
+        },
+        {
+          "record_id": "switzerland:41",
+          "target": 1,
+          "probability": 0.16984235008921045
+        },
+        {
+          "record_id": "switzerland:42",
+          "target": 0,
+          "probability": 0.17048723281391387
+        },
+        {
+          "record_id": "switzerland:43",
+          "target": 1,
+          "probability": 0.3784532524049929
+        },
+        {
+          "record_id": "switzerland:44",
+          "target": 1,
+          "probability": 0.6253838598012729
+        },
+        {
+          "record_id": "switzerland:45",
+          "target": 1,
+          "probability": 0.6706472259372827
+        },
+        {
+          "record_id": "switzerland:46",
+          "target": 1,
+          "probability": 0.5260537279003701
+        },
+        {
+          "record_id": "switzerland:47",
+          "target": 1,
+          "probability": 0.8968661082504044
+        },
+        {
+          "record_id": "switzerland:48",
+          "target": 0,
+          "probability": 0.8048081041519237
+        },
+        {
+          "record_id": "switzerland:49",
+          "target": 1,
+          "probability": 0.611545732374465
+        },
+        {
+          "record_id": "switzerland:50",
+          "target": 1,
+          "probability": 0.9772968057213143
+        },
+        {
+          "record_id": "switzerland:51",
+          "target": 1,
+          "probability": 0.837671428158771
+        },
+        {
+          "record_id": "switzerland:52",
+          "target": 0,
+          "probability": 0.08480880756255472
+        },
+        {
+          "record_id": "switzerland:53",
+          "target": 1,
+          "probability": 0.4546144410160737
+        },
+        {
+          "record_id": "switzerland:54",
+          "target": 1,
+          "probability": 0.6449488675771446
+        },
+        {
+          "record_id": "switzerland:55",
+          "target": 1,
+          "probability": 0.7549761113575979
+        },
+        {
+          "record_id": "switzerland:56",
+          "target": 0,
+          "probability": 0.4441327616738421
+        },
+        {
+          "record_id": "switzerland:57",
+          "target": 1,
+          "probability": 0.18167446561780956
+        },
+        {
+          "record_id": "switzerland:58",
+          "target": 1,
+          "probability": 0.3636284398612414
+        },
+        {
+          "record_id": "switzerland:59",
+          "target": 1,
+          "probability": 0.2975281582747047
+        },
+        {
+          "record_id": "switzerland:60",
+          "target": 1,
+          "probability": 0.734656518365773
+        },
+        {
+          "record_id": "switzerland:61",
+          "target": 1,
+          "probability": 0.534863541494195
+        },
+        {
+          "record_id": "switzerland:62",
+          "target": 1,
+          "probability": 0.9575129100686168
+        },
+        {
+          "record_id": "switzerland:63",
+          "target": 1,
+          "probability": 0.8016440413247825
+        },
+        {
+          "record_id": "switzerland:64",
+          "target": 1,
+          "probability": 0.23584076023656056
+        },
+        {
+          "record_id": "switzerland:65",
+          "target": 1,
+          "probability": 0.8873226104857258
+        },
+        {
+          "record_id": "switzerland:66",
+          "target": 1,
+          "probability": 0.9477767585109119
+        },
+        {
+          "record_id": "switzerland:67",
+          "target": 1,
+          "probability": 0.8548717733359888
+        },
+        {
+          "record_id": "switzerland:68",
+          "target": 1,
+          "probability": 0.967287048546041
+        },
+        {
+          "record_id": "switzerland:69",
+          "target": 1,
+          "probability": 0.35838683658032466
+        },
+        {
+          "record_id": "switzerland:70",
+          "target": 1,
+          "probability": 0.3585237986582257
+        },
+        {
+          "record_id": "switzerland:71",
+          "target": 1,
+          "probability": 0.937096863587431
+        },
+        {
+          "record_id": "switzerland:72",
+          "target": 1,
+          "probability": 0.8422033896950942
+        },
+        {
+          "record_id": "switzerland:73",
+          "target": 1,
+          "probability": 0.5497965182393195
+        },
+        {
+          "record_id": "switzerland:74",
+          "target": 1,
+          "probability": 0.6907241996345428
+        },
+        {
+          "record_id": "switzerland:75",
+          "target": 1,
+          "probability": 0.5499589223646723
+        },
+        {
+          "record_id": "switzerland:76",
+          "target": 1,
+          "probability": 0.7044482683998237
+        },
+        {
+          "record_id": "switzerland:77",
+          "target": 1,
+          "probability": 0.9297690529169261
+        },
+        {
+          "record_id": "switzerland:78",
+          "target": 1,
+          "probability": 0.366294130159791
+        },
+        {
+          "record_id": "switzerland:79",
+          "target": 1,
+          "probability": 0.7380268803729673
+        },
+        {
+          "record_id": "switzerland:80",
+          "target": 1,
+          "probability": 0.9116723018159001
+        },
+        {
+          "record_id": "switzerland:81",
+          "target": 1,
+          "probability": 0.8622970455152628
+        },
+        {
+          "record_id": "switzerland:82",
+          "target": 1,
+          "probability": 0.9416243128778696
+        },
+        {
+          "record_id": "switzerland:83",
+          "target": 1,
+          "probability": 0.5816246089811363
+        },
+        {
+          "record_id": "switzerland:84",
+          "target": 1,
+          "probability": 0.4863508240256191
+        },
+        {
+          "record_id": "switzerland:85",
+          "target": 1,
+          "probability": 0.7893791794495028
+        },
+        {
+          "record_id": "switzerland:86",
+          "target": 1,
+          "probability": 0.7579535001702278
+        },
+        {
+          "record_id": "switzerland:87",
+          "target": 1,
+          "probability": 0.8150582818239229
+        },
+        {
+          "record_id": "switzerland:88",
+          "target": 1,
+          "probability": 0.7138396521069287
+        },
+        {
+          "record_id": "switzerland:89",
+          "target": 1,
+          "probability": 0.9004453440690925
+        },
+        {
+          "record_id": "switzerland:90",
+          "target": 1,
+          "probability": 0.8927680318494365
+        },
+        {
+          "record_id": "switzerland:91",
+          "target": 1,
+          "probability": 0.9647541490858701
+        },
+        {
+          "record_id": "switzerland:92",
+          "target": 1,
+          "probability": 0.9104774409790295
+        },
+        {
+          "record_id": "switzerland:93",
+          "target": 1,
+          "probability": 0.06314983852478279
+        },
+        {
+          "record_id": "switzerland:94",
+          "target": 1,
+          "probability": 0.6191544803553969
+        },
+        {
+          "record_id": "switzerland:95",
+          "target": 1,
+          "probability": 0.4539846750645747
+        },
+        {
+          "record_id": "switzerland:96",
+          "target": 1,
+          "probability": 0.629387617096082
+        },
+        {
+          "record_id": "switzerland:97",
+          "target": 1,
+          "probability": 0.8994123107471332
+        },
+        {
+          "record_id": "switzerland:98",
+          "target": 1,
+          "probability": 0.7815294365363895
+        },
+        {
+          "record_id": "switzerland:99",
+          "target": 1,
+          "probability": 0.950669979944809
+        },
+        {
+          "record_id": "switzerland:100",
+          "target": 1,
+          "probability": 0.4296351357926342
+        },
+        {
+          "record_id": "switzerland:101",
+          "target": 1,
+          "probability": 0.6039347878202773
+        },
+        {
+          "record_id": "switzerland:102",
+          "target": 1,
+          "probability": 0.9479838188575928
+        },
+        {
+          "record_id": "switzerland:103",
+          "target": 1,
+          "probability": 0.8670841087536334
+        },
+        {
+          "record_id": "switzerland:104",
+          "target": 1,
+          "probability": 0.8114784323539262
+        },
+        {
+          "record_id": "switzerland:105",
+          "target": 1,
+          "probability": 0.614301559302278
+        },
+        {
+          "record_id": "switzerland:106",
+          "target": 1,
+          "probability": 0.20265867791796166
+        },
+        {
+          "record_id": "switzerland:107",
+          "target": 1,
+          "probability": 0.8278267524963396
+        },
+        {
+          "record_id": "switzerland:108",
+          "target": 1,
+          "probability": 0.9018880327141361
+        },
+        {
+          "record_id": "switzerland:109",
+          "target": 1,
+          "probability": 0.8696956821193825
+        },
+        {
+          "record_id": "switzerland:110",
+          "target": 0,
+          "probability": 0.479614022225928
+        },
+        {
+          "record_id": "switzerland:111",
+          "target": 1,
+          "probability": 0.9081659131808323
+        },
+        {
+          "record_id": "switzerland:112",
+          "target": 1,
+          "probability": 0.46895986412251445
+        },
+        {
+          "record_id": "switzerland:113",
+          "target": 1,
+          "probability": 0.9711549048862844
+        },
+        {
+          "record_id": "switzerland:114",
+          "target": 1,
+          "probability": 0.27864992169159986
+        },
+        {
+          "record_id": "switzerland:115",
+          "target": 1,
+          "probability": 0.8251592533376241
+        },
+        {
+          "record_id": "switzerland:116",
+          "target": 1,
+          "probability": 0.6524405108720732
+        },
+        {
+          "record_id": "switzerland:117",
+          "target": 1,
+          "probability": 0.7015335256573023
+        },
+        {
+          "record_id": "switzerland:118",
+          "target": 1,
+          "probability": 0.8332477788487274
+        },
+        {
+          "record_id": "switzerland:119",
+          "target": 1,
+          "probability": 0.9338803377702557
+        },
+        {
+          "record_id": "switzerland:120",
+          "target": 1,
+          "probability": 0.9768187935934414
+        },
+        {
+          "record_id": "switzerland:121",
+          "target": 0,
+          "probability": 0.8794210786366363
+        },
+        {
+          "record_id": "switzerland:122",
+          "target": 1,
+          "probability": 0.06440047488080762
+        },
+        {
+          "record_id": "switzerland:123",
+          "target": 1,
+          "probability": 0.2834841980480827
+        }
+      ]
+    },
+    "C_leave_out_va": {
+      "train_records": 719,
+      "test_records": 199,
+      "metrics": {
+        "accuracy": 0.7487437185929648,
+        "precision": 0.8266666666666667,
+        "recall": 0.8378378378378378,
+        "sensitivity": 0.8378378378378378,
+        "specificity": 0.49019607843137253,
+        "f1": 0.8322147651006712,
+        "confusion_matrix": {
+          "tn": 25,
+          "fp": 26,
+          "fn": 24,
+          "tp": 124
+        },
+        "roc_auc": 0.7253577106518283
+      },
+      "predictions": [
+        {
+          "record_id": "va:1",
+          "target": 1,
+          "probability": 0.9740005558031051
+        },
+        {
+          "record_id": "va:2",
+          "target": 0,
+          "probability": 0.6682453451123984
+        },
+        {
+          "record_id": "va:3",
+          "target": 1,
+          "probability": 0.8738275318529743
+        },
+        {
+          "record_id": "va:4",
+          "target": 1,
+          "probability": 0.8794178969395294
+        },
+        {
+          "record_id": "va:5",
+          "target": 0,
+          "probability": 0.6599765983101749
+        },
+        {
+          "record_id": "va:6",
+          "target": 0,
+          "probability": 0.2400734787459374
+        },
+        {
+          "record_id": "va:7",
+          "target": 1,
+          "probability": 0.9074749941970435
+        },
+        {
+          "record_id": "va:8",
+          "target": 0,
+          "probability": 0.6631673307339093
+        },
+        {
+          "record_id": "va:9",
+          "target": 1,
+          "probability": 0.4978976362250792
+        },
+        {
+          "record_id": "va:10",
+          "target": 1,
+          "probability": 0.1948447804102315
+        },
+        {
+          "record_id": "va:11",
+          "target": 0,
+          "probability": 0.13871061989359548
+        },
+        {
+          "record_id": "va:12",
+          "target": 1,
+          "probability": 0.9234098573223696
+        },
+        {
+          "record_id": "va:13",
+          "target": 1,
+          "probability": 0.8618459155677896
+        },
+        {
+          "record_id": "va:14",
+          "target": 1,
+          "probability": 0.20381657586229024
+        },
+        {
+          "record_id": "va:15",
+          "target": 1,
+          "probability": 0.8601840178383838
+        },
+        {
+          "record_id": "va:16",
+          "target": 0,
+          "probability": 0.8477574914685796
+        },
+        {
+          "record_id": "va:17",
+          "target": 1,
+          "probability": 0.9541856048929857
+        },
+        {
+          "record_id": "va:18",
+          "target": 1,
+          "probability": 0.903824251312057
+        },
+        {
+          "record_id": "va:19",
+          "target": 0,
+          "probability": 0.8368663094192716
+        },
+        {
+          "record_id": "va:20",
+          "target": 0,
+          "probability": 0.9582320019938789
+        },
+        {
+          "record_id": "va:21",
+          "target": 1,
+          "probability": 0.6607941262559135
+        },
+        {
+          "record_id": "va:22",
+          "target": 1,
+          "probability": 0.911747412623231
+        },
+        {
+          "record_id": "va:23",
+          "target": 1,
+          "probability": 0.6282628135259465
+        },
+        {
+          "record_id": "va:24",
+          "target": 0,
+          "probability": 0.2537806620844043
+        },
+        {
+          "record_id": "va:25",
+          "target": 1,
+          "probability": 0.29869041922126177
+        },
+        {
+          "record_id": "va:26",
+          "target": 1,
+          "probability": 0.8783767534396818
+        },
+        {
+          "record_id": "va:27",
+          "target": 1,
+          "probability": 0.6654464830945563
+        },
+        {
+          "record_id": "va:28",
+          "target": 1,
+          "probability": 0.8206934466375809
+        },
+        {
+          "record_id": "va:29",
+          "target": 1,
+          "probability": 0.9369936703646086
+        },
+        {
+          "record_id": "va:30",
+          "target": 1,
+          "probability": 0.2760468297876956
+        },
+        {
+          "record_id": "va:31",
+          "target": 1,
+          "probability": 0.677187173151593
+        },
+        {
+          "record_id": "va:32",
+          "target": 1,
+          "probability": 0.9208886635360114
+        },
+        {
+          "record_id": "va:33",
+          "target": 1,
+          "probability": 0.9129961559796507
+        },
+        {
+          "record_id": "va:34",
+          "target": 1,
+          "probability": 0.28542712007321147
+        },
+        {
+          "record_id": "va:35",
+          "target": 1,
+          "probability": 0.6841221059661508
+        },
+        {
+          "record_id": "va:36",
+          "target": 1,
+          "probability": 0.9200503075887086
+        },
+        {
+          "record_id": "va:37",
+          "target": 1,
+          "probability": 0.7253840216571736
+        },
+        {
+          "record_id": "va:38",
+          "target": 0,
+          "probability": 0.9476331543818904
+        },
+        {
+          "record_id": "va:39",
+          "target": 1,
+          "probability": 0.5538670004428833
+        },
+        {
+          "record_id": "va:40",
+          "target": 0,
+          "probability": 0.9213388213692608
+        },
+        {
+          "record_id": "va:41",
+          "target": 1,
+          "probability": 0.6785723077519663
+        },
+        {
+          "record_id": "va:42",
+          "target": 1,
+          "probability": 0.6833200014179276
+        },
+        {
+          "record_id": "va:43",
+          "target": 1,
+          "probability": 0.972962806643487
+        },
+        {
+          "record_id": "va:44",
+          "target": 0,
+          "probability": 0.7513113588767789
+        },
+        {
+          "record_id": "va:45",
+          "target": 1,
+          "probability": 0.7109570253630985
+        },
+        {
+          "record_id": "va:46",
+          "target": 1,
+          "probability": 0.9693467403793355
+        },
+        {
+          "record_id": "va:47",
+          "target": 1,
+          "probability": 0.8791955149236607
+        },
+        {
+          "record_id": "va:48",
+          "target": 0,
+          "probability": 0.7214702372729079
+        },
+        {
+          "record_id": "va:49",
+          "target": 1,
+          "probability": 0.6208524485686339
+        },
+        {
+          "record_id": "va:50",
+          "target": 0,
+          "probability": 0.13781845331828887
+        },
+        {
+          "record_id": "va:51",
+          "target": 1,
+          "probability": 0.917130979568262
+        },
+        {
+          "record_id": "va:52",
+          "target": 0,
+          "probability": 0.04535954569210457
+        },
+        {
+          "record_id": "va:53",
+          "target": 1,
+          "probability": 0.9689125675385728
+        },
+        {
+          "record_id": "va:54",
+          "target": 0,
+          "probability": 0.1903849042120356
+        },
+        {
+          "record_id": "va:55",
+          "target": 1,
+          "probability": 0.7286390174977481
+        },
+        {
+          "record_id": "va:56",
+          "target": 1,
+          "probability": 0.9465421611026359
+        },
+        {
+          "record_id": "va:57",
+          "target": 1,
+          "probability": 0.9025781340147019
+        },
+        {
+          "record_id": "va:58",
+          "target": 1,
+          "probability": 0.36716651217165075
+        },
+        {
+          "record_id": "va:59",
+          "target": 0,
+          "probability": 0.15122326239605485
+        },
+        {
+          "record_id": "va:60",
+          "target": 1,
+          "probability": 0.927843363016397
+        },
+        {
+          "record_id": "va:61",
+          "target": 0,
+          "probability": 0.5094180294561286
+        },
+        {
+          "record_id": "va:62",
+          "target": 1,
+          "probability": 0.9262264336330457
+        },
+        {
+          "record_id": "va:63",
+          "target": 1,
+          "probability": 0.9316978093274237
+        },
+        {
+          "record_id": "va:64",
+          "target": 1,
+          "probability": 0.7073729757877518
+        },
+        {
+          "record_id": "va:65",
+          "target": 1,
+          "probability": 0.6208293623473787
+        },
+        {
+          "record_id": "va:66",
+          "target": 1,
+          "probability": 0.6363860440105663
+        },
+        {
+          "record_id": "va:67",
+          "target": 1,
+          "probability": 0.5983134153779534
+        },
+        {
+          "record_id": "va:68",
+          "target": 1,
+          "probability": 0.9623668414764903
+        },
+        {
+          "record_id": "va:69",
+          "target": 1,
+          "probability": 0.6190866320936235
+        },
+        {
+          "record_id": "va:70",
+          "target": 1,
+          "probability": 0.18285165525773017
+        },
+        {
+          "record_id": "va:71",
+          "target": 0,
+          "probability": 0.08596199403283639
+        },
+        {
+          "record_id": "va:72",
+          "target": 1,
+          "probability": 0.9406282313422535
+        },
+        {
+          "record_id": "va:73",
+          "target": 0,
+          "probability": 0.3482248223299076
+        },
+        {
+          "record_id": "va:74",
+          "target": 1,
+          "probability": 0.9198321964334022
+        },
+        {
+          "record_id": "va:75",
+          "target": 1,
+          "probability": 0.6782702417828168
+        },
+        {
+          "record_id": "va:76",
+          "target": 1,
+          "probability": 0.9216779521873666
+        },
+        {
+          "record_id": "va:77",
+          "target": 1,
+          "probability": 0.6823040055095317
+        },
+        {
+          "record_id": "va:78",
+          "target": 1,
+          "probability": 0.2975770889827121
+        },
+        {
+          "record_id": "va:79",
+          "target": 1,
+          "probability": 0.9453298537200131
+        },
+        {
+          "record_id": "va:80",
+          "target": 1,
+          "probability": 0.8379323934247634
+        },
+        {
+          "record_id": "va:81",
+          "target": 0,
+          "probability": 0.9509860291496454
+        },
+        {
+          "record_id": "va:82",
+          "target": 1,
+          "probability": 0.9036696615261387
+        },
+        {
+          "record_id": "va:83",
+          "target": 1,
+          "probability": 0.9234069753229998
+        },
+        {
+          "record_id": "va:84",
+          "target": 1,
+          "probability": 0.8948908642162333
+        },
+        {
+          "record_id": "va:85",
+          "target": 1,
+          "probability": 0.9484393926725869
+        },
+        {
+          "record_id": "va:86",
+          "target": 1,
+          "probability": 0.9237941871753824
+        },
+        {
+          "record_id": "va:87",
+          "target": 1,
+          "probability": 0.9192288412927917
+        },
+        {
+          "record_id": "va:88",
+          "target": 0,
+          "probability": 0.6496752561550356
+        },
+        {
+          "record_id": "va:89",
+          "target": 1,
+          "probability": 0.9432612763215815
+        },
+        {
+          "record_id": "va:90",
+          "target": 1,
+          "probability": 0.28652695048193805
+        },
+        {
+          "record_id": "va:91",
+          "target": 1,
+          "probability": 0.961361276821797
+        },
+        {
+          "record_id": "va:92",
+          "target": 0,
+          "probability": 0.8343551064450789
+        },
+        {
+          "record_id": "va:93",
+          "target": 1,
+          "probability": 0.6654656580321977
+        },
+        {
+          "record_id": "va:94",
+          "target": 1,
+          "probability": 0.6755632864322726
+        },
+        {
+          "record_id": "va:95",
+          "target": 0,
+          "probability": 0.5557563559857186
+        },
+        {
+          "record_id": "va:96",
+          "target": 1,
+          "probability": 0.9752050381700175
+        },
+        {
+          "record_id": "va:97",
+          "target": 0,
+          "probability": 0.18921072753477555
+        },
+        {
+          "record_id": "va:98",
+          "target": 1,
+          "probability": 0.5927987434528932
+        },
+        {
+          "record_id": "va:99",
+          "target": 1,
+          "probability": 0.5946418945184978
+        },
+        {
+          "record_id": "va:100",
+          "target": 0,
+          "probability": 0.5202365213096658
+        },
+        {
+          "record_id": "va:101",
+          "target": 1,
+          "probability": 0.32156814821962615
+        },
+        {
+          "record_id": "va:102",
+          "target": 1,
+          "probability": 0.9118818444689297
+        },
+        {
+          "record_id": "va:103",
+          "target": 1,
+          "probability": 0.6475824358160979
+        },
+        {
+          "record_id": "va:104",
+          "target": 1,
+          "probability": 0.901569819581827
+        },
+        {
+          "record_id": "va:105",
+          "target": 0,
+          "probability": 0.7616005331570869
+        },
+        {
+          "record_id": "va:106",
+          "target": 1,
+          "probability": 0.9812994247324374
+        },
+        {
+          "record_id": "va:107",
+          "target": 1,
+          "probability": 0.9494091969052166
+        },
+        {
+          "record_id": "va:108",
+          "target": 1,
+          "probability": 0.8918520590712298
+        },
+        {
+          "record_id": "va:109",
+          "target": 0,
+          "probability": 0.5383654965652125
+        },
+        {
+          "record_id": "va:110",
+          "target": 0,
+          "probability": 0.20087889789352717
+        },
+        {
+          "record_id": "va:111",
+          "target": 1,
+          "probability": 0.6500396791013107
+        },
+        {
+          "record_id": "va:112",
+          "target": 0,
+          "probability": 0.17488174678205987
+        },
+        {
+          "record_id": "va:113",
+          "target": 1,
+          "probability": 0.14579297420939494
+        },
+        {
+          "record_id": "va:114",
+          "target": 1,
+          "probability": 0.6008921854610401
+        },
+        {
+          "record_id": "va:115",
+          "target": 1,
+          "probability": 0.5581858067179236
+        },
+        {
+          "record_id": "va:116",
+          "target": 1,
+          "probability": 0.7496910998776377
+        },
+        {
+          "record_id": "va:117",
+          "target": 1,
+          "probability": 0.7596691660323015
+        },
+        {
+          "record_id": "va:118",
+          "target": 1,
+          "probability": 0.9265425328185183
+        },
+        {
+          "record_id": "va:119",
+          "target": 1,
+          "probability": 0.8941558583655267
+        },
+        {
+          "record_id": "va:120",
+          "target": 1,
+          "probability": 0.5548861878831278
+        },
+        {
+          "record_id": "va:121",
+          "target": 1,
+          "probability": 0.2978114452464376
+        },
+        {
+          "record_id": "va:122",
+          "target": 1,
+          "probability": 0.9731929945766531
+        },
+        {
+          "record_id": "va:123",
+          "target": 1,
+          "probability": 0.9183844271298038
+        },
+        {
+          "record_id": "va:124",
+          "target": 0,
+          "probability": 0.676289011641365
+        },
+        {
+          "record_id": "va:125",
+          "target": 1,
+          "probability": 0.26761622922820033
+        },
+        {
+          "record_id": "va:126",
+          "target": 1,
+          "probability": 0.6126231949585113
+        },
+        {
+          "record_id": "va:127",
+          "target": 1,
+          "probability": 0.7956558730477412
+        },
+        {
+          "record_id": "va:128",
+          "target": 1,
+          "probability": 0.9462459355410414
+        },
+        {
+          "record_id": "va:129",
+          "target": 0,
+          "probability": 0.36367458334094277
+        },
+        {
+          "record_id": "va:130",
+          "target": 0,
+          "probability": 0.6937554553664004
+        },
+        {
+          "record_id": "va:131",
+          "target": 1,
+          "probability": 0.25346977985563496
+        },
+        {
+          "record_id": "va:132",
+          "target": 1,
+          "probability": 0.6593601099252404
+        },
+        {
+          "record_id": "va:133",
+          "target": 1,
+          "probability": 0.6755737888037103
+        },
+        {
+          "record_id": "va:134",
+          "target": 0,
+          "probability": 0.3576067299251266
+        },
+        {
+          "record_id": "va:135",
+          "target": 1,
+          "probability": 0.9380287615303957
+        },
+        {
+          "record_id": "va:136",
+          "target": 0,
+          "probability": 0.38436707186195085
+        },
+        {
+          "record_id": "va:137",
+          "target": 1,
+          "probability": 0.23077436103804466
+        },
+        {
+          "record_id": "va:138",
+          "target": 1,
+          "probability": 0.32522939572241827
+        },
+        {
+          "record_id": "va:139",
+          "target": 0,
+          "probability": 0.2544878715953248
+        },
+        {
+          "record_id": "va:140",
+          "target": 1,
+          "probability": 0.5644964056795204
+        },
+        {
+          "record_id": "va:141",
+          "target": 0,
+          "probability": 0.9824618915390726
+        },
+        {
+          "record_id": "va:142",
+          "target": 1,
+          "probability": 0.25538089957826854
+        },
+        {
+          "record_id": "va:143",
+          "target": 1,
+          "probability": 0.28539629488221757
+        },
+        {
+          "record_id": "va:144",
+          "target": 1,
+          "probability": 0.9773483964266956
+        },
+        {
+          "record_id": "va:145",
+          "target": 0,
+          "probability": 0.25226872624163393
+        },
+        {
+          "record_id": "va:146",
+          "target": 0,
+          "probability": 0.15251298768002394
+        },
+        {
+          "record_id": "va:147",
+          "target": 0,
+          "probability": 0.880846377796089
+        },
+        {
+          "record_id": "va:148",
+          "target": 1,
+          "probability": 0.6344388511633007
+        },
+        {
+          "record_id": "va:149",
+          "target": 1,
+          "probability": 0.8987940170270862
+        },
+        {
+          "record_id": "va:150",
+          "target": 1,
+          "probability": 0.7370030834571304
+        },
+        {
+          "record_id": "va:151",
+          "target": 0,
+          "probability": 0.8407105808174146
+        },
+        {
+          "record_id": "va:152",
+          "target": 1,
+          "probability": 0.8882191883983467
+        },
+        {
+          "record_id": "va:153",
+          "target": 1,
+          "probability": 0.9132239816829015
+        },
+        {
+          "record_id": "va:154",
+          "target": 1,
+          "probability": 0.9442114117698689
+        },
+        {
+          "record_id": "va:155",
+          "target": 1,
+          "probability": 0.9282298505874542
+        },
+        {
+          "record_id": "va:156",
+          "target": 1,
+          "probability": 0.6220664417123307
+        },
+        {
+          "record_id": "va:157",
+          "target": 1,
+          "probability": 0.8507602780650013
+        },
+        {
+          "record_id": "va:158",
+          "target": 1,
+          "probability": 0.7720074603127421
+        },
+        {
+          "record_id": "va:159",
+          "target": 1,
+          "probability": 0.6704367444102615
+        },
+        {
+          "record_id": "va:160",
+          "target": 1,
+          "probability": 0.6351820545415471
+        },
+        {
+          "record_id": "va:161",
+          "target": 1,
+          "probability": 0.9541641804738359
+        },
+        {
+          "record_id": "va:162",
+          "target": 1,
+          "probability": 0.7457714569541337
+        },
+        {
+          "record_id": "va:163",
+          "target": 1,
+          "probability": 0.9088739524453442
+        },
+        {
+          "record_id": "va:164",
+          "target": 1,
+          "probability": 0.7440614930202987
+        },
+        {
+          "record_id": "va:165",
+          "target": 1,
+          "probability": 0.7764950652858782
+        },
+        {
+          "record_id": "va:166",
+          "target": 1,
+          "probability": 0.7247996307458742
+        },
+        {
+          "record_id": "va:167",
+          "target": 1,
+          "probability": 0.9595573544227621
+        },
+        {
+          "record_id": "va:168",
+          "target": 0,
+          "probability": 0.2355290529414832
+        },
+        {
+          "record_id": "va:169",
+          "target": 1,
+          "probability": 0.6935499156307935
+        },
+        {
+          "record_id": "va:170",
+          "target": 1,
+          "probability": 0.3846654035296432
+        },
+        {
+          "record_id": "va:171",
+          "target": 1,
+          "probability": 0.97104738700193
+        },
+        {
+          "record_id": "va:172",
+          "target": 0,
+          "probability": 0.15160510547137956
+        },
+        {
+          "record_id": "va:173",
+          "target": 1,
+          "probability": 0.9804645148122149
+        },
+        {
+          "record_id": "va:174",
+          "target": 1,
+          "probability": 0.43595233140180967
+        },
+        {
+          "record_id": "va:175",
+          "target": 0,
+          "probability": 0.15353173854075497
+        },
+        {
+          "record_id": "va:176",
+          "target": 0,
+          "probability": 0.7589208146402738
+        },
+        {
+          "record_id": "va:177",
+          "target": 1,
+          "probability": 0.8582013239587979
+        },
+        {
+          "record_id": "va:178",
+          "target": 1,
+          "probability": 0.7275153067838167
+        },
+        {
+          "record_id": "va:179",
+          "target": 1,
+          "probability": 0.8354370808372151
+        },
+        {
+          "record_id": "va:180",
+          "target": 1,
+          "probability": 0.72746344700271
+        },
+        {
+          "record_id": "va:181",
+          "target": 1,
+          "probability": 0.7418074417179605
+        },
+        {
+          "record_id": "va:182",
+          "target": 0,
+          "probability": 0.2893328954353918
+        },
+        {
+          "record_id": "va:183",
+          "target": 1,
+          "probability": 0.9434893395535131
+        },
+        {
+          "record_id": "va:184",
+          "target": 1,
+          "probability": 0.9405599847586832
+        },
+        {
+          "record_id": "va:185",
+          "target": 0,
+          "probability": 0.9377621245932508
+        },
+        {
+          "record_id": "va:186",
+          "target": 1,
+          "probability": 0.26632947373642346
+        },
+        {
+          "record_id": "va:187",
+          "target": 1,
+          "probability": 0.6938677674639582
+        },
+        {
+          "record_id": "va:189",
+          "target": 1,
+          "probability": 0.9375078152670678
+        },
+        {
+          "record_id": "va:190",
+          "target": 0,
+          "probability": 0.3668386544641999
+        },
+        {
+          "record_id": "va:191",
+          "target": 0,
+          "probability": 0.42203636208687
+        },
+        {
+          "record_id": "va:192",
+          "target": 1,
+          "probability": 0.9750912666499442
+        },
+        {
+          "record_id": "va:193",
+          "target": 1,
+          "probability": 0.93615060263462
+        },
+        {
+          "record_id": "va:194",
+          "target": 1,
+          "probability": 0.7924068668009374
+        },
+        {
+          "record_id": "va:195",
+          "target": 1,
+          "probability": 0.6988594457506315
+        },
+        {
+          "record_id": "va:196",
+          "target": 1,
+          "probability": 0.36834687187803744
+        },
+        {
+          "record_id": "va:197",
+          "target": 0,
+          "probability": 0.30851889175689146
+        },
+        {
+          "record_id": "va:198",
+          "target": 1,
+          "probability": 0.865446547196158
+        },
+        {
+          "record_id": "va:199",
+          "target": 0,
+          "probability": 0.7022991096980962
+        },
+        {
+          "record_id": "va:200",
+          "target": 1,
+          "probability": 0.459425726309494
+        }
+      ]
+    }
+  }
+}

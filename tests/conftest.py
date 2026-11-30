@@ -49,3 +49,14 @@ def clean_db():
 def client():
     """Test client fixture configured with test database."""
     return TestClient(app)
+
+
+@pytest.fixture
+def operator_client(monkeypatch):
+    """Explicit private-history configuration for persistence integration tests."""
+    from pydantic import SecretStr
+    from src.config import settings
+    key = 'test-only-history-operator-fixture-key-000000'
+    monkeypatch.setattr(settings, 'HISTORY_ENABLED', True)
+    monkeypatch.setattr(settings, 'HISTORY_API_KEY', SecretStr(key))
+    return TestClient(app, headers={'Authorization': f'Bearer {key}'})

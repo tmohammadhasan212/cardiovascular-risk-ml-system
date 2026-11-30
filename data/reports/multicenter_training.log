@@ -1,0 +1,17 @@
+  File "/Users/mohammd/Downloads/cardiovascular-risk-ml-system-main/.venv/lib/python3.12/site-packages/joblib/externals/loky/backend/context.py", line 264, in _count_physical_cores
+    cpu_count_physical = _count_physical_cores_darwin()
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mohammd/Downloads/cardiovascular-risk-ml-system-main/.venv/lib/python3.12/site-packages/joblib/externals/loky/backend/context.py", line 420, in _count_physical_cores_darwin
+    return int(cpu_info)
+           ^^^^^^^^^^^^^
+Nested fold 1/5: Logistic Regression, AUC=0.8640
+Nested fold 2/5: Support Vector Machine, AUC=0.7759
+Nested fold 3/5: Logistic Regression, AUC=0.8906
+Nested fold 4/5: K-Nearest Neighbors, AUC=0.9445
+Nested fold 5/5: Logistic Regression, AUC=0.8803
+combined: selected AdaBoost, test AUC=0.9099
+leave_out_cleveland: selected Random Forest, test AUC=0.8541
+leave_out_hungarian: selected Random Forest, test AUC=0.8792
+leave_out_switzerland: selected Logistic Regression, test AUC=0.7457
+leave_out_va: selected Logistic Regression, test AUC=0.7329
+Saved all reports to /Users/mohammd/Downloads/cardiovascular-risk-ml-system-main/data/reports/model_selection

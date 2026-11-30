@@ -1,0 +1,37 @@
+{
+  "task_id": "uci-heart-presence-v1",
+  "title": "Explainable Heart Disease Classification",
+  "task_type": "binary_disease_presence_classification",
+  "short_description": "Classify recorded disease-presence labels in historical UCI data.",
+  "research_question": "How do seven machine-learning families classify historical UCI disease-presence labels under nested source-mixture and excluded-center evaluation, with uncertainty and model explanations?",
+  "target_source": "UCI Heart Disease num label",
+  "target_mapping": {
+    "0": 0,
+    "1": 1,
+    "2": 1,
+    "3": 1,
+    "4": 1
+  },
+  "class_labels": {
+    "0": "Disease absent (model class)",
+    "1": "Disease present (model class)"
+  },
+  "target_timeframe": "recorded_assessment",
+  "prediction_horizon": null,
+  "score_calibrated": false,
+  "score_semantics": "Uncalibrated positive-label model output; not an individual disease probability or future-event probability.",
+  "score_band_cutoffs": [
+    0.35,
+    0.65
+  ],
+  "score_band_labels": {
+    "low": "Low model score",
+    "middle": "Middle model score",
+    "high": "High model score"
+  },
+  "score_band_semantics": "Display conventions computed before rounding; not validated clinical categories or action thresholds.",
+  "input_context": "All 13 recorded measurements include diagnostic test findings; this is not a pre-test screening model.",
+  "intended_use": "Retrospective research and educational demonstration",
+  "clinical_validity_established": false,
+  "source": "https://archive.ics.uci.edu/dataset/45/heart+disease"
+}

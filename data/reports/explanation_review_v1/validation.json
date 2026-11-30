@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "held_out_center_folds": 4,
+  "training_cases": 734,
+  "balanced_panel_cases": 32,
+  "all_explanations_checked": 320,
+  "grouped_attributions_checked": 4160,
+  "baseline_shap_cases_replayed": 32,
+  "permutation_drops_replayed": 2080,
+  "stability_pairs_recomputed": 1152,
+  "protected_historical_files_unchanged": 414,
+  "holdout_scored": false,
+  "external_scored": false,
+  "model_changed": false,
+  "maximum_additivity_residual": 1.1102230246251565e-16,
+  "source_hashes": {
+    "src/models/interpret.py": "01cd67921d5f35f00199a5a77634e1768a1f883d9d2d3faa39b87ae6c89b83d1",
+    "src/models/predict.py": "b90207b256d7fad545f0b24f5adbdaa23bc80ee05392c7e394be83d205b7dd12",
+    "src/models/release.py": "0caefd1b1790b50c820b20178eee628dd8d7815217f26730e54dcbd3dd98579b",
+    "src/models/explanation_review.py": "ba3591ff87c9bc69d9d5a56fe06d9dc7fc36fd070048928a57f47651997be649",
+    "src/models/plot_explanation_review.py": "2fe129e44f17f8e3938e96fc89c9639b58b7c79f0e979f2780487025119085fd",
+    "src/models/validate_explanation_review.py": "f80f4308049122e86f9f3bc8fa9bdb67c79443a7b9535e9f05dc86a1b85a342b",
+    "tests/test_explanation_review.py": "210ac108612ee3e1b6af27bc245af1c06f55dec7cd058a47e2b1a61b599903b5"
+  }
+}

@@ -1,0 +1,15 @@
+scheme,family,partitions,endpoint_hits,first_value_hits,last_value_hits
+held_out_site,AdaBoost,12,6,6,0
+held_out_site,Decision Tree,12,12,12,0
+held_out_site,Gradient Boosting,12,12,12,0
+held_out_site,K-Nearest Neighbors,12,6,0,6
+held_out_site,Logistic Regression,12,3,3,0
+held_out_site,Random Forest,12,11,11,0
+held_out_site,Support Vector Machine,12,0,0,0
+stratified_split,AdaBoost,15,0,0,0
+stratified_split,Decision Tree,15,5,5,0
+stratified_split,Gradient Boosting,15,0,0,0
+stratified_split,K-Nearest Neighbors,15,15,0,15
+stratified_split,Logistic Regression,15,0,0,0
+stratified_split,Random Forest,15,9,9,0
+stratified_split,Support Vector Machine,15,0,0,0

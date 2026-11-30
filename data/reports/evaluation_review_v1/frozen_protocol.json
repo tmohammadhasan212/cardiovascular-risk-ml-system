@@ -1,0 +1,137 @@
+{
+  "source_cohort": "data/processed/heart_disease_multicenter.csv",
+  "source_cohort_sha256": "8580b4a97bad755ff5c738432bcd7e801ad7abe451b4698ba87cda2d961c060b",
+  "source_partition_report": "data/reports/model_selection/combined.json",
+  "source_partition_report_sha256": "4149e210982b492412c91e35063a63d1a245379668c366dbbce18f8f8cb7f733",
+  "training_records": 734,
+  "reused_source_holdout_records": 184,
+  "experiment_id": "evaluation_review_v1",
+  "protocol_date": "2026-11-26",
+  "historical_audit": "data/reports/evaluation_review_v1/historical_audit.json",
+  "historical_audit_sha256": "b3cbd0c3c5dde3dabb97d7f30b0406dcee69079ddfa2371853fac90e36613702",
+  "active_model_sha256": "99b11097c1b0c905aecfa4b9ddf6065692ad4458ec88f50e5c0acd3cb6f0dfa8",
+  "features": [
+    "age",
+    "sex",
+    "cp",
+    "trestbps",
+    "chol",
+    "fbs",
+    "restecg",
+    "thalach",
+    "exang",
+    "oldpeak",
+    "slope",
+    "ca",
+    "thal"
+  ],
+  "model_grids": {
+    "Logistic Regression": {
+      "classifier__C": [
+        0.01,
+        0.1,
+        1.0,
+        10.0
+      ]
+    },
+    "K-Nearest Neighbors": {
+      "classifier__n_neighbors": [
+        3,
+        5,
+        11,
+        21
+      ]
+    },
+    "Decision Tree": {
+      "classifier__max_depth": [
+        2,
+        4,
+        6,
+        null
+      ]
+    },
+    "Random Forest": {
+      "classifier__max_depth": [
+        3,
+        6,
+        10,
+        null
+      ]
+    },
+    "Support Vector Machine": {
+      "classifier__C": [
+        0.01,
+        0.1,
+        1.0,
+        10.0
+      ]
+    },
+    "AdaBoost": {
+      "classifier__learning_rate": [
+        0.01,
+        0.1,
+        0.5,
+        1.0
+      ]
+    },
+    "Gradient Boosting": {
+      "classifier__learning_rate": [
+        0.01,
+        0.05,
+        0.1,
+        0.2
+      ]
+    }
+  },
+  "configurations_per_family": 4,
+  "family_count": 7,
+  "selection_metric": "Unweighted mean inner ROC-AUC; alphabetical family-name tie break. No selection using outer evaluations or best seed.",
+  "stratified_stability": {
+    "split_seeds": [
+      17,
+      42,
+      73
+    ],
+    "estimator_seed": 42,
+    "outer_folds": 5,
+    "inner_folds": 3,
+    "inner_seed_formula": "10000 + 10 * split_seed + outer_fold_number",
+    "interpretation": "Sensitivity to random target-stratified split; source centers mixed, conditional on this historical source mixture."
+  },
+  "site_stability": {
+    "estimator_seeds": [
+      17,
+      42,
+      73
+    ],
+    "outer_folds": 4,
+    "inner_folds": 3,
+    "interpretation": "Deterministic outer/inner leave-one-training-site-out; only supported estimator random states vary. No random-site-split claim."
+  },
+  "planned_outer_evaluations": 27,
+  "dummy_baseline": "DummyClassifier(strategy=prior) fitted only on outer training; same preprocessing pipeline, native decision; not an eighth model-selection competitor.",
+  "freeze": "Store selected-family decision, full inner memberships/results, selected pipeline and dummy before outer evaluation; verify selection file hash remains unchanged.",
+  "fold_validation": "Unique IDs/indices; nonnegative in-range one-dimensional integer positions; disjoint complete partition; both classes; exact feature overlap rejected; each row validation exactly once per repeat; site separation where required; holdout IDs forbidden.",
+  "metrics": [
+    "accuracy",
+    "balanced_accuracy",
+    "precision",
+    "recall",
+    "specificity",
+    "f1",
+    "roc_auc",
+    "brier_score",
+    "log_loss",
+    "confusion_counts"
+  ],
+  "summary": "For each seed/scheme show outer-fold mean and population SD, plus one pooled OOF confusion/decision summary. Across seeds show repeat means/SD/min/max descriptively. Pooled OOF AUC/logloss combines separately fitted model scores and is secondary. Repeats/folds are dependent, not independent patients; no inferential CI/p-value.",
+  "per_record_stability": "Within each scheme compare three selected OOF class decisions and score ranges per source row. Decision disagreements count descriptive cases, not fairness or causal evidence.",
+  "external_policy": "External cohort and external-performance reports are not read. Historical registry records previously documented schema-limited external status only.",
+  "holdout_policy": "184 previously exposed combined holdout records excluded from every current fit/tuning/score. No new metrics on that set, no fresh independent validation claim.",
+  "deployment": "No promotion or new final full-population model; active model and all historical source/cohort/report artifacts remain unchanged.",
+  "completion": "Technical evaluation workflow complete when isolation audit, repeated nested assessment, estimator-seed sensitivity, dummy baseline, recorded folds/frozen models, reproducibility checks, tests and corrected documentation are delivered. Fresh representative validation remains blocked by data availability; no overall scientific independence claim.",
+  "documentation_sources": [
+    "https://scikit-learn.org/stable/auto_examples/model_selection/plot_nested_cross_validation_iris.html",
+    "https://scikit-learn.org/stable/modules/cross_validation.html"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "automated_tests_passed": 91,
+  "new_tests": 12,
+  "features": [
+    "age",
+    "sex",
+    "fbs"
+  ],
+  "selected_model": "AdaBoost",
+  "source_training_records": 734,
+  "source_holdout_records": 184,
+  "external_records": 303,
+  "external_used_in_fitting": false,
+  "external_used_in_model_selection": false,
+  "primary_external_auc_bootstrap_reproduced": true,
+  "all_saved_test_probabilities_exactly_reproduced": true,
+  "nested_source_memberships_verified": true,
+  "csv_json_error_counts_consistent": true,
+  "frozen_selection_hash_matches": true,
+  "recorded_source_hashes_match": true,
+  "active_release_checksums_match": true,
+  "original_cleveland_artifacts_preserved": true,
+  "promoted_to_application": false,
+  "source_learning_inputs_match_frozen_csv": true,
+  "repeat_fit_selection_and_evaluation_identical": true
+}

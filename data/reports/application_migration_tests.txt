@@ -1,0 +1,90 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.0, pytest-8.3.5, pluggy-1.7.0 -- /Users/mohammd/Downloads/cardiovascular-risk-ml-system-main/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/mohammd/Downloads/cardiovascular-risk-ml-system-main
+configfile: pyproject.toml
+plugins: cov-7.1.0, anyio-4.16.0
+collecting ... collected 66 items
+
+tests/test_api.py::test_health_endpoint PASSED                           [  1%]
+tests/test_api.py::test_index_dashboard_view PASSED                      [  3%]
+tests/test_api.py::test_predict_patient_valid PASSED                     [  4%]
+tests/test_api.py::test_predict_patient_invalid_ranges PASSED            [  6%]
+tests/test_api.py::test_batch_prediction PASSED                          [  7%]
+tests/test_api.py::test_history_flow_and_export PASSED                   [  9%]
+tests/test_api.py::test_analytics_endpoints PASSED                       [ 10%]
+tests/test_application_migration.py::test_legacy_and_invalid_inputs_are_rejected[cp-0] PASSED [ 12%]
+tests/test_application_migration.py::test_legacy_and_invalid_inputs_are_rejected[slope-0] PASSED [ 13%]
+tests/test_application_migration.py::test_legacy_and_invalid_inputs_are_rejected[thal-1] PASSED [ 15%]
+tests/test_application_migration.py::test_legacy_and_invalid_inputs_are_rejected[thal-2] PASSED [ 16%]
+tests/test_application_migration.py::test_legacy_and_invalid_inputs_are_rejected[thal-4] PASSED [ 18%]
+tests/test_application_migration.py::test_legacy_and_invalid_inputs_are_rejected[thal-5] PASSED [ 19%]
+tests/test_application_migration.py::test_legacy_and_invalid_inputs_are_rejected[input_schema_version-legacy-ui-v1] PASSED [ 21%]
+tests/test_application_migration.py::test_legacy_and_invalid_inputs_are_rejected[chol-0] PASSED [ 22%]
+tests/test_application_migration.py::test_legacy_and_invalid_inputs_are_rejected[oldpeak-Infinity] PASSED [ 24%]
+tests/test_application_migration.py::test_explicit_schema_version_is_required_even_for_overlapping_codes PASSED [ 25%]
+tests/test_application_migration.py::test_active_prediction_and_probability_space_shap_match_saved_model PASSED [ 27%]
+tests/test_application_migration.py::test_background_and_global_summary_exclude_every_test_record PASSED [ 28%]
+tests/test_application_migration.py::test_corrupt_release_fails_closed PASSED [ 30%]
+tests/test_application_migration.py::test_analytics_uses_active_model_and_separate_site_experiments PASSED [ 31%]
+tests/test_application_migration.py::test_explanation_failure_is_explicit_without_fake_attributions PASSED [ 33%]
+tests/test_application_migration.py::test_legacy_history_is_preserved_and_exports_encoding_version PASSED [ 34%]
+tests/test_application_migration.py::test_legacy_training_cannot_overwrite_active_release PASSED [ 36%]
+tests/test_database.py::test_create_and_retrieve_prediction PASSED       [ 37%]
+tests/test_database.py::test_get_history_and_filtering PASSED            [ 39%]
+tests/test_database.py::test_delete_prediction_and_stats PASSED          [ 40%]
+tests/test_integration.py::test_full_clinical_lifecycle PASSED           [ 42%]
+tests/test_model_selection.py::test_all_seven_families_have_same_search_budget PASSED [ 43%]
+tests/test_model_selection.py::test_selection_ignores_outer_test_scores PASSED [ 45%]
+tests/test_model_selection.py::test_training_site_folds_hold_out_whole_sites PASSED [ 46%]
+tests/test_model_selection.py::test_nested_cv_keeps_outer_validation_out_of_all_inner_folds PASSED [ 48%]
+tests/test_model_selection.py::test_fitted_imputation_uses_training_values_and_roundtrips PASSED [ 50%]
+tests/test_model_selection.py::test_exact_feature_overlap_is_rejected PASSED [ 51%]
+tests/test_model_selection.py::test_partition_saves_seven_families_and_frozen_decision PASSED [ 53%]
+tests/test_model_selection.py::test_single_class_confusion_counts_and_undefined_auc PASSED [ 54%]
+tests/test_models.py::test_pipeline_artifact_exists_and_loads PASSED     [ 56%]
+tests/test_models.py::test_metadata_completeness PASSED                  [ 57%]
+tests/test_models.py::test_compute_classification_metrics PASSED         [ 59%]
+tests/test_models.py::test_prediction_engine_patient_inference PASSED    [ 60%]
+tests/test_models.py::test_model_explainer_global_and_local PASSED       [ 62%]
+tests/test_multicenter.py::test_official_counts_and_provenance PASSED    [ 63%]
+tests/test_multicenter.py::test_original_cleveland_matches_official_source_order PASSED [ 65%]
+tests/test_multicenter.py::test_invalid_target_fails_before_binarization[nan] PASSED [ 66%]
+tests/test_multicenter.py::test_invalid_target_fails_before_binarization[-1] PASSED [ 68%]
+tests/test_multicenter.py::test_invalid_target_fails_before_binarization[5] PASSED [ 69%]
+tests/test_multicenter.py::test_invalid_target_fails_before_binarization[0.5] PASSED [ 71%]
+tests/test_multicenter.py::test_invalid_target_fails_before_binarization[inf] PASSED [ 72%]
+tests/test_multicenter.py::test_invalid_target_fails_before_binarization[bad] PASSED [ 74%]
+tests/test_multicenter.py::test_legacy_loader_rejects_invalid_labels[nan] PASSED [ 75%]
+tests/test_multicenter.py::test_legacy_loader_rejects_invalid_labels[-1] PASSED [ 77%]
+tests/test_multicenter.py::test_legacy_loader_rejects_invalid_labels[5] PASSED [ 78%]
+tests/test_multicenter.py::test_legacy_loader_rejects_invalid_labels[0.5] PASSED [ 80%]
+tests/test_multicenter.py::test_legacy_loader_rejects_invalid_labels[bad] PASSED [ 81%]
+tests/test_multicenter.py::test_download_rejects_corruption PASSED       [ 83%]
+tests/test_multicenter.py::test_harmonization_is_explicit_and_does_not_mutate_raw PASSED [ 84%]
+tests/test_multicenter.py::test_duplicate_and_conflicting_labels_policy PASSED [ 86%]
+tests/test_multicenter.py::test_combined_split_is_reproducible_and_disjoint PASSED [ 87%]
+tests/test_multicenter.py::test_all_centers_are_held_out_and_transformable PASSED [ 89%]
+tests/test_multicenter.py::test_cross_site_match_removed_from_training_only PASSED [ 90%]
+tests/test_multicenter.py::test_all_missing_training_columns_are_supported PASSED [ 92%]
+tests/test_preprocessing.py::test_load_raw_dataset PASSED                [ 93%]
+tests/test_preprocessing.py::test_validate_dataset PASSED                [ 95%]
+tests/test_preprocessing.py::test_train_test_split_no_leakage PASSED     [ 96%]
+tests/test_preprocessing.py::test_preprocessor_pipeline_transformation PASSED [ 98%]
+tests/test_preprocessing.py::test_clinical_feature_engineer PASSED       [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/shap/plots/colors/_colors.py:55
+  /Users/mohammd/Downloads/cardiovascular-risk-ml-system-main/.venv/lib/python3.12/site-packages/shap/plots/colors/_colors.py:55: PendingDeprecationWarning: The set_bad function will be deprecated in a future version. Use cmap.with_extremes(bad=...) or Colormap(bad=...) instead.
+    red_blue.set_bad(gray_rgb, 1.0)
+
+.venv/lib/python3.12/site-packages/shap/plots/colors/_colors.py:56
+  /Users/mohammd/Downloads/cardiovascular-risk-ml-system-main/.venv/lib/python3.12/site-packages/shap/plots/colors/_colors.py:56: PendingDeprecationWarning: The set_over function will be deprecated in a future version. Use cmap.with_extremes(over=...) or Colormap(over=...) instead.
+    red_blue.set_over(gray_rgb, 1.0)
+
+.venv/lib/python3.12/site-packages/shap/plots/colors/_colors.py:57
+  /Users/mohammd/Downloads/cardiovascular-risk-ml-system-main/.venv/lib/python3.12/site-packages/shap/plots/colors/_colors.py:57: PendingDeprecationWarning: The set_under function will be deprecated in a future version. Use cmap.with_extremes(under=...) or Colormap(under=...) instead.
+    red_blue.set_under(gray_rgb, 1.0) # "under" is incorrectly used instead of "bad" in the scatter plot
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 66 passed, 3 warnings in 8.58s ========================

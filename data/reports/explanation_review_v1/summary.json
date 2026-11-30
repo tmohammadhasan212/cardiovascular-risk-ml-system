@@ -1,0 +1,10 @@
+{
+  "panel_cases": 32,
+  "explanation_runs": 320,
+  "maximum_additivity_residual": 1.1102230246251565e-16,
+  "median_case_top3_jaccard": 0.75,
+  "flag_low_top3_overlap": 0,
+  "flag_direction_changes": 0,
+  "median_case_signed_agreement": 1.0,
+  "case_maximum_absolute_change": 0.01883190806749286
+}

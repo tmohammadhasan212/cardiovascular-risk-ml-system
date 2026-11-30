@@ -1,0 +1,17 @@
+{
+  "tests_passed": 79,
+  "new_candidate_tests": 13,
+  "statlog_rows": 270,
+  "statlog_exact_feature_and_label_matches": 270,
+  "candidate_zali_rows": 303,
+  "accepted_new_training_rows": 0,
+  "existing_eligible_records": 918,
+  "active_model_training_rows": 734,
+  "active_model_test_rows": 184,
+  "repeat_audit_outputs_identical": true,
+  "artifact_and_main_data_protection": "covered by automated SHA-256 regression test",
+  "application_dependency_lock_unchanged": true,
+  "source_urls_in_manifest": true,
+  "row_level_overlap_evidence": "statlog_overlap.csv",
+  "candidate_ready_for_active_13_feature_inference": false
+}
