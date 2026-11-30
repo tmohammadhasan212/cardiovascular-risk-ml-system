@@ -10,7 +10,8 @@ score research holdout/external data.
 | --- | --- |
 | Tests and research integrity | Pinned Python 3.12 dependencies, optional workbook-reader tests, dependency consistency, JavaScript syntax, workflow validation, CI-tool checks, tracked-file secret/private-artifact checks, full application tests, document/result consistency and synthetic privacy/model-output regression |
 | Docker build and smoke test | Compose configuration, actual image build, three unchanged synthetic example outputs, default non-persistence, non-root/cache permissions, private-history authorization, explicit single/batch saves and named-volume ownership/persistence across container recreation |
-| CI required | Succeeds only if both preceding jobs succeed; failure, skip or cancellation cannot count as success |
+| Browser end-to-end | Real Chromium desktop/mobile workflows against isolated local servers and synthetic SQLite stores; real inference and response-loss-after-commit replay |
+| CI required | Succeeds only if all three preceding jobs succeed; failure, skip or cancellation cannot count as success |
 
 The Linux jobs use Ubuntu 24.04 and Python 3.12. Actions are pinned to verified
 commit IDs. Actionlint 1.7.12 and Gitleaks 8.30.1 are downloaded from their official
@@ -54,6 +55,9 @@ bash scripts/ci/check.sh
 docker compose config --quiet
 docker build -t cardio-ci:local .
 python scripts/ci/docker_smoke.py --image cardio-ci:local
+python -m pip install -r requirements-browser.txt
+python -m playwright install chromium
+python -m unittest discover -s e2e -v
 ```
 
 Where Compose is installed as the standalone binary, use
@@ -94,3 +98,25 @@ References: [GitHub workflow syntax](https://docs.github.com/en/actions/referenc
 [required status checks](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches),
 [Gitleaks configuration](https://github.com/gitleaks/gitleaks#configuration) and
 [actionlint](https://github.com/rhysd/actionlint).
+
+## Browser gate
+
+Playwright 1.64.1 runs five workflows in Chromium: desktop real-model/SHAP demo;
+private unlock, explicit save, CSV export, lock/reload; response loss after a real
+commit and same-key retry; mobile native validation/server-error recovery; and
+mobile private-history containment. Desktop is 1280×900 and mobile is 390×844.
+No product JavaScript or model results are replaced in successful-path tests.
+Only network-fault/error scenarios intercept requests.
+
+Each test launches its own loopback-only Uvicorn process with a newly generated
+synthetic operator key, pinned deployed model paths and a temporary database.
+No deployment URL, personal browser profile or user database is accepted. Processes
+and contexts are cleaned up. Logs and failure screenshots go only to
+`.ci-output/browser/`; private database files and browser traces/HARs are never
+uploaded. Failure server logs redact the synthetic key. The browser gate is part
+of `CI required`, so a browser failure blocks ordinary merging.
+
+These checks cover Chromium with two viewport sizes; they do not establish
+Safari/Firefox support, a complete accessibility audit, pixel-level visual
+regression or production network behavior. See [Playwright CI](https://playwright.dev/python/docs/ci)
+and [network interception](https://playwright.dev/python/docs/network).

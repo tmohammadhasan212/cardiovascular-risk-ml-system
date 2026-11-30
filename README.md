@@ -13,7 +13,8 @@
 ## Automated checks
 
 Automated checks are defined in [CI and local quality gates](docs/ci.md): tests,
-research-document consistency, tracked-file secret checks and Docker smoke tests.
+research-document consistency, tracked-file secret checks, Docker smoke tests and
+real Chromium desktop/mobile user flows.
 Origin is connected and hosted checks are active on the review branch. The main
 branch requires `CI required`; see that guide and
 [pull request 1](https://github.com/tmohammadhasan212/cardiovascular-risk-ml-system/pull/1).
