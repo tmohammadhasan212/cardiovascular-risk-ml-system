@@ -77,7 +77,7 @@ Tests use isolated databases. The task-definition validator checks three
 synthetic examples and preserved artifact hashes without scoring research
 holdouts or changing the user's history. Prior reports remain frozen evidence.
 
-## Privacy boundary (application 2.2.0)
+## Privacy boundary (application 2.3.0)
 
 Inference is public and non-persistent by default. Router-level authorization
 protects every history operation and explicit persistence. Private-mode startup

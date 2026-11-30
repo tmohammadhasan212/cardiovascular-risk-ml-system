@@ -10,6 +10,13 @@
 
 ---
 
+## Stable delivery
+
+Final software release: **2.3.0**. Start with the [handover report](docs/final_handover.md)
+for verified results, operating instructions, known limits and completion scope.
+The research demonstrator stabilization phase is closed; feature additions are
+separate future work. Clinical/independent validation remains unestablished.
+
 ## Automated checks
 
 Automated checks are defined in [CI and local quality gates](docs/ci.md): tests,
@@ -25,7 +32,7 @@ Runtime resilience is documented in [runtime reliability](docs/runtime_reliabili
 
 ## Private history and demo defaults
 
-Application 2.2.0 does not save submissions by default. Use synthetic examples.
+Application 2.3.0 does not save submissions by default. Use synthetic examples.
 Private history requires explicit server configuration and operator authorization;
 each save additionally requires `persist=true` or the unlocked dashboard's save
 checkbox. Existing history is preserved and inaccessible while disabled.

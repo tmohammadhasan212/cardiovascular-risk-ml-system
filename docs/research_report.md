@@ -144,7 +144,7 @@ Local Kernel SHAP contributions reconstruct the unrounded model output relative
 to the training reference; the global summary uses training records. Contributions
 are model associations, not causal determinants or protective effects.
 
-Application 2.2.0 does not save submissions by default. History reads/exports
+Application 2.3.0 does not save submissions by default. History reads/exports
 and explicit saves require configured operator authorization; see the
 [privacy contract](security_privacy.md). This access change does not change
 the model or scientific evidence.

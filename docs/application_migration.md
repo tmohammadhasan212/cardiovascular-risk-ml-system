@@ -64,7 +64,8 @@ training records, with the same training-only reference. It is precomputed durin
 packaging. The app labels the method, units, and summary sample size. Explanation
 failure produces an explicit unavailable status and empty contributions, never a
 fabricated fallback explanation. The score may still be displayed; persistence
-now additionally requires explicit authorized opt-in under application 2.2.0.
+requires explicit authorized opt-in, introduced in application 2.2.0 and
+retained in 2.3.0.
 
 The analytics tab shows active combined-test metrics, the seven-family training
 comparison, nested selection estimates, and four separately selected held-out-site
@@ -75,8 +76,8 @@ benchmark limitations and uncalibrated scores are visible in the UI.
 ## Verification at the migration checkpoint
 
 The counts and browser behavior below record the migration version, not the
-current suite or access policy. The latest full suite has 260 passing tests;
-application 2.2.0 requires operator authorization for history access and explicit
+current suite or access policy. The final application suite has 272 passing tests, plus 4 CI-tool and 5 browser
+cases; application 2.3.0 requires operator authorization for history access and explicit
 opt-in for saves. Docker
 was subsequently built and checked; see [the documentation audit](documentation_audit.md).
 
@@ -93,7 +94,7 @@ was subsequently built and checked; see [the documentation audit](documentation_
 - Browser console: no page errors observed. Temporary viewport override reset.
 - Browser checks used a separate temporary SQLite database containing synthetic
   sample profiles; the user's normal database was not modified.
-- `node --check`, `git diff --check`, and `docker-compose config --quiet` pass. The Docker image itself was not built.
+- `node --check`, `git diff --check`, and `docker-compose config --quiet` pass. The Docker image itself was not built at this historical migration checkpoint.
 
 Evidence: `data/reports/application_migration_tests.txt` and screenshots under
 `data/reports/application_migration/`. The research data/model hash checks confirm

@@ -1,4 +1,4 @@
-# REST API: Explainable Heart Disease Classification (application 2.2.0)
+# REST API: Explainable Heart Disease Classification (application 2.3.0)
 
 The application serves the packaged AdaBoost model `multicenter-app-1`. It was
 selected using the 734-record combined training partition and evaluated on 184

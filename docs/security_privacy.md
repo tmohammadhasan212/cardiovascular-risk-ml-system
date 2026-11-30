@@ -1,4 +1,4 @@
-# Private history and non-persistent research demo — application 2.2.0
+# Private history and non-persistent research demo — application 2.3.0
 
 The default application now classifies synthetic research examples without
 storing requests. Private history requires server-side opt-in, a configured
@@ -135,8 +135,8 @@ model weights and previous scientific artifacts are preserved.
 build and default-demo runtime check passed on 2026-11-29. Three synthetic outputs
 were unchanged, history remained disabled and no database was created. The
 process ran as UID 10001 with a writable plotting cache. See
-`data/reports/privacy_security_v1/docker_runtime.json`. Operator-mode persistence
-and Compose volume permissions inside a container have not been tested.
+`data/reports/privacy_security_v1/docker_runtime.json`. At that checkpoint, operator-mode persistence and container volume permissions
+had not yet been tested; see the final-release addendum for subsequent evidence.
 
 Evidence: `data/reports/privacy_security_v1/`. Reproduce application checks with:
 
@@ -150,3 +150,14 @@ docker-compose config --quiet
 Design references: [FastAPI security](https://fastapi.tiangolo.com/reference/security/),
 [FastAPI CORS](https://fastapi.tiangolo.com/tutorial/cors/) and
 [OWASP API security](https://owasp.org/API-Security/).
+
+## Final release addendum (2.3.0)
+
+The original 2.2.0 verification below is historical. Subsequent Docker CI
+verified authorized private-mode writes, ownership and persistence across
+container recreation, keyed replay, and backup/restore on a synthetic volume.
+Existing prediction/model-version columns and rows stay unchanged; private
+startup additionally creates prediction_receipts for keyed saved operations.
+Receipt and history writes commit atomically. Deletion clears response snapshots
+and retains minimal tombstones. See [request/recovery contract](idempotency_backup.md)
+and [final handover](final_handover.md) for the complete current scope.
