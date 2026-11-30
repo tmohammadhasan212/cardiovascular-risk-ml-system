@@ -1,10 +1,11 @@
 """FastAPI router for disease-label classification and batch demonstration."""
 
-from typing import List
-from fastapi import APIRouter, Depends, HTTPException, Body, status
+from typing import List, Optional
+from fastapi import APIRouter, Depends, HTTPException, Body, status, Header
 from src.config import settings
 from app.observability import record_error, safe_rollback
 from app.security import authorize_persistence
+from app.idempotency import execute_once
 from sqlalchemy.orm import Session
 
 from app.database.connection import get_db
@@ -31,14 +32,17 @@ router = APIRouter(prefix="/api/v1/predict", tags=["Prediction"], dependencies=[
 def predict_patient(
     patient_input: PatientInputSchema,
     persist: bool = False,
+    idempotency_key: Optional[str] = Header(None, min_length=16, max_length=128, pattern=r"^[A-Za-z0-9_-]+$"),
     db: Session = Depends(get_db),
     service: PredictionService = Depends(get_prediction_service),
 ):
     try:
-        result = service.process_patient_prediction(
-            db=db, patient_input=patient_input, persist=persist
-        )
+        action = lambda: service.process_patient_prediction(db=db, patient_input=patient_input, persist=persist, commit=not (persist and idempotency_key))
+        result = execute_once(db, idempotency_key if persist else None, "single", patient_input.model_dump(), action)
         return result
+    except HTTPException:
+        safe_rollback(db)
+        raise
     except Exception as exc:
         record_error("prediction_failed", exc)
         safe_rollback(db)
@@ -58,14 +62,17 @@ def predict_patient(
 def predict_batch(
     patients: List[PatientInputSchema] = Body(..., min_length=1, max_length=settings.MAX_BATCH_SIZE),
     persist: bool = False,
+    idempotency_key: Optional[str] = Header(None, min_length=16, max_length=128, pattern=r"^[A-Za-z0-9_-]+$"),
     db: Session = Depends(get_db),
     service: PredictionService = Depends(get_prediction_service),
 ):
     try:
-        results = service.process_batch_predictions(
-            db=db, patients=patients, persist=persist
-        )
+        action = lambda: service.process_batch_predictions(db=db, patients=patients, persist=persist, commit=not (persist and idempotency_key))
+        results = execute_once(db, idempotency_key if persist else None, "batch", [p.model_dump() for p in patients], action)
         return results
+    except HTTPException:
+        safe_rollback(db)
+        raise
     except Exception as exc:
         record_error("prediction_failed", exc)
         safe_rollback(db)

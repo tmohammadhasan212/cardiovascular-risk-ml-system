@@ -14,13 +14,20 @@ class PredictionService:
 
     @property
     def engine(self):
-        return get_prediction_engine()
+        from fastapi import HTTPException
+        from app.observability import record_error
+        try:
+            return get_prediction_engine()
+        except Exception as exc:
+            record_error("model_unavailable", exc)
+            raise HTTPException(503, "Prediction service is unavailable. Please retry later.", headers={"Retry-After": "5"}) from None
 
     def process_patient_prediction(
         self,
         db: Session,
         patient_input: PatientInputSchema,
         persist: bool = False,
+        commit: bool = True,
     ) -> Dict[str, Any]:
         """Run patient prediction, compute SHAP attributions, and persist record."""
         patient_dict = patient_input.to_features_dict()
@@ -36,6 +43,7 @@ class PredictionService:
                 db=db,
                 patient_data=patient_dict,
                 prediction_result=prediction_result,
+                commit=commit,
             )
             record_id = record.id
             created_at_str = record.created_at.isoformat() if record.created_at else None
@@ -50,6 +58,7 @@ class PredictionService:
         db: Session,
         patients: List[PatientInputSchema],
         persist: bool = False,
+        commit: bool = True,
     ) -> List[Dict[str, Any]]:
         """Run batch inference for multiple patient records."""
         results = [self.process_patient_prediction(db, patient, persist=False) for patient in patients]
@@ -58,7 +67,10 @@ class PredictionService:
                 records = [PredictionRepository.create_prediction(
                     db, patient.to_features_dict(), result, commit=False
                 ) for patient, result in zip(patients, results)]
-                db.commit()
+                if commit:
+                    db.commit()
+                else:
+                    db.flush()
                 for record, result in zip(records, results):
                     result["id"] = record.id
                     result["created_at"] = record.created_at.isoformat() if record.created_at else None
@@ -74,11 +86,4 @@ prediction_service = PredictionService()
 
 def get_prediction_service() -> PredictionService:
     """Retrieve singleton instance of PredictionService."""
-    from fastapi import HTTPException
-    from app.observability import record_error
-    try:
-        prediction_service.engine
-    except Exception as exc:
-        record_error("model_unavailable", exc)
-        raise HTTPException(503, "Prediction service is unavailable. Please retry later.", headers={"Retry-After": "5"}) from None
     return prediction_service
