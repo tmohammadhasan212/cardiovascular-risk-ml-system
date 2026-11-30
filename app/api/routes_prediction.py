@@ -3,6 +3,7 @@
 from typing import List
 from fastapi import APIRouter, Depends, HTTPException, Body, status
 from src.config import settings
+from app.observability import record_error, safe_rollback
 from app.security import authorize_persistence
 from sqlalchemy.orm import Session
 
@@ -38,8 +39,9 @@ def predict_patient(
             db=db, patient_input=patient_input, persist=persist
         )
         return result
-    except Exception:
-        db.rollback()
+    except Exception as exc:
+        record_error("prediction_failed", exc)
+        safe_rollback(db)
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Prediction could not be completed. Please retry.",
@@ -64,8 +66,9 @@ def predict_batch(
             db=db, patients=patients, persist=persist
         )
         return results
-    except Exception:
-        db.rollback()
+    except Exception as exc:
+        record_error("prediction_failed", exc)
+        safe_rollback(db)
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Batch prediction could not be completed. Please retry.",

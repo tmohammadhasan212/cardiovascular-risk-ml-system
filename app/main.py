@@ -1,6 +1,9 @@
 """FastAPI application factory, lifespan management, middleware, and route mounting."""
 
 from contextlib import asynccontextmanager
+from threading import BoundedSemaphore
+from uuid import uuid4
+from app.observability import record_error, request_id, safe_rollback
 from pathlib import Path
 from fastapi import FastAPI, Request, Depends
 from fastapi.exceptions import RequestValidationError
@@ -27,14 +30,18 @@ async def lifespan(app: FastAPI):
     """Lifespan event handler initializing DB tables and preloading ML model."""
     if settings.HISTORY_ENABLED:
         print("Initializing private history tables...")
-        init_db()
+        try:
+            init_db()
+        except Exception as exc:
+            record_error("database_startup_failed", exc)
+            raise RuntimeError("Private history initialization failed") from None
 
     print("Preloading Machine Learning inference pipeline...")
     try:
         engine = get_prediction_engine()
         print(f"Model successfully loaded: {engine.metadata.get('model_name')}")
-    except Exception as e:
-        print(f"Warning: Could not preload model on startup: {e}")
+    except Exception as exc:
+        record_error("model_startup_failed", exc)
 
     yield
     print("Application shutdown complete.")
@@ -84,15 +91,17 @@ def health_check(db: Session = Depends(get_db)):
     """Report actual required dependencies without disclosing exception details."""
     try:
         model_loaded = get_prediction_engine().pipeline is not None
-    except Exception:
+    except Exception as exc:
+        record_error("model_health_failed", exc)
         model_loaded = False
     connected = None
     if settings.HISTORY_ENABLED:
         try:
             db.execute(text("SELECT 1"))
             connected = True
-        except Exception:
-            db.rollback()
+        except Exception as exc:
+            record_error("database_health_failed", exc)
+            safe_rollback(db)
             connected = False
     ready = model_loaded and connected is not False
     payload = {"status": "ok" if ready else "unavailable", "model_loaded": model_loaded,
@@ -130,13 +139,34 @@ async def safe_validation_error(request, exc):
 
 @app.exception_handler(Exception)
 async def safe_unhandled_error(request, exc):
+    record_error("request_failed", exc)
     return JSONResponse(status_code=500, content={"detail": "The request could not be completed. Please retry."},
                         headers={"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"})
 
 
+prediction_slots = BoundedSemaphore(settings.MAX_CONCURRENT_PREDICTIONS)
+
+
 @app.middleware("http")
 async def privacy_headers(request: Request, call_next):
-    response = await call_next(request)
+    identifier = uuid4().hex
+    token = request_id.set(identifier)
+    inference = request.method == "POST" and request.url.path.rstrip("/") in ("/api/v1/predict", "/api/v1/predict/batch")
+    admitted = not inference or prediction_slots.acquire(blocking=False)
+    try:
+        if not admitted:
+            response = JSONResponse(status_code=503, content={"detail": "Prediction service is busy. Please retry later."}, headers={"Retry-After": "2"})
+        else:
+            try:
+                response = await call_next(request)
+            except Exception as exc:
+                # Catch before the server can log a traceback with private values.
+                response = await safe_unhandled_error(request, exc)
+    finally:
+        if inference and admitted:
+            prediction_slots.release()
+        request_id.reset(token)
+    response.headers["X-Request-ID"] = identifier
     if request.url.path in ("/", "/health") or request.url.path.startswith("/api/"):
         response.headers["Cache-Control"] = "no-store"
     response.headers["X-Content-Type-Options"] = "nosniff"
