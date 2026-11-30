@@ -32,6 +32,8 @@ class Settings(BaseSettings):
     HISTORY_ENABLED: bool = False
     HISTORY_API_KEY: SecretStr | None = None
     CORS_ORIGINS: List[str] = Field(default_factory=list)
+    MAX_CONCURRENT_PREDICTIONS: int = Field(2, ge=1, le=16)
+    SQLITE_BUSY_TIMEOUT_SECONDS: float = Field(5, gt=0, le=30)
     MAX_BATCH_SIZE: int = Field(20, ge=1, le=100)
 
     @model_validator(mode="after")

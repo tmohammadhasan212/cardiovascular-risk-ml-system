@@ -62,8 +62,8 @@ and macOS arm64, the checked environments. Git-tracked files include staged new
 files, so add intended new source files before running the tracked-tree gate.
 Do not add local credentials or private history.
 
-The application suite and CI-tool tests are separate: the existing application
-suite has 260 tests; the CI-tool runner additionally checks private/public paths
+The application suite and CI-tool tests are separate: the application
+suite has 264 tests after runtime reliability checks; the CI-tool runner additionally checks private/public paths
 and real-scanner behavior. These are test cases, not research sample counts.
 
 ## Hosted activation and merge enforcement

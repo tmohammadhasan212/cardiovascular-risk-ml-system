@@ -163,3 +163,11 @@ omit raw inputs; server failures omit private diagnostics. CORS defaults off,
 and private responses are not cached. `/health` reports a real database check in
 private mode, null when storage is disabled, and 503 for failed readiness.
 See [configuration, compatibility and limits](security_privacy.md).
+
+## Runtime failures and admission
+
+Responses carry a server-generated `X-Request-ID`. Missing model and saturated
+inference capacity return generic 503 responses with `Retry-After`. Unexpected
+failures return sanitized 500 responses. See [runtime reliability](runtime_reliability.md)
+for per-process capacity, SQLite lock waiting and dashboard timeout semantics.
+A client timeout does not prove that an explicit save was cancelled.

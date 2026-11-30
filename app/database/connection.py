@@ -9,7 +9,7 @@ from src.config import settings
 # Configure SQLite or PostgreSQL engine
 connect_args = {}
 if settings.DATABASE_URL.startswith("sqlite"):
-    connect_args = {"check_same_thread": False}
+    connect_args = {"check_same_thread": False, "timeout": settings.SQLITE_BUSY_TIMEOUT_SECONDS}
 
 engine = create_engine(
     settings.DATABASE_URL,

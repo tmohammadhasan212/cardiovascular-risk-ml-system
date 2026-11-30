@@ -12,8 +12,9 @@ from src.models.predict import get_prediction_engine
 class PredictionService:
     """Orchestrates disease-label classification, score explanations and persistence."""
 
-    def __init__(self):
-        self.engine = get_prediction_engine()
+    @property
+    def engine(self):
+        return get_prediction_engine()
 
     def process_patient_prediction(
         self,
@@ -73,4 +74,11 @@ prediction_service = PredictionService()
 
 def get_prediction_service() -> PredictionService:
     """Retrieve singleton instance of PredictionService."""
+    from fastapi import HTTPException
+    from app.observability import record_error
+    try:
+        prediction_service.engine
+    except Exception as exc:
+        record_error("model_unavailable", exc)
+        raise HTTPException(503, "Prediction service is unavailable. Please retry later.", headers={"Retry-After": "5"}) from None
     return prediction_service

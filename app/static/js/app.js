@@ -121,13 +121,16 @@ async function submitPrediction() {
   const errorBox = document.getElementById("prediction-error");
   errorBox.hidden = true;
   document.getElementById("prediction-result-card").style.display = "none";
+  const save = document.getElementById("save-prediction")?.checked ?? false;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 60000);
   try {
-    const save = document.getElementById("save-prediction")?.checked ?? false;
     if (save && !historyAccessKey) throw new Error("Unlock private history before saving.");
     const response = await fetch(save ? "/api/v1/predict?persist=true" : "/api/v1/predict", {
       method: "POST",
       headers: { "Content-Type": "application/json", ...(save ? historyHeaders() : {}) },
       body: JSON.stringify(payload),
+      signal: controller.signal,
     });
 
     if (!response.ok) {
@@ -139,9 +142,12 @@ async function submitPrediction() {
     const data = await response.json();
     renderPredictionResult(data);
   } catch (error) {
-    errorBox.textContent = `Prediction could not be completed. ${error.message}`;
+    errorBox.textContent = error.name === "AbortError"
+      ? "The request timed out. " + (save ? "Saving may have completed; check history before submitting again." : "Please retry later.")
+      : `Prediction could not be completed. ${error.message}` + (save ? " Check history before submitting again; saving may have completed." : "");
     errorBox.hidden = false;
   } finally {
+    clearTimeout(timeout);
     submitBtn.disabled = false;
     submitBtn.textContent = "Classify Record";
   }
