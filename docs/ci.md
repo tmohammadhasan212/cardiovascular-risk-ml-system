@@ -74,11 +74,14 @@ and real-scanner behavior. These are test cases, not research sample counts.
 
 Origin is now connected to
 [tmohammadhasan212/cardiovascular-risk-ml-system](https://github.com/tmohammadhasan212/cardiovascular-risk-ml-system).
-The reviewed changes are published on `codex/research-integrity-ci` in
-[pull request 1](https://github.com/tmohammadhasan212/cardiovascular-risk-ml-system/pull/1).
-Hosted push and pull-request runs are active; see the
+The initial research/CI changes were merged in
+[pull request 1](https://github.com/tmohammadhasan212/cardiovascular-risk-ml-system/pull/1),
+followed by runtime and saved-history recovery changes in PRs 2 and 3. Hosted
+push and pull-request checks already run on main and review branches; see the
 [Actions results](https://github.com/tmohammadhasan212/cardiovascular-risk-ml-system/actions).
-The workflow reaches the default branch when this PR is merged.
+The additional browser gate is proposed in
+[pull request 4](https://github.com/tmohammadhasan212/cardiovascular-risk-ml-system/pull/4)
+and reaches main when that PR is merged.
 
 The `main` branch now requires the **CI required** check from the GitHub Actions
 app (15368), with strict up-to-date checking and administrator enforcement.
