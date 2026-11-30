@@ -17,3 +17,4 @@ python scripts/ci/repository_guard.py 2>&1 | tee .ci-output/repository-guard.log
 python -m pytest tests/ --junitxml=.ci-output/tests.xml 2>&1 | tee .ci-output/tests.txt
 python -m src.audit_documentation --output-dir .ci-output/documentation 2>&1 | tee .ci-output/documentation.log
 python -m src.validate_privacy_security --output-dir .ci-output/privacy 2>&1 | tee .ci-output/privacy.log
+python -m src.validate_final_release 2>&1 | tee .ci-output/final-release.log

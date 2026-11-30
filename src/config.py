@@ -20,7 +20,7 @@ class Settings(BaseSettings):
 
     # Application settings
     APP_NAME: str = PROJECT_TITLE
-    APP_VERSION: str = "2.2.0"
+    APP_VERSION: str = "2.3.0"
     APP_ENV: str = "development"
     DEBUG: bool = False
     PORT: int = 8000

@@ -1,6 +1,7 @@
 # Documentation reconciliation after research weaknesses 1–10
 
-Reviewed on 2026-11-29. The current scientific account is
+Historical reconciliation checkpoint reviewed on 2026-11-29.
+For the final 2.3.0 state and current test counts see [handover](final_handover.md). The current scientific account is
 [research_report.md](research_report.md); study-specific reports retain their
 original populations, model procedures and evidence checkpoints. Addressing a
 missing analysis does not mean the model's accuracy increased or every scientific
@@ -21,7 +22,7 @@ limitation disappeared.
 | Repeated selected-procedure balanced accuracy | 0.8004 / 0.7233 | Same repeated procedure and design order |
 | Single-seed selected full13 AUC, mixture / excluded center | 0.8701 / 0.7852 | Matched baseline for weaknesses 8–10 |
 | Single-seed selected full13 balanced accuracy | 0.8069 / 0.7201 | Different summary from the three-repeat evaluation |
-| Latest recorded complete test suite | 260 passed, 6 warnings | Documentation-audit checkpoint on application 2.2.0; study counts are historical |
+| Historical documentation-audit test suite | 260 passed, 6 warnings | Documentation-audit checkpoint on application 2.2.0; study counts are historical |
 
 The 303-row original Cleveland artifact overlaps the expanded source cohort.
 The separate 303-row external cohort was evaluated only with age/sex/fbs; it is

@@ -79,9 +79,9 @@ The initial research/CI changes were merged in
 followed by runtime and saved-history recovery changes in PRs 2 and 3. Hosted
 push and pull-request checks already run on main and review branches; see the
 [Actions results](https://github.com/tmohammadhasan212/cardiovascular-risk-ml-system/actions).
-The additional browser gate is proposed in
+The additional browser gate was merged in
 [pull request 4](https://github.com/tmohammadhasan212/cardiovascular-risk-ml-system/pull/4)
-and reaches main when that PR is merged.
+and is required on main.
 
 The `main` branch now requires the **CI required** check from the GitHub Actions
 app (15368), with strict up-to-date checking and administrator enforcement.

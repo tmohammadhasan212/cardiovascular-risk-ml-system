@@ -1,0 +1,10 @@
+test_committed_response_loss_reuses_key_without_duplicate (test_browser.BrowserFlows.test_committed_response_loss_reuses_key_without_duplicate) ... ok
+test_demo_desktop_real_model_and_explanations (test_browser.BrowserFlows.test_demo_desktop_real_model_and_explanations) ... ok
+test_demo_mobile_form_validation_and_retryable_error (test_browser.BrowserFlows.test_demo_mobile_form_validation_and_retryable_error) ... ok
+test_mobile_private_controls_and_history_are_contained (test_browser.BrowserFlows.test_mobile_private_controls_and_history_are_contained) ... ok
+test_private_explicit_save_export_lock_and_reload (test_browser.BrowserFlows.test_private_explicit_save_export_lock_and_reload) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 79.730s
+
+OK
