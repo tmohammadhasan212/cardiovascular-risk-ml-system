@@ -23,6 +23,7 @@ thesis/
 notebooks/
 experiments/
 tests/
+e2e/
 models/*
 !models/deployed/
 !models/deployed/**
