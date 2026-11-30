@@ -1,3 +1,4 @@
+const pendingSaveKeys = new Map(); // Page-memory only; retained on uncertain saves.
 let historyAccessKey = "";
 
 /**
@@ -126,9 +127,11 @@ async function submitPrediction() {
   const timeout = setTimeout(() => controller.abort(), 60000);
   try {
     if (save && !historyAccessKey) throw new Error("Unlock private history before saving.");
+    const fingerprint = JSON.stringify(payload);
+    if (save && !pendingSaveKeys.has(fingerprint)) pendingSaveKeys.set(fingerprint, Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, "0")).join(""));
     const response = await fetch(save ? "/api/v1/predict?persist=true" : "/api/v1/predict", {
       method: "POST",
-      headers: { "Content-Type": "application/json", ...(save ? historyHeaders() : {}) },
+      headers: { "Content-Type": "application/json", ...(save ? { ...historyHeaders(), "Idempotency-Key": pendingSaveKeys.get(fingerprint) } : {}) },
       body: JSON.stringify(payload),
       signal: controller.signal,
     });
@@ -140,6 +143,7 @@ async function submitPrediction() {
     }
 
     const data = await response.json();
+    if (save) pendingSaveKeys.delete(fingerprint);
     renderPredictionResult(data);
   } catch (error) {
     errorBox.textContent = error.name === "AbortError"

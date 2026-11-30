@@ -3,9 +3,9 @@
 import json
 from typing import Any, Dict, List, Optional
 from sqlalchemy import desc, func
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, load_only
 
-from app.database.models import ModelVersion, PredictionRecord
+from app.database.models import ModelVersion, PredictionRecord, PredictionReceipt
 
 
 class PredictionRepository:
@@ -95,6 +95,11 @@ class PredictionRepository:
         )
         if not record:
             return False
+        for receipt in db.query(PredictionReceipt).options(load_only(PredictionReceipt.key_hash, PredictionReceipt.record_ids)).filter(PredictionReceipt.deleted.is_(False)):
+            if prediction_id in json.loads(receipt.record_ids or "[]"):
+                receipt.response_json = None
+                receipt.record_ids = None
+                receipt.deleted = True
         db.delete(record)
         db.commit()
         return True

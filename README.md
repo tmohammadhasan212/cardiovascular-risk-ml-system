@@ -18,6 +18,8 @@ Origin is connected and hosted checks are active on the review branch. The main
 branch requires `CI required`; see that guide and
 [pull request 1](https://github.com/tmohammadhasan212/cardiovascular-risk-ml-system/pull/1).
 
+Saved-request replay and recovery are documented in [idempotency and backups](docs/idempotency_backup.md).
+
 Runtime resilience is documented in [runtime reliability](docs/runtime_reliability.md).
 
 ## Private history and demo defaults
@@ -156,7 +158,7 @@ fixed-incumbent controls. The basic6 research gate fails overall; the active
 
 For the reconciled ten-study result index and population-specific numbers, see
 [the documentation audit](docs/documentation_audit.md). Study test counts are
-historical snapshots; the latest full suite recorded **264 passing tests**.
+historical snapshots; the latest full suite recorded **272 passing tests**.
 
 ## 1. Project Overview & Research Motivation
 

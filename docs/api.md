@@ -171,3 +171,10 @@ inference capacity return generic 503 responses with `Retry-After`. Unexpected
 failures return sanitized 500 responses. See [runtime reliability](runtime_reliability.md)
 for per-process capacity, SQLite lock waiting and dashboard timeout semantics.
 A client timeout does not prove that an explicit save was cancelled.
+
+## Idempotent explicit saves
+
+Authorized saved single/batch requests accept `Idempotency-Key`; identical keyed
+retries return the original response. Conflicts return 409; a deleted original
+result returns 410. Keys never authorize access. Older unkeyed clients retain
+their previous behavior. See [request replay and recovery](idempotency_backup.md).

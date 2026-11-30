@@ -22,6 +22,7 @@ RUN pip install --no-cache-dir --upgrade pip && \
 COPY app ./app
 COPY src ./src
 COPY models/deployed ./models/deployed
+COPY scripts/history_backup.py ./scripts/history_backup.py
 
 # Preload font cache and verify setup
 RUN python -c "import sklearn, shap, fastapi, sqlalchemy; print('Container dependencies verified.')"

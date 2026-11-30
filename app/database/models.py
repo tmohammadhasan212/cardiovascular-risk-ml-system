@@ -87,3 +87,13 @@ class ModelVersion(Base):
     dataset_version = Column(String(50), default="UCI Cleveland 14-attr")
     metrics = Column(Text, nullable=True)  # JSON-encoded test & CV metrics
     is_active = Column(Boolean, default=True)
+
+
+class PredictionReceipt(Base):
+    """Private durable deduplication receipt, committed with its prediction rows."""
+    __tablename__ = "prediction_receipts"
+    key_hash = Column(String(64), primary_key=True)
+    request_hash = Column(String(64), nullable=False)
+    response_json = Column(Text, nullable=True)
+    record_ids = Column(Text, nullable=True)
+    deleted = Column(Boolean, nullable=False, default=False)

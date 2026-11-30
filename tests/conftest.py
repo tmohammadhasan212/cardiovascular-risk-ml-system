@@ -7,7 +7,7 @@ from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
 from app.database.connection import Base, get_db
-from app.database.models import ModelVersion, PredictionRecord  # noqa: F401
+from app.database.models import ModelVersion, PredictionRecord, PredictionReceipt  # noqa: F401
 from app.main import app
 
 # Single shared in-memory test database with StaticPool
@@ -38,6 +38,7 @@ app.dependency_overrides[get_db] = override_get_db
 def clean_db():
     """Clear database records before each test to maintain state isolation."""
     db = TestingSessionLocal()
+    db.query(PredictionReceipt).delete()
     db.query(PredictionRecord).delete()
     db.query(ModelVersion).delete()
     db.commit()

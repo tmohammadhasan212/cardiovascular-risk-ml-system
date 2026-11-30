@@ -61,8 +61,10 @@ def main():
             time.sleep(1)
         raise TimeoutError('Container did not become ready')
 
-    def request(base, path, payload=None, authorization=None):
+    def request(base, path, payload=None, authorization=None, idempotency=None):
         headers = {'Content-Type': 'application/json'}
+        if idempotency:
+            headers['Idempotency-Key'] = idempotency
         if authorization:
             headers['Authorization'] = 'Bearer ' + authorization
         body = json.dumps(payload).encode() if payload is not None else None
@@ -103,8 +105,11 @@ def main():
         assert key.encode() not in request(base, '/')[2]
         status, _, body = request(base, '/api/v1/predict', payload, key)
         assert status == 200 and json.loads(body)['id'] is None
-        status, _, body = request(base, '/api/v1/predict?persist=true', payload, key)
+        request_key = 'docker-synthetic-single-001'
+        status, _, body = request(base, '/api/v1/predict?persist=true', payload, key, request_key)
         assert status == 200 and json.loads(body)['id'] is not None
+        saved = json.loads(body)
+        assert json.loads(request(base, '/api/v1/predict?persist=true', payload, key, request_key)[2]) == saved
         status, _, body = request(base, '/api/v1/predict/batch?persist=true', [payload, payload], key)
         assert status == 200 and len(json.loads(body)) == 2
         assert all(row['id'] is not None for row in json.loads(body))
@@ -114,8 +119,21 @@ def main():
         checks['operator_authorization_and_explicit_saves'] = True
         assert docker('exec', private, 'stat', '-c', '%a:%u', '/app/private') == '700:10001'
         docker('stop', private)
-        _, base = start('reopened', private=True)
+        reopened, base = start('reopened', private=True)
         assert json.loads(request(base, '/api/v1/history', authorization=key)[2])['total'] == 3
+        assert json.loads(request(base, '/api/v1/predict?persist=true', payload, key, request_key)[2]) == saved
+        checks['durable_idempotent_replay'] = True
+        docker('exec', reopened, 'python', 'scripts/history_backup.py', 'backup',
+               '--source', '/app/private/history.db', '--destination', '/app/private/snapshot.sqlite3')
+        docker('exec', reopened, 'python', 'scripts/history_backup.py', 'restore',
+               '--source', '/app/private/snapshot.sqlite3', '--destination', '/app/private/recovery.sqlite3')
+        count = docker('exec', reopened, 'python', '-c',
+            'import sqlite3; c=sqlite3.connect("file:/app/private/recovery.sqlite3?mode=ro",uri=True); '
+            'assert c.execute("SELECT count(*) FROM prediction_receipts").fetchone()[0]==1; '
+            'print(c.execute("SELECT count(*) FROM prediction_records").fetchone()[0])')
+        assert count == '3'
+        assert docker('exec', reopened, 'stat', '-c', '%a', '/app/private/recovery.sqlite3') == '600'
+        checks['private_backup_and_restore'] = True
         checks['named_volume_permissions_and_persistence_across_recreation'] = True
         report['status'] = 'passed'
     finally:
