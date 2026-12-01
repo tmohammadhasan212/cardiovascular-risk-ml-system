@@ -1,4 +1,4 @@
-# Weakness 10 — diagnostic information-availability comparison
+# diagnostic information-availability comparison
 
 > Evidence checkpoint: test counts and preserved-file counts on this page refer
 > to this study’s saved run, not the latest project suite. See the

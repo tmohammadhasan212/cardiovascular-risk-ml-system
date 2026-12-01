@@ -1,0 +1,22 @@
+{
+  "sources": [
+    {
+      "path": "models/deployed/multicenter-app-1/metadata.json",
+      "sha256": "729a35e9d6bd5047271c30f4cd8b0456780a6d1b5cda49a1a46d7335b3a9b4ef"
+    },
+    {
+      "path": "data/reports/statistical_review_v1/conditional_metric_intervals.csv",
+      "sha256": "9e9b09a5073496495d7983aabe1bc70ee277ec2cfdd82a42373e13e0f00468ee"
+    },
+    {
+      "path": "data/reports/evaluation_review_v1/repeat_metrics.csv",
+      "sha256": "3bbba26aa74ed29dab70e24ad12a3bebef0c953fb89c145c4cf7822fedca8166"
+    },
+    {
+      "path": "data/reports/statistical_review_v1/frozen_protocol.json",
+      "sha256": "2dbf429d6c760d746f5253a8bb6543964a5c26817c1b49adf02cdab625a325b6"
+    }
+  ],
+  "figure_sha256": "18fe4e747c511de9c5724e560acba835fd9cf4af977e091026ce66cc73543cbe",
+  "scope": "Saved family-procedure AUC points and conditional intervals; source and image integrity, not cross-platform pixel equivalence"
+}

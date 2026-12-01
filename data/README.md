@@ -64,3 +64,13 @@ native classes. Score bands are conventions, not future cardiovascular-risk tier
 Dataset provenance, checksums, access and licensing notes are recorded in the
 source/acquisition protocols. UCI identifies the Heart Disease dataset license
 as CC BY 4.0. The repository's MIT software license does not replace dataset terms.
+
+## Dataset citation
+
+Janosi, A., Steinbrunn, W., Pfisterer, M., & Detrano, R. (1989).
+*Heart Disease* [Dataset]. UCI Machine Learning Repository.
+[DOI: 10.24432/C52P4X](https://doi.org/10.24432/C52P4X).
+UCI lists creators Andras Janosi, William Steinbrunn, Matthias Pfisterer and
+Robert Detrano, and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Citation and licence checked against the [source page](https://archive.ics.uci.edu/dataset/45/heart+disease)
+on 2026-12-01. The software's MIT licence does not replace these attribution terms.

@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite this software using the metadata below; cite the UCI dataset separately."
+title: "Explainable Heart Disease Classification"
+type: software
+authors:
+  - family-names: Talebi
+    given-names: Mohammad Hasan
+version: 2.3.0
+date-released: 2026-11-30
+license: MIT
+repository-code: "https://github.com/tmohammadhasan212/cardiovascular-risk-ml-system"
+url: "https://github.com/tmohammadhasan212/cardiovascular-risk-ml-system/releases/tag/v2.3.0"
+commit: 7bc502d14ba5a9675c733e8b472cd5a51e362d72

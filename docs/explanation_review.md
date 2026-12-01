@@ -1,4 +1,4 @@
-# Weakness 7 — validated explanations and source-only stability audit
+# validated explanations and source-only stability audit
 
 > Evidence checkpoint: test counts and preserved-file counts on this page refer
 > to this study’s saved run, not the latest project suite. See the

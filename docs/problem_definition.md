@@ -1,4 +1,4 @@
-# Weakness 5 — explicit disease-presence classification task
+# explicit disease-presence classification task
 
 The current project title is **Explainable Heart Disease Classification**. The
 canonical task identifier is `uci-heart-presence-v1`. Application 2.1.0 introduced

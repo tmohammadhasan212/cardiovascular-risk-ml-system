@@ -1,4 +1,4 @@
-# Weakness 9 — demographic performance and disparity assessment
+# demographic performance and disparity assessment
 
 > Evidence checkpoint: test counts and preserved-file counts on this page refer
 > to this study’s saved run, not the latest project suite. See the

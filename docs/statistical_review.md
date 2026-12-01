@@ -1,4 +1,4 @@
-# Weakness 4 — exploratory uncertainty and paired statistical comparisons
+# exploratory uncertainty and paired statistical comparisons
 
 > Evidence checkpoint: test counts and preserved-file counts on this page refer
 > to this study’s saved run, not the latest project suite. See the

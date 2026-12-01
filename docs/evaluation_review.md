@@ -1,4 +1,4 @@
-# Weakness 2 — evaluation audit and stability
+# evaluation audit and stability
 
 > Evidence checkpoint: test counts and preserved-file counts on this page refer
 > to this study’s saved run, not the latest project suite. See the

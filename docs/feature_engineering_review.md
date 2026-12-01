@@ -1,4 +1,4 @@
-# Weakness 8 — nested feature engineering and ablation study
+# nested feature engineering and ablation study
 
 > Evidence checkpoint: test counts and preserved-file counts on this page refer
 > to this study’s saved run, not the latest project suite. See the
