@@ -9,6 +9,8 @@ export MPLCONFIGDIR="${TMPDIR:-/tmp}/cardio-ci-mpl"
 export LOKY_MAX_CPU_COUNT=2
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 
+make check-headline
+python scripts/check_docs_navigation.py
 python -m pip check
 node --check app/static/js/app.js
 .ci-tools/actionlint -shellcheck= .github/workflows/ci.yml

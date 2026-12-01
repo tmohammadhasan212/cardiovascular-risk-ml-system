@@ -41,6 +41,9 @@ jobs:
           python scripts/ci/install_tools.py
       - name: Run quality gates
         run: bash scripts/ci/check.sh
+      - name: Publish actual test count
+        if: always()
+        run: python scripts/ci/test_summary.py
       - name: Save diagnostics
         if: always()
         uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5

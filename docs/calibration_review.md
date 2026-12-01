@@ -1,4 +1,4 @@
-# Weakness 6 — calibration and threshold analysis
+# calibration and threshold analysis
 
 > Evidence checkpoint: test counts and preserved-file counts on this page refer
 > to this study’s saved run, not the latest project suite. See the
