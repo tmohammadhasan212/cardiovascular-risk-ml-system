@@ -117,12 +117,10 @@ lessons; the author's personal reflections and oral mastery remain to be confirm
 
 ## Authorship and tools
 
-Repository metadata identifies Mohammad Hasan Talebi as the author. AI assistants
-(ChatGPT/Codex) assisted with code changes, documentation, review and automated
-verification during the improvement work. Passing automated checks does not
-establish personal understanding or independent human verification. A detailed
-account of the author's own design decisions, checks and reflections is pending
-author confirmation. [Authorship status](docs/authorship.md).
+Mohammad Hasan Talebi's self-reported contributions and estimate of assistance are
+recorded in [authorship and tools](docs/authorship.md), alongside the earlier
+assistance record and its unresolved scope discrepancy. Automated checks do not
+establish personal mastery or independent human verification.
 
 ## Release, licence and citation
 
